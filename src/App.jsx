@@ -4,7 +4,7 @@ import {
   Download, ExternalLink, FileText, FolderOpen, Github, GraduationCap, Linkedin, Mail, MapPin, Menu, Moon, Sun, X,
 } from 'lucide-react';
 import {
-  CERT_FOLDER, CREDENTIAL_TRACKS, EMAIL, GITHUB, INTERNSHIP_CERT, ISSUER_CHIPS, LINKEDIN,
+  CERT_FOLDER, CREDENTIAL_TRACKS, EMAIL, GITHUB, INTERNSHIP_CERT, ISSUER_CHIPS, LINKEDIN, SKILL_CATEGORIES, SKILLS_DATA,
   credentialAreas, credentials, projects,
 } from './data.js';
 import CaseStudy from './CaseStudy.jsx';
@@ -12,12 +12,6 @@ import CaseStudy from './CaseStudy.jsx';
 const NAV = [['work', 'Work'], ['about', 'About'], ['experience', 'Experience'], ['credentials', 'Credentials']];
 const FILTERS = ['All', 'AI', 'Machine learning', 'Deep learning'];
 const TICKER = ['PYTHON', 'DJANGO REST', 'AWS CLOUD ARCHITECT', 'CCNA', 'PALO ALTO SECURITY', 'CLAUDE CODE', 'POSTGRESQL', 'PYTORCH'];
-const SKILLS = [
-  'C++', 'Java', 'SQL', 'PostgreSQL', 'Python', 'Django', 'Django REST Framework',
-  'JavaScript', 'React.js', 'Servlets', 'JSP', 'Data Structures & Algorithms',
-  'AWS Cloud Architecting', 'Google Cloud', 'Celery', 'Redis', 'Postman API Testing',
-  'Tableau', 'Power BI', 'Scikit-learn', 'LLM Integration',
-];
 
 // Saved choice wins; otherwise follow the visitor's system setting.
 function getInitialDark() {
@@ -108,6 +102,8 @@ function ProjectVisual({ project, srSplit, onSrMove }) {
 
 export default function App() {
   const [filter, setFilter] = useState('All');
+  const [skillCat, setSkillCat] = useState('All');
+  const [activeSkillName, setActiveSkillName] = useState(null);
   const [activeTrack, setActiveTrack] = useState('highlights');
   const [activeBrand, setActiveBrand] = useState('');
   const [visitedTracks, setVisitedTracks] = useState(() => new Set(['highlights']));
@@ -293,6 +289,39 @@ export default function App() {
     tabs?.[nextIndex]?.focus();
   }, [selectTrack]);
 
+  const shownSkills = useMemo(
+    () => (skillCat === 'All' ? SKILLS_DATA : SKILLS_DATA.filter((s) => s.cat === skillCat)),
+    [skillCat],
+  );
+  const activeSkill = useMemo(
+    () => (activeSkillName ? shownSkills.find((s) => s.name === activeSkillName) || null : null),
+    [activeSkillName, shownSkills],
+  );
+
+  const selectSkillCategory = useCallback((cat) => {
+    setSkillCat(cat);
+    if (cat === 'All') {
+      setActiveSkillName(null);
+      return;
+    }
+    const firstMatch = SKILLS_DATA.find((s) => s.cat === cat);
+    setActiveSkillName(firstMatch ? firstMatch.name : null);
+  }, []);
+
+  const openSkillInstance = useCallback((skill) => {
+    if (typeof skill.projectIndex === 'number' && projects[skill.projectIndex]) {
+      setActiveProject(projects[skill.projectIndex]);
+      return;
+    }
+    if (skill.trackId) {
+      selectTrack(skill.trackId);
+    }
+    if (skill.href) {
+      const target = document.querySelector(skill.href);
+      target?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [selectTrack]);
+
   const currentTrackObj = CREDENTIAL_TRACKS.find((t) => t.id === activeTrack) || CREDENTIAL_TRACKS[0];
   const guidedTrackIds = ['highlights', 'cloud-security', 'ai-coding', 'business-analytics', 'languages-experience'];
   const exploredCount = guidedTrackIds.filter((id) => visitedTracks.has(id)).length;
@@ -454,7 +483,72 @@ export default function App() {
               <h2>Engineer by training.<br /><em>Builder by nature.</em></h2>
               <p>I studied Computer Science at KIIT, with a hands-on interest in building dependable software and intelligent tools. I enjoy moving between the details (APIs, data, model behavior) and the bigger question: how can technology make a real task easier?</p>
               <p>My path so far has taken me from multi-tenant backend systems to AI-assisted products and deep learning experiments. I’m looking for opportunities to keep contributing, learning, and shipping with thoughtful teams.</p>
-              <div className="skill-cloud">{SKILLS.map((s) => <span key={s}>{s}</span>)}</div>
+              <div className="skills-head">
+                <span className="skills-label">SKILLS · HOVER OR CLICK FOR PROOF</span>
+                <div className="skill-tabs" role="group" aria-label="Filter skills by category">
+                  {SKILL_CATEGORIES.map((cat) => (
+                    <button
+                      key={cat}
+                      type="button"
+                      className={'skill-tab' + (skillCat === cat ? ' active' : '')}
+                      onClick={() => selectSkillCategory(cat)}
+                      aria-pressed={skillCat === cat}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="skill-cloud">
+                {shownSkills.map((s) => (
+                  <button
+                    key={s.name}
+                    type="button"
+                    className={'skill-pill' + (activeSkill?.name === s.name ? ' active' : '')}
+                    onMouseEnter={() => setActiveSkillName(s.name)}
+                    onFocus={() => setActiveSkillName(s.name)}
+                    onClick={() => setActiveSkillName(s.name)}
+                    aria-pressed={activeSkill?.name === s.name}
+                  >
+                    {s.name}
+                  </button>
+                ))}
+              </div>
+              <div className="skill-peek" aria-live="polite">
+                {activeSkill ? (
+                  <>
+                    <div className="skill-peek-copy">
+                      <div className="skill-peek-head">
+                        <strong>{activeSkill.name}</strong>
+                        <span>{activeSkill.where}</span>
+                      </div>
+                      <p>{activeSkill.proof}</p>
+                    </div>
+                    <button
+                      type="button"
+                      className="skill-peek-link"
+                      onClick={() => openSkillInstance(activeSkill)}
+                    >
+                      <span>{typeof activeSkill.projectIndex === 'number' ? 'Case study' : 'See instance'}</span>
+                      <ArrowUpRight size={14} />
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <div className="skill-peek-copy">
+                      <div className="skill-peek-head">
+                        <strong>All {SKILLS_DATA.length} Skills</strong>
+                        <span>Backend · AI &amp; Data · Cloud · Web &amp; CS</span>
+                      </div>
+                      <p>Hover or click any skill above to inspect a project, internship module, or credential where it was applied.</p>
+                    </div>
+                    <a className="skill-peek-link" href="#work">
+                      <span>See builds</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                  </>
+                )}
+              </div>
               <a href="#experience" className="inline-link">See my experience <ArrowRight size={15} /></a>
             </div>
             <div className="about-side">

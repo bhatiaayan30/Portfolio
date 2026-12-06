@@ -175,8 +175,24 @@ h2 em, .hero h1 em { font-family: Georgia, serif; font-weight: 400; letter-spaci
 .stamp-orbit { position: absolute; inset: 22px; border: 1px dashed var(--line); border-radius: 50%; }
 .about-copy h2 { font-size: 45px; margin: 17px 0 20px; }
 .about-copy > p { font-size: 15px; line-height: 1.85; color: var(--muted); }
-.skill-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 21px; }
-.skill-cloud span { padding: 8px 11px; border: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.skills-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 22px; }
+.skills-label { font: 10px var(--mono); letter-spacing: .1em; color: var(--muted); }
+.skill-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.skill-tab { padding: 5px 9px; background: transparent; border: 1px solid var(--line); font: 600 11px var(--sans); color: var(--muted); cursor: pointer; transition: border-color .18s, background .18s, color .18s; }
+.skill-tab:hover { border-color: var(--accent); color: var(--ink); }
+.skill-tab.active { background: var(--forest); color: #fff; border-color: var(--forest); }
+.skill-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 14px; }
+.skill-pill { padding: 8px 11px; background: var(--surface); border: 1px solid var(--line); font-size: 12px; font-weight: 500; color: var(--ink); cursor: pointer; transition: border-color .18s, background .18s, color .18s, transform .18s; }
+.skill-pill:hover { border-color: var(--accent); transform: translateY(-1px); }
+.skill-pill.active { background: var(--forest); color: #fff; border-color: var(--forest); font-weight: 600; }
+.skill-peek { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 22px; padding: 13px 15px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); }
+.skill-peek-copy { min-width: 0; }
+.skill-peek-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.skill-peek-head strong { font-size: 13px; color: var(--ink); }
+.skill-peek-head span { font: 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.skill-peek-copy p { margin: 4px 0 0; font-size: 12px; line-height: 1.55; color: var(--muted); }
+.skill-peek-link { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; padding: 8px 11px; background: var(--paper); border: 1px solid var(--line); font: 600 11px var(--mono); color: var(--ink); cursor: pointer; transition: border-color .18s, background .18s; }
+.skill-peek-link:hover { border-color: var(--accent); background: var(--soft); }
 .about-side { padding-left: 24px; border-left: 1px solid var(--line); }
 .about-side p { margin: 0 0 30px; font: italic 19px/1.5 Georgia, serif; }
 .side-rule { width: 34px; height: 2px; margin-bottom: 12px; background: var(--accent); }
@@ -280,10 +296,10 @@ h2 em, .hero h1 em { font-family: Georgia, serif; font-weight: 400; letter-spaci
 .back-to-top { position: fixed; right: 24px; bottom: 24px; z-index: 40; display: inline-flex; align-items: center; gap: 7px; padding: 10px 14px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 10px 28px #0003; transition: border-color .2s, transform .2s, background .2s; animation: toastIn .2s ease; }
 .back-to-top svg { color: var(--accent); }
 .back-to-top:hover { border-color: var(--accent); transform: translateY(-2px); background: var(--soft); }
-.smart-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 80; display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--forest); color: #f6f5ee; border: 1px solid var(--green); font: 600 12px var(--mono); white-space: nowrap; box-shadow: 0 14px 36px #0005; animation: toastCenterIn .2s ease; }
+.smart-toast { position: fixed; left: 50%; top: 92px; transform: translateX(-50%); z-index: 80; display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--forest); color: #f6f5ee; border: 1px solid var(--green); font: 600 12px var(--mono); white-space: nowrap; box-shadow: 0 14px 36px #0005; animation: toastCenterIn .2s ease; }
 .smart-toast svg { color: var(--green); flex-shrink: 0; }
 @keyframes toastIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes toastCenterIn { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes toastCenterIn { from { opacity: 0; transform: translate(-50%, -8px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
 /* ==========================================================================
    Case study dialog
@@ -331,6 +347,8 @@ h2 em, .hero h1 em { font-family: Georgia, serif; font-weight: 400; letter-spaci
 :root[data-theme="dark"] .button.dark,
 :root[data-theme="dark"] .case-link:not(.secondary),
 :root[data-theme="dark"] .pipe-node.active,
+:root[data-theme="dark"] .skill-tab.active,
+:root[data-theme="dark"] .skill-pill.active,
 :root[data-theme="dark"] .issuer-chip.active,
 :root[data-theme="dark"] .track-tab.active,
 :root[data-theme="dark"] .step-btn.next { background: var(--green); color: var(--on-green); border-color: var(--green); }
@@ -414,6 +432,7 @@ h2 em, .hero h1 em { font-family: Georgia, serif; font-weight: 400; letter-spaci
   .hero-meta { margin-top: 30px; }
   .hero-proof { grid-template-columns: 1fr; }
   .project-grid { grid-template-columns: 1fr; }
+  .skill-peek { flex-direction: column; align-items: flex-start; }
   .credential { grid-template-columns: 32px 1fr 34px; gap: 6px 10px; padding: 13px 0; }
   .credential-icon { grid-row: 1 / span 2; align-self: start; }
   .credential-name { grid-column: 2; }
@@ -423,7 +442,7 @@ h2 em, .hero h1 em { font-family: Georgia, serif; font-weight: 400; letter-spaci
   .contact-section h2 { font-size: 52px; }
   .contact-links { flex-direction: column; align-items: flex-start; gap: 18px; margin-top: 35px; }
   .back-to-top { right: 16px; bottom: 16px; padding: 9px 12px; }
-  .smart-toast { left: 16px; right: 16px; bottom: 64px; transform: none; justify-content: center; animation: toastIn .2s ease; }
+  .smart-toast { left: 16px; right: 16px; top: 80px; bottom: auto; transform: none; justify-content: center; animation: toastIn .2s ease; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

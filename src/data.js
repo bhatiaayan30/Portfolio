@@ -203,4 +203,30 @@ export const ISSUER_CHIPS = [
   'Prodinit',
 ];
 
+export const SKILL_CATEGORIES = ['All', 'Backend', 'AI & Data', 'Cloud', 'Web & CS'];
+
+export const SKILLS_DATA = [
+  { name: 'C++', cat: 'Web & CS', where: 'KIIT B.Tech CS', proof: 'Object-oriented systems programming and algorithmic problem solving.', href: '#experience' },
+  { name: 'Java', cat: 'Web & CS', where: 'Academic & Web Stack', proof: 'Core OOP foundations paired with Servlets and JSP server-side web apps.', href: '#experience' },
+  { name: 'SQL', cat: 'Backend', where: 'Prodinit & Analytics', proof: 'Relational schema design, multi-table joins, aggregations, and query tuning.', href: '#experience' },
+  { name: 'PostgreSQL', cat: 'Backend', where: 'Prodinit Intern', proof: 'Normalized multi-tenant schemas with strict data isolation across organizations and jobs.', href: '#experience' },
+  { name: 'Python', cat: 'Backend', where: 'Prodinit & All 3 Projects', proof: 'Primary language across 4 Django backend modules, Groq Llama pipelines, Scikit-learn, and PyTorch.', projectIndex: 0 },
+  { name: 'Django', cat: 'Backend', where: 'Prodinit & Resume Analyzer AI', proof: 'Built production recruiting toolkit and 4 modular backend services with ORM migrations.', projectIndex: 0 },
+  { name: 'Django REST Framework', cat: 'Backend', where: 'Prodinit Intern', proof: 'Architected 15+ secure RESTful APIs with JWT auth, OTP reset, and 3-tier RBAC.', href: '#experience' },
+  { name: 'JavaScript', cat: 'Web & CS', where: 'Resume Analyzer & Portfolio', proof: 'Interactive UI logic and the candidate profile-capture Chrome extension.', projectIndex: 0 },
+  { name: 'React.js', cat: 'Web & CS', where: 'Portfolio Website', proof: 'Component architecture powering live scrollspy, case studies, and credential explorer.', href: '#work' },
+  { name: 'Servlets', cat: 'Web & CS', where: 'Java Web Foundations', proof: 'Server-side HTTP request/response handling and session management.', href: '#experience' },
+  { name: 'JSP', cat: 'Web & CS', where: 'Java Web Foundations', proof: 'Dynamic server-rendered views connected to Java servlet controllers.', href: '#experience' },
+  { name: 'Data Structures & Algorithms', cat: 'Web & CS', where: 'KIIT B.Tech CS', proof: 'Algorithmic efficiency behind sparse similarity matrices and multi-tenant queries.', href: '#experience' },
+  { name: 'AWS Cloud Architecting', cat: 'Cloud', where: 'AWS Academy & Prodinit', proof: '60-hour AWS Academy Graduate credential plus AWS S3 media storage at Prodinit.', trackId: 'cloud-security', href: '#credentials' },
+  { name: 'Google Cloud', cat: 'Cloud', where: 'Resume Analyzer AI', proof: 'Cloud deployment and infrastructure for the AI-assisted hiring toolkit.', projectIndex: 0 },
+  { name: 'Celery', cat: 'Backend', where: 'Prodinit Intern', proof: 'Asynchronous email dispatch and background task processing outside request cycles.', href: '#experience' },
+  { name: 'Redis', cat: 'Backend', where: 'Prodinit Intern', proof: 'Message broker backing Celery async queues for dependable background delivery.', href: '#experience' },
+  { name: 'Postman API Testing', cat: 'Backend', where: 'Prodinit Intern', proof: 'Validated every REST endpoint with structured regression test suites.', href: '#experience' },
+  { name: 'Tableau', cat: 'AI & Data', where: 'Data Analytics', proof: 'Interactive KPI dashboards and visual exploration of structured datasets.', trackId: 'business-analytics', href: '#credentials' },
+  { name: 'Power BI', cat: 'AI & Data', where: 'Business Analytics', proof: 'Business intelligence reporting, KPI tracking, and decision-making visuals.', trackId: 'business-analytics', href: '#credentials' },
+  { name: 'Scikit-learn', cat: 'AI & Data', where: 'Movie Recommendation System', proof: 'Cosine similarity collaborative and content-based filtering on 100K MovieLens ratings.', projectIndex: 1 },
+  { name: 'LLM Integration', cat: 'AI & Data', where: 'Resume Analyzer AI & Anthropic Certs', proof: 'Groq-hosted Llama scoring for 90%+ ATS match accuracy and Claude Code workflows.', projectIndex: 0 },
+];
+
 export const credentialAreas = new Set(credentials.map((c) => c.group)).size;

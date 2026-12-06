@@ -1,0 +1,206 @@
+// All editable site content lives here. Edit this file, not the components.
+import { BrainCircuit, Layers, Sparkles } from 'lucide-react';
+
+export const GITHUB = 'https://github.com/bhatiaayan30';
+export const LINKEDIN = 'https://linkedin.com/in/bhatiaayan30';
+export const EMAIL = 'Bhatiaayan30@gmail.com';
+export const CERT_FOLDER = 'https://drive.google.com/drive/folders/1o4eNbciFXJcDEMFm48yROsI_vHNxtV7L?usp=sharing';
+const driveFile = (id) => `https://drive.google.com/file/d/${id}/view?usp=sharing`;
+export const INTERNSHIP_CERT = driveFile('1tBHYd_puYU6IulE9uFtbO4vMlZas9dst');
+
+// To show a real screenshot on a project card, drop a PNG/JPG into public/projects/
+// and add  image: '/projects/your-file.png'  (and optionally imageAlt) to that project.
+export const projects = [
+  {
+    n: '01',
+    title: 'Resume Analyzer AI',
+    category: 'AI · Full-stack',
+    tags: ['Python', 'Django', 'LLMs', 'GCP'],
+    desc: 'An AI-assisted hiring toolkit that compares resumes with job descriptions and helps teams review candidate profiles faster.',
+    result: '90%+ ATS match accuracy · 40% faster review',
+    icon: BrainCircuit,
+    visualType: 'ats',
+    tone: 'lavender',
+    repo: 'https://github.com/bhatiaayan30/Resume_Analyzer',
+    demo: 'https://best-resume-analyzer.vercel.app',
+    details: {
+      overview: 'An AI-assisted recruiting toolkit that compares a resume with a job description, surfaces fit signals, and streamlines candidate review.',
+      problem: 'Manually comparing many resumes against a role is repetitive and makes it hard to apply a consistent evaluation rubric.',
+      approach: 'Built a Django application that calls Groq-hosted Llama models to score resumes against a job description. An async profile scraper and a Chrome extension feed candidate profiles into the same workflow.',
+      contribution: 'Designed and built the analyzer, the job-description matching flow, the profile-parsing workflow, and supporting features: a 9-step resume wizard with 10 templates, a mock-interview simulator, OTP verification, and subscription payments.',
+      pipeline: [
+        { step: '01', title: 'Chrome Extension', tech: 'Profile Capture', detail: 'Captures candidate profiles directly into the evaluation queue in one click.' },
+        { step: '02', title: 'Async Scraper', tech: '95% Parse Rate', detail: 'Concurrently ingests and structures 100+ candidate profiles without blocking.' },
+        { step: '03', title: 'Django + Groq Llama', tech: '90%+ ATS Match', detail: 'Scores resume keywords, experience, and fit signals against job descriptions.' },
+        { step: '04', title: 'Hiring Toolkit', tech: '99.9% Uptime', detail: 'Delivers ranked shortlists, a 9-step resume wizard, and mock-interview prep.' },
+      ],
+      results: [
+        'Reached 90%+ ATS match accuracy when scoring resumes against job descriptions.',
+        'Cut manual review time by 40%.',
+        'Processes and ranks 100+ candidate profiles with a 95% data-parsing success rate.',
+        'Operated the full-stack workflow (including a 9-step wizard and subscription payments) at 99.9% reliability.',
+      ],
+      stack: 'Python · Django · Groq Llama · Google Cloud · Chrome Extension',
+    },
+  },
+  {
+    n: '02',
+    title: 'Movie Recommendation System',
+    category: 'Machine learning',
+    tags: ['Python', 'Scikit-learn', 'Pandas'],
+    desc: 'A collaborative filtering engine built on MovieLens ratings, pairing user preferences with item similarity to generate personalized suggestions.',
+    result: 'User- and content-based recommendations',
+    icon: Sparkles,
+    visualType: 'matrix',
+    tone: 'mint',
+    repo: 'https://github.com/bhatiaayan30/Movie_recommendation_system',
+    details: {
+      overview: 'A movie discovery prototype that recommends titles from patterns in user ratings and movie attributes.',
+      problem: 'People often miss films they would enjoy; ratings can reveal similarities between viewers and titles.',
+      approach: 'Used the MovieLens 100K ratings dataset to build user-item matrices and cosine similarity for collaborative filtering, then combined user-based recommendations with content signals.',
+      contribution: 'Built the recommendation workflow, transformed the ratings data, and compared recommendation approaches through iterative tuning.',
+      pipeline: [
+        { step: '01', title: 'MovieLens 100K', tech: 'Ratings Dataset', detail: 'Loads and cleans user ratings, genres, and title metadata using Pandas.' },
+        { step: '02', title: 'User-Item Matrix', tech: 'Feature Prep', detail: 'Builds normalized sparse interaction vectors across viewers and films.' },
+        { step: '03', title: 'Cosine Similarity', tech: 'Hybrid Filtering', detail: 'Combines user-based collaborative neighbors with content-based similarity.' },
+        { step: '04', title: 'Top-N Ranker', tech: 'Recommendations', detail: 'Outputs tailored movie suggestions ranked by predicted affinity.' },
+      ],
+      results: [
+        'Generates personalized suggestions from rating patterns.',
+        'Combines user-based and content-based filtering to improve recommendation relevance.',
+        'Built on the MovieLens 100K ratings dataset.',
+      ],
+      stack: 'Python · Scikit-learn · Pandas · Cosine similarity',
+    },
+  },
+  {
+    n: '03',
+    title: 'Super-Resolution GAN',
+    category: 'Deep learning',
+    tags: ['PyTorch', 'GANs', 'Computer vision'],
+    desc: 'A super-resolution model trained on DIV2K, using perceptual loss and residual blocks to reconstruct sharper high-resolution imagery.',
+    result: '4× image super-resolution',
+    icon: Layers,
+    visualType: 'srgan',
+    tone: 'peach',
+    repo: 'https://github.com/bhatiaayan30/SR_GAN',
+    details: {
+      overview: 'A deep learning experiment that reconstructs a higher-resolution image from a lower-resolution input.',
+      problem: 'Simple upscaling makes images larger without restoring convincing visual detail.',
+      approach: 'Trained a Super-Resolution GAN on the 800-image DIV2K dataset, using residual blocks and perceptual loss to encourage visually coherent reconstruction.',
+      contribution: 'Developed and trained the SRGAN model, then compared its output with bicubic interpolation.',
+      pipeline: [
+        { step: '01', title: 'DIV2K Dataset', tech: '800 Image Pairs', detail: 'Prepares aligned low-resolution inputs and high-resolution target patches.' },
+        { step: '02', title: 'Generator Net', tech: 'Residual Blocks', detail: 'Extracts deep spatial features and upsamples via sub-pixel convolution.' },
+        { step: '03', title: 'Perceptual Loss', tech: 'GAN + VGG Loss', detail: 'Balances adversarial realism with perceptual feature consistency.' },
+        { step: '04', title: '4× Reconstruction', tech: 'Outperforms Bicubic', detail: 'Restores sharper textures and edges compared to bicubic interpolation.' },
+      ],
+      results: [
+        'Produces 4× super-resolution outputs.',
+        'Outperforms the bicubic interpolation baseline in visual fidelity.',
+        'Explored perceptual loss and residual architecture for image reconstruction.',
+      ],
+      stack: 'Python · PyTorch · GANs · DIV2K · Perceptual loss',
+    },
+  },
+];
+
+// [title, issuer, date, official verification url ('' = none), group, featured, direct Drive file url (fallback), track, brand]
+// Ordered by issuer recognition & credential importance (featured rows appear in Top Highlights).
+const rows = [
+  ['AWS Academy Graduate - Cloud Architecting', 'AWS Academy', '04 May 2025', 'https://www.credly.com/go/QNB76ChN', 'Cloud', true, driveFile('1wwOZRo_XsbDK6Yywrx1aLfmfSVd7v3HK'), 'cloud-security', 'AWS'],
+  ['CCNA: Introduction to Networks', 'Cisco Networking Academy · KiiT University', '03 Jun 2025', '', 'Networking', true, driveFile('1x9qE6--8aG7ie4eRnXOslBuOBHxIOyOI'), 'cloud-security', 'Cisco'],
+  ['CCNA: Switching, Routing, and Wireless Essentials', 'Cisco Networking Academy · KiiT University', '04 Jun 2025', '', 'Networking', true, driveFile('1kWU-LcgB4eYtIV1NbIV0A1wXYxzccT7R'), 'cloud-security', 'Cisco'],
+  ['Introduction to Cybersecurity', 'Cisco Networking Academy · KiiT University', '08 Jun 2025', '', 'Security', true, driveFile('1rXoJ91_lW34RJfX2lGTMnFH3yIw7t1w6'), 'cloud-security', 'Cisco'],
+  ['Cloud Security Fundamentals: Apprentice', 'Palo Alto Networks', '15 Jul 2025', '', 'Security', true, driveFile('1M-Rr-mcfb4X8yU_NHLiSaCre_zCCXLH8'), 'cloud-security', 'Palo Alto'],
+  ['Claude Code 101', 'Anthropic · Claude Academy', '21 Oct 2026', 'https://academy.claude.com/verify/9f225fb50d3ed5fc0183ef79d773b69b', 'AI', true, '', 'ai-coding', 'Anthropic'],
+  ['Claude 101', 'Anthropic · Claude Academy', '19 Oct 2026', 'https://academy.claude.com/verify/70dd446d8f5d090fb4dee8c710879394', 'AI', false, '', 'ai-coding', 'Anthropic'],
+  ['Cybersecurity Fundamentals: Apprentice', 'Palo Alto Networks', '15 Jul 2025', '', 'Security', false, driveFile('1djqvgu8Sd1hwuJYS4joP5frmkKkaVFsj'), 'cloud-security', 'Palo Alto'],
+  ['Network Security Fundamentals: Apprentice', 'Palo Alto Networks', '15 Jul 2025', '', 'Security', false, driveFile('1F-U1V3LVCFvAhmgvtjmlMQ-6VSesBb9m'), 'cloud-security', 'Palo Alto'],
+  ['Security Operations Fundamentals: Apprentice', 'Palo Alto Networks', '15 Jul 2025', '', 'Security', false, driveFile('12D9oA1SBewuzrnaqLxBMUibIgxJNRUzO'), 'cloud-security', 'Palo Alto'],
+  ['Python Essentials 2', 'Cisco Networking Academy', '10 Jun 2025', '', 'Python', false, driveFile('138Kz0bbPZIc3oCnsF8mwASba8EcFQokr'), 'ai-coding', 'Cisco'],
+  ['Strategy and Game Theory for Management', 'IIM Ahmedabad · Coursera', '19 Mar 2025', 'https://coursera.org/verify/F6X3G1TOZVQ7', 'Business', false, '', 'business-analytics', 'Top Universities'],
+  ['Business Analytics for Decision Making', 'University of Colorado Boulder · Coursera', '19 Mar 2025', 'https://coursera.org/verify/DDXHQC0XC3JN', 'Analytics', false, '', 'business-analytics', 'Top Universities'],
+  ['Entrepreneurship I: Laying the Foundation', 'University of Illinois Urbana-Champaign · Coursera', '09 Aug 2025', 'https://coursera.org/verify/S00APVRVXJQW', 'Business', false, '', 'business-analytics', 'Top Universities'],
+  ['Entrepreneurship II: Preparing for Launch', 'University of Illinois Urbana-Champaign · Coursera', '24 Aug 2025', 'https://coursera.org/verify/T07RB9PEO3J4', 'Business', false, '', 'business-analytics', 'Top Universities'],
+  ['Software Testing with AI Bootcamp', 'Physics Wallah', '12 Jul 2026', '', 'Testing', false, driveFile('1CRjygGv0P0UXhGZrfBVAq_dOqyFoi7FG'), 'ai-coding', 'Physics Wallah'],
+  ['Generative AI with Microsoft 365 and Copilot', 'Physics Wallah', '12 Jul 2026', '', 'AI', false, driveFile('10BjlhzuCn_ZAYhQIiAOc-LAOkrItQYYf'), 'ai-coding', 'Physics Wallah'],
+  ['Basics of Data Analytics', 'Physics Wallah', '19 May 2026', '', 'Analytics', false, driveFile('14BA_58wYoygtFiMz2wbcFM14GRxlfIpW'), 'business-analytics', 'Physics Wallah'],
+  ['A2_Spanish', 'Busuu', '02 Dec 2026', '', 'Language', false, driveFile('1FZxfkJ-Ieme2jDkR6owQrj_ADLzcuQIz'), 'languages-experience', 'Busuu'],
+  ['A1_Spanish', 'Busuu', '18 Sep 2025', '', 'Language', false, driveFile('1Zkn5clvsrhCIideInn691s3XbtbyB2lF'), 'languages-experience', 'Busuu'],
+  ['AI Tools & Claude Workshop', 'Be10x', '20 Oct 2026', '', 'AI', false, driveFile('11WmlSAJ2NdHwCnFuF8eQbI6NlWxBI6Nl'), 'ai-coding', 'Be10x'],
+  ['Software Engineer Intern', 'Prodinit Software Solutions', '23 Feb 2026', '', 'Experience', false, INTERNSHIP_CERT, 'languages-experience', 'Prodinit'],
+];
+
+export const credentials = rows
+  .map(([title, issuer, date, url, group, featured, fileUrl, track, brand]) => ({
+    title,
+    issuer,
+    date,
+    url,
+    fileUrl: fileUrl || '',
+    group,
+    featured: !!featured,
+    track,
+    brand,
+  }))
+  .sort((a, b) => Number(b.featured) - Number(a.featured));
+
+export const CREDENTIAL_TRACKS = [
+  {
+    id: 'highlights',
+    num: '01',
+    title: 'Top Highlights',
+    subtitle: 'AWS · Cisco · Palo Alto · Anthropic',
+    takeaway: 'Start here: flagship credentials from globally recognized cloud, networking, security, and AI leaders.',
+  },
+  {
+    id: 'cloud-security',
+    num: '02',
+    title: 'Cloud, Networking & Security',
+    subtitle: 'AWS · Cisco CCNA · Palo Alto Networks',
+    takeaway: 'Cloud architecture, CCNA routing & switching, and enterprise cybersecurity fundamentals.',
+  },
+  {
+    id: 'ai-coding',
+    num: '03',
+    title: 'AI, Coding & Testing',
+    subtitle: 'Anthropic · Cisco · Physics Wallah · Be10x',
+    takeaway: 'Applied LLM & Claude workflows, Python engineering, and AI-assisted software testing.',
+  },
+  {
+    id: 'business-analytics',
+    num: '04',
+    title: 'Business & Analytics',
+    subtitle: 'IIM-A · UIUC · CU Boulder · Physics Wallah',
+    takeaway: 'Strategic decision-making, business analytics, data foundations, and venture building.',
+  },
+  {
+    id: 'languages-experience',
+    num: '05',
+    title: 'Languages & Internship',
+    subtitle: 'Spanish · Prodinit Software Solutions',
+    takeaway: 'Verified Spanish proficiency milestones alongside industry software engineering experience.',
+  },
+  {
+    id: 'all',
+    num: '06',
+    title: 'All Credentials',
+    subtitle: 'Complete verified archive',
+    takeaway: 'Every certificate and training record across all 10 areas, ordered by issuer recognition.',
+  },
+];
+
+export const ISSUER_CHIPS = [
+  'AWS',
+  'Cisco',
+  'Palo Alto',
+  'Anthropic',
+  'Top Universities',
+  'Physics Wallah',
+  'Busuu',
+  'Be10x',
+  'Prodinit',
+];
+
+export const credentialAreas = new Set(credentials.map((c) => c.group)).size;

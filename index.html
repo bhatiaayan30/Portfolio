@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1210" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Ayan Bhatia | Software Engineer</title>
+    <meta name="description" content="Ayan Bhatia is a software engineer working across backend systems, AI, machine learning and cloud technologies." />
+
+    <!-- Link previews (LinkedIn, WhatsApp, Slack, X). -->
+    <!-- TODO once you have a domain: add og:url and prepend your domain to og:image / twitter:image. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ayan Bhatia | Software Engineer" />
+    <meta property="og:description" content="Backend systems, AI, machine learning and cloud. Selected projects, experience and 22 credentials." />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ayan Bhatia | Software Engineer" />
+    <meta name="twitter:description" content="Backend systems, AI, machine learning and cloud. Selected projects, experience and 22 credentials." />
+    <meta name="twitter:image" content="/og-image.png" />
+
+    <!-- Apply the saved (or system) theme before first paint so there is no light/dark flash. -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('ayan-theme');
+          if (t !== 'dark' && t !== 'light') {
+            t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <noscript>This portfolio needs JavaScript to display. You can reach Ayan Bhatia at Bhatiaayan30@gmail.com or download the resume at /Ayan-Bhatia-Resume.pdf.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

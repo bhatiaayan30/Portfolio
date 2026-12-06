@@ -387,7 +387,6 @@ export default function App() {
             <div className="float-card card-code"><Code2 /><span>Backend<br />engineering</span></div>
             <div className="float-card card-ai"><BrainCircuit /><span>Applied<br />AI &amp; ML</span></div>
             <div className="float-card card-cloud"><Cloud /><span>Cloud<br />foundations</span></div>
-            <div className="art-index">FIG. 01 · SYSTEMS IN MOTION</div>
           </div>
           <a className="scroll-cue" href="#work"><span>SCROLL TO EXPLORE</span><ArrowDown size={15} /></a>
         </section>

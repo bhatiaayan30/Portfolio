@@ -13,8 +13,10 @@ const NAV = [['work', 'Work'], ['about', 'About'], ['experience', 'Experience'],
 const FILTERS = ['All', 'AI', 'Machine learning', 'Deep learning'];
 const TICKER = ['PYTHON', 'DJANGO REST', 'AWS CLOUD ARCHITECT', 'CCNA', 'PALO ALTO SECURITY', 'CLAUDE CODE', 'POSTGRESQL', 'PYTORCH'];
 const SKILLS = [
-  'Python', 'SQL / PostgreSQL', 'Django + REST', 'Celery + Redis', 'PyTorch',
-  'Scikit-learn', 'AWS', 'Google Cloud (GCP)', 'Postman / API testing', 'Tableau', 'Power BI', 'n8n', 'Git',
+  'C++', 'Java', 'SQL', 'PostgreSQL', 'Python', 'Django', 'Django REST Framework',
+  'JavaScript', 'React.js', 'Servlets', 'JSP', 'Data Structures & Algorithms',
+  'AWS Cloud Architecting', 'Google Cloud', 'Celery', 'Redis', 'Postman API Testing',
+  'Tableau', 'Power BI', 'Scikit-learn', 'LLM Integration',
 ];
 
 // Saved choice wins; otherwise follow the visitor's system setting.

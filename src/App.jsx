@@ -312,10 +312,16 @@ export default function App() {
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header">
         <div className="header-inner">
-          <a className="brand" href="#home" aria-label="Ayan Bhatia, back to top">AB<span>.</span></a>
+          <a className="brand" href="#home" aria-label="Ayan Bhatia, back to top">
+            <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+              <rect x="1" y="1" width="38" height="38" rx="9" className="brand-bg" />
+              <text x="8" y="26" className="brand-text">AB</text>
+              <rect x="29" y="27" width="5" height="5" rx="1" className="brand-dot" />
+            </svg>
+          </a>
           <div className="header-signature">
             <strong>AYAN BHATIA</strong>
-            <span>SOFTWARE ENGINEERING <i>·</i> AI <i>·</i> ML</span>
+            <span>BACKEND <i>·</i> APPLIED AI <i>·</i> CLOUD</span>
           </div>
           <button className="menu-toggle" onClick={() => setMenuOpen((o) => !o)} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls="primary-nav">
             {menuOpen ? <X /> : <Menu />}
@@ -339,7 +345,10 @@ export default function App() {
       <main id="main">
         <section className="hero wrap" id="home">
           <div className="hero-copy">
-            <div className="eyebrow"><span className="live-dot" /> OPEN TO OPPORTUNITIES</div>
+            <div className="hero-kicker">
+              <span className="hero-kicker-role">BACKEND SYSTEMS &amp; APPLIED AI</span>
+              <span className="hero-kicker-meta">EX-PRODINIT · KIIT CS ’26</span>
+            </div>
             <h1>Building useful<br /><em>things with</em><br />code &amp; curiosity<span className="period">.</span></h1>
             <p className="hero-lead">I’m Ayan Bhatia, a software engineer exploring the space where <strong>backend systems, AI, and real-world problems</strong> meet.</p>
             <div className="hero-actions">
@@ -353,7 +362,7 @@ export default function App() {
                 Download resume <Download size={15} />
               </a>
             </div>
-            <div className="hero-meta"><span><MapPin size={14} /> Hisar, India</span><span>Building from ideas to impact</span></div>
+            <div className="hero-meta"><span><MapPin size={14} /> Hisar, India</span><span>B.Tech CS ’26 · Open to SWE &amp; AI roles</span></div>
             <div className="hero-proof" aria-label="Quick portfolio highlights">
               <a className="proof-pill" href="#credentials">
                 <strong>{credentials.length} Verified Credentials</strong>

@@ -1,39 +1,53 @@
-# Ayan Bhatia - Portfolio Website
+# Ayan Bhatia | Software Engineer Portfolio
 
-A responsive React + Vite portfolio with light/dark themes, project case studies, and a credentials list. Ready for Vercel or any static host.
+![Ayan Bhatia Portfolio Preview](./public/og-image.png)
 
-## Run locally
+Personal portfolio built with **React** and **Vite**, showcasing backend engineering work, applied AI/ML projects, and verified credentials.
 
-1. Install Node.js (LTS).
-2. Run `npm install` in this folder.
-3. Run `npm run dev` and open the URL Vite prints.
-4. Run `npm run build` to check the production build.
+## Highlights
 
-## Where to edit things
+- **Interactive Project Cards & Case Studies:** Custom UI previews (including an interactive `1× Bicubic` vs. `4× SRGAN` hover comparison) paired with modal case studies featuring clickable 4-stage system architecture pipelines and keyboard navigation (`←` / `→` / `Esc`).
+- **Guided Credentials Explorer:** Split-pane track navigator and issuer filter bar organizing 22 credentials across Cloud, Networking, Security, AI, Analytics, Business, and Languages, with direct links to official verification pages and certificate PDFs.
+- **Thoughtful UX Details:** Light and dark mode with pre-paint persistence, scrollspy navigation, scroll progress indicator, click-to-copy contact links (`Email`, `LinkedIn`, `GitHub`), and responsive mobile layouts.
 
-| What | Where |
-| --- | --- |
-| Projects, credentials, email and profile links | `src/data.js` |
-| Page layout and text (hero, about, experience) | `src/App.jsx` |
-| Project case-study dialog | `src/CaseStudy.jsx` |
-| Colours, fonts, spacing, dark mode | `src/style.css` (tokens at the top) |
-| Page title, description, link-preview tags | `index.html` |
-| Résumé download | `public/Ayan-Bhatia-Resume.pdf` |
+## Tech Stack
 
-**Project screenshots:** put an image in `public/projects/` and add `image: '/projects/your-file.png'` to the project in `src/data.js`. The card switches from the placeholder icon to your image automatically.
+- **Frontend:** React 18, Vite 6
+- **Icons:** Lucide React
+- **Styling:** Custom CSS with light/dark theme tokens (`Manrope` & `DM Mono`)
 
-## Deploy to Vercel
+## Project Structure
 
-1. Push this project to a GitHub repository (`node_modules` and `dist` are already ignored).
-2. In Vercel choose **Add New → Project** and import the repository.
-3. Framework preset: Vite; build command: `npm run build`; output directory: `dist`.
-4. Deploy. Vercel redeploys on every push.
+```text
+Portfolio/
+├── public/
+│   ├── Ayan-Bhatia-Resume.pdf
+│   ├── favicon.svg
+│   └── og-image.png
+├── src/
+│   ├── App.jsx          # Main layout, scrollspy, project previews, credentials explorer
+│   ├── CaseStudy.jsx    # Accessible case study modal with architecture pipeline
+│   ├── data.js          # Projects, credentials, tracks, and profile links
+│   ├── main.jsx         # Application entry point
+│   └── style.css        # Light/dark tokens, layout, and responsive styles
+└── index.html           # Metadata, Open Graph tags, and theme initialization
+```
 
-No server or environment variables are required.
+## Local Development
 
-## Before sharing publicly
+```bash
+npm install
+npm run dev
+```
 
-- Add a link-preview image: a 1200×630 PNG, referenced by `og:image` in `index.html` (needs your final domain).
-- Decide whether the résumé PDF should keep your phone number, since the PDF is publicly downloadable.
-- Re-check credential dates and verification links; certificates without a public verification URL open their certificate PDF directly on Google Drive.
-- Re-read every metric and claim so you are comfortable explaining each one in an interview.
+To create a production build:
+
+```bash
+npm run build
+```
+
+## Connect
+
+- **GitHub:** [github.com/bhatiaayan30](https://github.com/bhatiaayan30)
+- **LinkedIn:** [linkedin.com/in/bhatiaayan30](https://linkedin.com/in/bhatiaayan30)
+- **Email:** [Bhatiaayan30@gmail.com](mailto:Bhatiaayan30@gmail.com)

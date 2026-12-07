@@ -7,6 +7,10 @@ import { FACTS, MAX_QUESTION } from '../src/knowledge.mjs';
 const DAILY_CAP = Number(process.env.ASK_DAILY_CAP) || 300;
 const PER_MINUTE = 6;
 
+function cleanEnv(name) {
+  return String(process.env[name] || '').trim().replace(/^["']|["']$/g, '');
+}
+
 // Best-effort limits (memory is per serverless instance). For hard limits, add Vercel WAF rate limiting.
 const recent = new Map();
 let day = new Date().toISOString().slice(0, 10);
@@ -38,71 +42,114 @@ FACTS:
 ${FACTS.map((fact) => `[${fact.id}] ${fact.text}`).join('\n')}`;
 
 async function callProvider(question) {
-  const signal = AbortSignal.timeout(12_000);
   const prompt = `<question>${question}</question>`;
+  const modelOverride = cleanEnv('ASK_MODEL');
+  const groqKey = cleanEnv('GROQ_API_KEY');
+  const geminiKey = cleanEnv('GEMINI_API_KEY');
+  const anthropicKey = cleanEnv('ANTHROPIC_API_KEY');
+  const errors = [];
 
-  if (process.env.ANTHROPIC_API_KEY) {
-    const response = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        'x-api-key': process.env.ANTHROPIC_API_KEY,
-        'anthropic-version': '2023-06-01',
-      },
-      body: JSON.stringify({
-        model: process.env.ASK_MODEL || 'claude-haiku-4-5',
-        max_tokens: 300,
-        system: SYSTEM,
-        messages: [{ role: 'user', content: prompt }],
-      }),
-      signal,
-    });
-    if (!response.ok) return null;
-    const data = await response.json();
-    return (data.content || []).filter((part) => part.type === 'text').map((part) => part.text).join('');
+  if (groqKey) {
+    try {
+      const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          authorization: `Bearer ${groqKey}`,
+        },
+        body: JSON.stringify({
+          model: modelOverride || 'llama-3.3-70b-versatile',
+          max_tokens: 300,
+          temperature: 0.2,
+          response_format: { type: 'json_object' },
+          messages: [
+            { role: 'system', content: SYSTEM },
+            { role: 'user', content: prompt },
+          ],
+        }),
+        signal: AbortSignal.timeout(12_000),
+      });
+      if (response.ok) {
+        const data = await response.json();
+        const text = data.choices?.[0]?.message?.content || '';
+        if (text) return text;
+      } else {
+        const errText = await response.text().catch(() => '');
+        console.error('[ask] groq error:', response.status, errText.slice(0, 200));
+        errors.push(`groq:${response.status}`);
+      }
+    } catch (err) {
+      console.error('[ask] groq exception:', err?.message || err);
+      errors.push('groq:exception');
+    }
   }
 
-  if (process.env.GROQ_API_KEY) {
-    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        authorization: `Bearer ${process.env.GROQ_API_KEY}`,
-      },
-      body: JSON.stringify({
-        model: process.env.ASK_MODEL || 'llama-3.3-70b-versatile',
-        max_tokens: 300,
-        temperature: 0.2,
-        messages: [
-          { role: 'system', content: SYSTEM },
-          { role: 'user', content: prompt },
-        ],
-      }),
-      signal,
-    });
-    if (!response.ok) return null;
-    const data = await response.json();
-    return data.choices?.[0]?.message?.content || '';
+  if (geminiKey) {
+    try {
+      const model = modelOverride || 'gemini-2.5-flash';
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(geminiKey)}`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: SYSTEM }] },
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: {
+            maxOutputTokens: 512,
+            temperature: 0.2,
+            responseMimeType: 'application/json',
+            thinkingConfig: { thinkingBudget: 0 },
+          },
+        }),
+        signal: AbortSignal.timeout(12_000),
+      });
+      if (response.ok) {
+        const data = await response.json();
+        const text = (data.candidates?.[0]?.content?.parts || []).map((part) => part.text || '').join('');
+        if (text) return text;
+      } else {
+        const errText = await response.text().catch(() => '');
+        console.error('[ask] gemini error:', response.status, errText.slice(0, 200));
+        errors.push(`gemini:${response.status}`);
+      }
+    } catch (err) {
+      console.error('[ask] gemini exception:', err?.message || err);
+      errors.push('gemini:exception');
+    }
   }
 
-  if (process.env.GEMINI_API_KEY) {
-    const model = process.env.ASK_MODEL || 'gemini-2.5-flash';
-    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(process.env.GEMINI_API_KEY)}`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM }] },
-        contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: { maxOutputTokens: 300, temperature: 0.2 },
-      }),
-      signal,
-    });
-    if (!response.ok) return null;
-    const data = await response.json();
-    return (data.candidates?.[0]?.content?.parts || []).map((part) => part.text || '').join('');
+  if (anthropicKey) {
+    try {
+      const response = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'x-api-key': anthropicKey,
+          'anthropic-version': '2023-06-01',
+        },
+        body: JSON.stringify({
+          model: modelOverride || 'claude-haiku-4-5',
+          max_tokens: 300,
+          system: SYSTEM,
+          messages: [{ role: 'user', content: prompt }],
+        }),
+        signal: AbortSignal.timeout(12_000),
+      });
+      if (response.ok) {
+        const data = await response.json();
+        const text = (data.content || []).filter((part) => part.type === 'text').map((part) => part.text).join('');
+        if (text) return text;
+      } else {
+        const errText = await response.text().catch(() => '');
+        console.error('[ask] anthropic error:', response.status, errText.slice(0, 200));
+        errors.push(`anthropic:${response.status}`);
+      }
+    } catch (err) {
+      console.error('[ask] anthropic exception:', err?.message || err);
+      errors.push('anthropic:exception');
+    }
   }
 
-  return undefined;
+  return { errors };
 }
 
 export default async function handler(req, res) {
@@ -118,7 +165,7 @@ export default async function handler(req, res) {
     }
   }
 
-  const hasKey = Boolean(process.env.ANTHROPIC_API_KEY || process.env.GROQ_API_KEY || process.env.GEMINI_API_KEY);
+  const hasKey = Boolean(cleanEnv('ANTHROPIC_API_KEY') || cleanEnv('GROQ_API_KEY') || cleanEnv('GEMINI_API_KEY'));
   if (!hasKey) return res.status(503).json({ error: 'not_configured' });
 
   let body = req.body;
@@ -134,10 +181,10 @@ export default async function handler(req, res) {
   if (limited(ip)) return res.status(429).json({ error: 'rate_limited' });
 
   try {
-    const text = await callProvider(q);
-    if (!text) return res.status(502).json({ error: 'upstream' });
+    const result = await callProvider(q);
+    if (typeof result !== 'string') return res.status(502).json({ error: 'upstream', detail: result?.errors?.[0] || 'unknown' });
 
-    const json = text.match(/\{[\s\S]*\}/);
+    const json = result.match(/\{[\s\S]*\}/);
     if (!json) return res.status(502).json({ error: 'bad_output' });
 
     const parsed = JSON.parse(json[0]);

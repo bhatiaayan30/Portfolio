@@ -23,6 +23,7 @@ function withRouteMetadata(html, project, url) {
   result = setMeta(result, 'property', 'og:url', url);
   result = setMeta(result, 'name', 'twitter:title', `${project.title} | Ayan Bhatia`);
   result = setMeta(result, 'name', 'twitter:description', project.desc);
+  result = setMeta(result, 'name', 'description', project.desc);
   return result;
 }
 

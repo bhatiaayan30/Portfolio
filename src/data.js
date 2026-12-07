@@ -139,7 +139,7 @@ const rows = [
   ['Entrepreneurship II: Preparing for Launch', 'University of Illinois Urbana-Champaign · Coursera', '24 Aug 2025', 'Business', false, '', 'business-analytics', 'Top Universities'],
   ['Software Testing with AI Bootcamp', 'Physics Wallah', '12 Jul 2026', 'Testing', false, driveFile('1CRjygGv0P0UXhGZrfBVAq_dOqyFoi7FG'), 'beyond-tech', 'Physics Wallah'],
   ['Generative AI with Microsoft 365 and Copilot', 'Physics Wallah', '12 Jul 2026', 'AI', false, driveFile('10BjlhzuCn_ZAYhQIiAOc-LAOkrItQYYf'), 'beyond-tech', 'Physics Wallah'],
-  ['Basics of Data Analytics', 'Physics Wallah', '19 May 2026', 'Analytics', false, driveFile('14BA_58wYoygtFiMz2wbcFM14GRxlfIpW'), 'beyond-tech', 'Physics Wallah'],
+  ['Basics of Data Analytics', 'Physics Wallah', '19 May 2026', 'Analytics', false, driveFile('14BA_58wYoygtFiMz2wbcFM14GRxlfIpW'), 'business-analytics', 'Physics Wallah'],
   ['A2_Spanish', 'Busuu', '02 Dec 2026', 'Language', false, driveFile('1FZxfkJ-Ieme2jDkR6owQrj_ADLzcuQIz'), 'beyond-tech', 'Busuu'],
   ['A1_Spanish', 'Busuu', '18 Sep 2025', 'Language', false, driveFile('1Zkn5clvsrhCIideInn691s3XbtbyB2lF'), 'beyond-tech', 'Busuu'],
   ['AI Tools & Claude Workshop', 'Be10x', '20 Oct 2026', 'AI', false, driveFile('11WmlSAJ2NdHwCnFuF8eQbI6NlWxBI6Nl'), 'beyond-tech', 'Be10x'],
@@ -194,7 +194,7 @@ export const CREDENTIAL_TRACKS = [
   {
     id: 'beyond-tech',
     num: '05',
-    title: 'Beyond tech — language & productivity courses',
+    title: 'Beyond Tech & Languages',
     subtitle: 'Busuu · Physics Wallah · Be10x',
     takeaway: 'Language and productivity courses alongside learning records from Physics Wallah and Be10x.',
   },
@@ -239,3 +239,12 @@ export const SKILLS_DATA = [
 ];
 
 export const credentialAreas = new Set(credentials.map((c) => c.group)).size;
+
+// Hero "request trace" (see HeroTrace.jsx): one span per area of work.
+// from/to place each bar on the PLAN → BUILD → TEST → SHIP axis (0-100).
+export const TRACE_SPANS = [
+  { id: 'api', label: 'Backend', sub: 'Django REST · PostgreSQL', from: 0, to: 46, proof: '15+ secure REST APIs with JWT auth, OTP password reset and 3-tier role-based access, built during my Prodinit internship.', cta: 'See the internship', href: '#experience-apis' },
+  { id: 'ai', label: 'Applied AI', sub: 'Groq Llama · Scikit-learn · PyTorch', from: 22, to: 74, proof: 'Resume Analyzer AI scores resumes against job descriptions, reaching 90%+ ATS match accuracy and cutting manual review by 40%.', cta: 'Open the case study', href: '/work/resume-analyzer-ai/' },
+  { id: 'cloud', label: 'Cloud', sub: 'AWS · Cisco CCNA · Palo Alto', from: 48, to: 100, proof: 'AWS Academy Graduate in Cloud Architecting, plus Cisco CCNA coursework and Palo Alto Networks security certificates.', cta: 'Browse the credentials', href: '#credentials' },
+  { id: 'qa', label: 'Testing', sub: 'Postman · Regression suites', from: 8, to: 100, proof: 'Every endpoint I built at Prodinit was validated with Postman regression suites, backed by a Software Testing with AI bootcamp.', cta: 'See how I test', href: '#experience-async' },
+];

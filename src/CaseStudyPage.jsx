@@ -1,8 +1,22 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Github, Moon, Sun } from 'lucide-react';
 import { EMAIL, GITHUB, LINKEDIN, SKILLS_DATA, credentials, projects } from './data.js';
 import { track } from './analytics.js';
 
 export default function CaseStudyPage({ project }) {
+  const [dark, setDark] = useState(false);
+
+  useEffect(() => {
+    setDark(document.documentElement.dataset.theme === 'dark');
+  }, []);
+
+  function toggleTheme() {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.dataset.theme = next ? 'dark' : 'light';
+    try { localStorage.setItem('ayan-theme', next ? 'dark' : 'light'); } catch { /* ignore */ }
+  }
+
   const details = project.details;
   const projectIndex = projects.findIndex((item) => item.slug === project.slug);
   const nextProject = projects[(projectIndex + 1) % projects.length];
@@ -22,6 +36,9 @@ export default function CaseStudyPage({ project }) {
           </svg>
         </a>
         <span>AYAN BHATIA · PROJECT CASE STUDY</span>
+        <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} title={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
+          {dark ? <Sun size={16} /> : <Moon size={16} />}<span>{dark ? 'Light' : 'Dark'}</span>
+        </button>
         <a className="nav-contact" href="/#contact" onClick={() => track('nav_click', { target: 'contact', source: 'case_study_header' })}>Contact <ArrowUpRight size={15} /></a>
       </header>
 
@@ -45,14 +62,14 @@ export default function CaseStudyPage({ project }) {
             <span className="eyebrow">02 / THE SYSTEM</span>
             <h2>Architecture</h2>
             <p>{details.approach}</p>
-            <div className="architecture-flow" role="img" aria-label={'Architecture flow for ' + project.title + ', described in stages below'}>
+            <ol className="architecture-flow" aria-label={'Architecture flow for ' + project.title}>
               {details.pipeline.map((stage, index) => (
-                <div className="architecture-node" key={stage.step}>
+                <li className="architecture-node" key={stage.step}>
                   <span>STEP {stage.step}</span><strong>{stage.title}</strong><small>{stage.tech}</small><p>{stage.detail}</p>
                   {index < details.pipeline.length - 1 && <ArrowRight className="architecture-arrow" size={18} aria-hidden="true" />}
-                </div>
+                </li>
               ))}
-            </div>
+            </ol>
             <small className="architecture-caption">A step-by-step view of the system.</small>
           </section>
           <section className="case-route-section">

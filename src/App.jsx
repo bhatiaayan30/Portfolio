@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Award, BrainCircuit, BriefcaseBusiness, Check, Cloud, Code2,
+  ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Award, BrainCircuit, BriefcaseBusiness, Check,
   Download, FileText, Github, GraduationCap, Linkedin, Mail, Menu, Moon, Sun, X,
 } from 'lucide-react';
 import {
@@ -8,6 +8,7 @@ import {
   TESTIMONIAL, credentialAreas, credentials, projects,
 } from './data.js';
 import CaseStudyPage from './CaseStudyPage.jsx';
+import HeroAsk from './HeroAsk.jsx';
 import { track } from './analytics.js';
 
 const NAV = [['work', 'Work'], ['about', 'About'], ['skills', 'Skills'], ['experience', 'Experience'], ['credentials', 'Credentials']];
@@ -91,7 +92,7 @@ function ProjectVisual({ project, srSplit, onSrMove, onSrKeyDown }) {
             <div className="srgan-high"><span>4× SRGAN</span></div>
             <span className="srgan-handle" style={{ left: `${srSplit}%` }} aria-hidden="true"><span /></span>
           </div>
-          <span className="srgan-instructions">Hover to compare · DIV2K perceptual loss</span>
+          <span className="srgan-instructions">Drag to compare · DIV2K perceptual loss</span>
         </div>
       </>
     );
@@ -137,13 +138,13 @@ function PortfolioApp() {
   const [showAllCredentials, setShowAllCredentials] = useState(false);
   const [visitedTracks, setVisitedTracks] = useState(() => new Set(['highlights']));
   const [activeSection, setActiveSection] = useState('home');
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [scrollY, setScrollY] = useState(0);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const [srSplit, setSrSplit] = useState(52);
   const [copiedKey, setCopiedKey] = useState('');
   const [toast, setToast] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
   const [dark, setDark] = useState(false);
+  const scrollProgressRef = useRef(null);
   const copyTimerRef = useRef(null);
   const toastTimerRef = useRef(null);
   const skillPulseTimerRef = useRef(null);
@@ -161,9 +162,15 @@ function PortfolioApp() {
   useEffect(() => {
     const updateScroll = () => {
       const total = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollY(window.scrollY);
-      const percent = total > 0 ? Math.min(100, Math.max(0, (window.scrollY / total) * 100)) : 0;
-      setScrollProgress(percent);
+      const y = window.scrollY;
+      setShowBackToTop((prev) => {
+        const next = y > 600;
+        return prev === next ? prev : next;
+      });
+      const percent = total > 0 ? Math.min(100, Math.max(0, (y / total) * 100)) : 0;
+      if (scrollProgressRef.current) {
+        scrollProgressRef.current.style.width = `${percent}%`;
+      }
       [25, 50, 75, 100].forEach((depth) => {
         if (percent >= depth && recordOncePerSession(`ayan-scroll-depth-${depth}`)) {
           track('scroll_depth', { percent: depth });
@@ -210,11 +217,12 @@ function PortfolioApp() {
         const id = entry.target.id;
         const ratio = entry.isIntersecting ? entry.intersectionRatio : 0;
         visibleRatios.set(id, ratio);
-        if (ratio >= 0.5) {
+        const minRatio = window.innerWidth < 768 ? 0.25 : 0.45;
+        if (ratio >= minRatio) {
           if (viewTimers.has(id)) continue;
           const timer = setTimeout(() => {
             viewTimers.delete(id);
-            if (visibleRatios.get(id) < 0.5 || !recordOncePerSession(`ayan-section-view-${id}`)) return;
+            if ((visibleRatios.get(id) || 0) < minRatio || !recordOncePerSession(`ayan-section-view-${id}`)) return;
             track('section_view', {
               section_id: id,
               order_index: sectionOrder.get(id),
@@ -227,7 +235,7 @@ function PortfolioApp() {
           viewTimers.delete(id);
         }
       }
-    }, { threshold: [0, 0.5, 1] });
+    }, { threshold: [0, 0.25, 0.45, 1] });
 
     const revealObserver = new IntersectionObserver(
       (entries) => {
@@ -368,11 +376,17 @@ function PortfolioApp() {
   const handleTrackKeyDown = useCallback((e, index) => {
     const isNext = e.key === 'ArrowDown' || e.key === 'ArrowRight';
     const isPrev = e.key === 'ArrowUp' || e.key === 'ArrowLeft';
-    if (!isNext && !isPrev) return;
+    const isHome = e.key === 'Home';
+    const isEnd = e.key === 'End';
+    if (!isNext && !isPrev && !isHome && !isEnd) return;
     e.preventDefault();
-    const nextIndex = isNext
-      ? (index + 1) % CREDENTIAL_TRACKS.length
-      : (index - 1 + CREDENTIAL_TRACKS.length) % CREDENTIAL_TRACKS.length;
+    const nextIndex = isHome
+      ? 0
+      : isEnd
+        ? CREDENTIAL_TRACKS.length - 1
+        : isNext
+          ? (index + 1) % CREDENTIAL_TRACKS.length
+          : (index - 1 + CREDENTIAL_TRACKS.length) % CREDENTIAL_TRACKS.length;
     const targetTrack = CREDENTIAL_TRACKS[nextIndex];
     selectTrack(targetTrack.id);
     const tabs = e.currentTarget.parentElement?.querySelectorAll('[role="tab"]');
@@ -490,7 +504,7 @@ function PortfolioApp() {
             <a className="nav-contact" href="#contact" onClick={() => { track('nav_click', { target: 'contact', source: 'primary_nav' }); closeMenu(); }}>Let’s talk <ArrowUpRight size={15} /></a>
           </nav>
         </div>
-        <div className="scroll-progress" style={{ width: `${scrollProgress}%` }} aria-hidden="true" />
+        <div className="scroll-progress" ref={scrollProgressRef} aria-hidden="true" />
       </header>
 
       <main id="main">
@@ -508,7 +522,7 @@ function PortfolioApp() {
                 className="text-link"
                 href="/Ayan-Bhatia-Resume.pdf"
                 download
-                onClick={() => { track('hero_cta_click', { which: 'resume' }); track('resume_download'); showToast('Downloading résumé PDF…'); }}
+                onClick={() => { track('hero_cta_click', { which: 'resume' }); track('resume_download'); showToast('Downloading resume…'); }}
               >
                 Download resume <Download size={15} />
               </a>
@@ -528,12 +542,9 @@ function PortfolioApp() {
               </a>
             </div>
           </div>
-          <div className="hero-art" aria-hidden="true">
-            <div className="art-grid" /><div className="orbit orbit-one" /><div className="orbit orbit-two" />
-            <div className="art-core"><span>AB</span></div>
-            <div className="float-card card-code"><Code2 /><span>Backend<br />engineering</span></div>
-            <div className="float-card card-ai"><BrainCircuit /><span>Applied<br />AI &amp; ML</span></div>
-            <div className="float-card card-cloud"><Cloud /><span>Cloud<br />foundations</span></div>
+          <div className="hero-art">
+            <div className="art-grid" aria-hidden="true" />
+            <HeroAsk />
           </div>
         </section>
 
@@ -807,13 +818,13 @@ function PortfolioApp() {
                 })}
               </aside>
 
-              <div className="credential-feed" id="credential-panel" role="tabpanel" aria-labelledby={'credential-track-' + activeTrack}>
+              <div className="credential-feed" id="credential-panel" role="tabpanel" aria-labelledby={activeBrand || activePreset ? 'credential-panel-title' : 'credential-track-' + activeTrack}>
                 <div className="feed-head">
                   <div>
                     <div className="feed-kicker">
                       {activePreset ? `ROLE PRESET · ${activePreset === 'swe' ? 'BACKEND / SWE' : 'AI'}` : activeBrand ? `ISSUER FILTER · ${activeBrand.toUpperCase()}` : `TRACK ${currentTrackObj.num} · ${currentTrackObj.subtitle}`}
                     </div>
-                    <h3>{activePreset ? (activePreset === 'swe' ? 'Backend / SWE picks' : 'AI role picks') : activeBrand ? `${activeBrand} Credentials` : currentTrackObj.title}</h3>
+                    <h3 id="credential-panel-title">{activePreset ? (activePreset === 'swe' ? 'Backend / SWE picks' : 'AI role picks') : activeBrand ? `${activeBrand} Credentials` : currentTrackObj.title}</h3>
                     <p className="feed-takeaway">
                       {activePreset === 'swe'
                         ? 'AWS Cloud Architecting, Python Essentials 2, and Claude Code 101: cloud architecture, Python, and a current coding assistant workflow.'
@@ -871,7 +882,7 @@ function PortfolioApp() {
             <a
               className="button light contact-start"
               href={'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Opportunity for Ayan — [role]')}
-              data-tip="Opens & copies link"
+              data-tip="Opens mail & copies email"
               onClick={() => { track('cta_click', { name: 'start_conversation', section: 'contact' }); track('contact_start', { method: 'mailto' }); copyText(EMAIL, 'email', 'Email copied — opening your email app'); }}
             >
               Start a conversation <ArrowUpRight size={17} />
@@ -881,15 +892,33 @@ function PortfolioApp() {
                 type="button"
                 className={'contact-smart-link contact-email' + (copiedKey === 'email' ? ' is-copied' : '')}
                 data-tip={copiedKey === 'email' ? 'Email copied' : 'Click to copy email'}
-                onClick={() => { track('contact_start', { method: 'copy' }); copyText(EMAIL, 'email', ''); }}
+                onClick={() => { track('contact_start', { method: 'copy' }); copyText(EMAIL, 'email', 'Email copied to clipboard'); }}
                 aria-label={copiedKey === 'email' ? 'Email copied to clipboard' : 'Copy email address ' + EMAIL}
               >
                 <Mail size={16} aria-hidden="true" />
                 <span>{EMAIL}</span>
                 <span className="sr-only" role="status" aria-live="polite">{copiedKey === 'email' ? 'Email copied to clipboard' : ''}</span>
               </button>
-              <button type="button" className={'contact-smart-link' + (copiedKey === 'linkedin' ? ' is-copied' : '')} data-tip={copiedKey === 'linkedin' ? 'LinkedIn link copied' : 'Click to copy LinkedIn'} aria-label={copiedKey === 'linkedin' ? 'LinkedIn profile link copied' : 'Copy LinkedIn profile link'} onClick={() => { track('contact_start', { method: 'copy' }); copyText(LINKEDIN, 'linkedin', 'LinkedIn link copied'); }}><Linkedin size={15} aria-hidden="true" /> LinkedIn <ArrowUpRight size={13} aria-hidden="true" /></button>
-              <button type="button" className={'contact-smart-link' + (copiedKey === 'github' ? ' is-copied' : '')} data-tip={copiedKey === 'github' ? 'GitHub link copied' : 'Click to copy GitHub'} aria-label={copiedKey === 'github' ? 'GitHub profile link copied' : 'Copy GitHub profile link'} onClick={() => { track('contact_start', { method: 'copy' }); copyText(GITHUB, 'github', 'GitHub link copied'); }}><Github size={15} aria-hidden="true" /> GitHub <ArrowUpRight size={13} aria-hidden="true" /></button>
+              <a
+                className="contact-smart-link"
+                href={LINKEDIN}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-tip="Opens LinkedIn profile"
+                onClick={() => track('outbound_click', { destination: 'linkedin', source: 'contact' })}
+              >
+                <Linkedin size={15} aria-hidden="true" /> LinkedIn <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+              <a
+                className="contact-smart-link"
+                href={GITHUB}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-tip="Opens GitHub profile"
+                onClick={() => track('outbound_click', { destination: 'github_profile', source: 'contact' })}
+              >
+                <Github size={15} aria-hidden="true" /> GitHub <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
             </div>
             <a className="contact-resume" href="/Ayan-Bhatia-Resume.pdf" download onClick={() => { track('resume_download'); track('outbound_click', { destination: 'resume_pdf' }); }}>Download resume <Download size={15} /></a>
             <div className="contact-index">LET’S BUILD SOMETHING USEFUL · 2026</div>
@@ -904,7 +933,7 @@ function PortfolioApp() {
         <span className="footer-year">AYAN BHATIA · 2026</span>
       </footer>
 
-      {scrollY > 600 && (
+      {showBackToTop && (
         <a className="back-to-top" href="#home" aria-label="Back to top" title="Back to top" onClick={() => track('nav_click', { target: 'home', source: 'back_to_top' })}>
           <ArrowUp size={15} />
           <span>Top</span>

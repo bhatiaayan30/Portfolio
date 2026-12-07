@@ -6,7 +6,8 @@ Personal portfolio built with **React** and **Vite**, showcasing backend enginee
 
 ## Highlights
 
-- **Interactive Project Cards & Case Studies:** Custom UI previews (including an interactive `1× Bicubic` vs. `4× SRGAN` hover comparison) paired with modal case studies featuring clickable 4-stage system architecture pipelines and keyboard navigation (`←` / `→` / `Esc`).
+- **Interactive Project Cards & Case Studies:** Custom UI previews (including an interactive `1× Bicubic` vs. `4× SRGAN` drag comparison) linking to prerendered case-study pages (`/work/<slug>/`) with a 4-stage system architecture flow, related skills and credentials.
+- **Hero Request Trace:** A distributed-trace waterfall (Backend, Applied AI, Cloud, Testing) that auto-walks through each area of work and links to the matching proof.
 - **Guided Credentials Explorer:** Split-pane track navigator and issuer filter bar organizing 22 credentials across Cloud, Networking, Security, AI, Analytics, Business, and Languages, with direct links to available certificate PDFs.
 - **Thoughtful UX Details:** Light and dark mode with pre-paint persistence, scrollspy navigation, scroll progress indicator, click-to-copy contact links (`Email`, `LinkedIn`, `GitHub`), and responsive mobile layouts.
 
@@ -26,7 +27,8 @@ Portfolio/
 │   └── og-image.png
 ├── src/
 │   ├── App.jsx          # Main layout, scrollspy, project previews, credentials explorer
-│   ├── CaseStudy.jsx    # Accessible case study modal with architecture pipeline
+│   ├── CaseStudyPage.jsx # Prerendered /work/<slug>/ case-study route
+│   ├── HeroTrace.jsx    # Interactive hero trace waterfall
 │   ├── data.js          # Projects, credentials, tracks, and profile links
 │   ├── main.jsx         # Application entry point
 │   └── style.css        # Light/dark tokens, layout, and responsive styles

@@ -100,8 +100,10 @@ h2 em, .hero h1 em { font-family: Georgia, serif; font-weight: 400; letter-spaci
 @keyframes orbitOne { from { transform: rotate(-32deg) scaleY(.55); } to { transform: rotate(328deg) scaleY(.55); } }
 @keyframes orbitTwo { from { transform: rotate(55deg) scaleY(.65); } to { transform: rotate(415deg) scaleY(.65); } }
 @keyframes floatCard { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-.reveal-section { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
-.reveal-section.revealed { opacity: 1; transform: translateY(0); }
+.reveal-section { opacity: 1; transform: none; }
+.has-js-reveal .reveal-section { transition: opacity .5s ease, transform .5s ease; }
+.has-js-reveal .reveal-section:not(.revealed) { opacity: 0; transform: translateY(14px); }
+.has-js-reveal .reveal-section.revealed { opacity: 1; transform: translateY(0); }
 .scroll-cue { position: absolute; bottom: 26px; left: 0; display: flex; align-items: center; gap: 13px; font: 11px var(--mono); letter-spacing: .11em; color: var(--muted); }
 .ticker { height: 57px; display: flex; align-items: center; overflow: hidden; background: var(--green); color: var(--on-green); }
 .ticker div { display: flex; align-items: center; gap: 34px; min-width: max-content; white-space: nowrap; font: 12px var(--mono); letter-spacing: .1em; animation: marquee 40s linear infinite; }

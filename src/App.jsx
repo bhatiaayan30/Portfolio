@@ -13,15 +13,6 @@ const NAV = [['work', 'Work'], ['about', 'About'], ['experience', 'Experience'],
 const FILTERS = ['All', 'AI', 'Machine learning', 'Deep learning'];
 const TICKER = ['PYTHON', 'DJANGO REST', 'AWS CLOUD ARCHITECT', 'CCNA', 'PALO ALTO SECURITY', 'CLAUDE CODE', 'POSTGRESQL', 'PYTORCH'];
 
-// Saved choice wins; otherwise follow the visitor's system setting.
-function getInitialDark() {
-  try {
-    const saved = localStorage.getItem('ayan-theme');
-    if (saved === 'dark' || saved === 'light') return saved === 'dark';
-  } catch { /* storage unavailable */ }
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
-}
-
 function ProjectVisual({ project, srSplit, onSrMove }) {
   const Icon = project.icon;
   if (project.image) {
@@ -100,7 +91,7 @@ function ProjectVisual({ project, srSplit, onSrMove }) {
   );
 }
 
-export default function App() {
+export default function App({ initialPath = '/' } = {}) {
   const [filter, setFilter] = useState('All');
   const [skillCat, setSkillCat] = useState('All');
   const [activeSkillName, setActiveSkillName] = useState(null);
@@ -114,13 +105,13 @@ export default function App() {
   const [toast, setToast] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeProject, setActiveProject] = useState(null);
-  const [dark, setDark] = useState(getInitialDark);
+  const [dark, setDark] = useState(false);
   const copyTimerRef = useRef(null);
   const toastTimerRef = useRef(null);
 
   useEffect(() => {
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  }, [dark]);
+    setDark(document.documentElement.dataset.theme === 'dark');
+  }, []);
 
   useEffect(() => {
     const onKey = (e) => { if (e.key === 'Escape') setMenuOpen(false); };
@@ -146,6 +137,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    document.documentElement.classList.add('has-js-reveal');
     if (typeof IntersectionObserver === 'undefined') {
       document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('revealed'));
       return;
@@ -186,6 +178,7 @@ export default function App() {
   function toggleTheme() {
     const next = !dark;
     setDark(next);
+    document.documentElement.dataset.theme = next ? 'dark' : 'light';
     try { localStorage.setItem('ayan-theme', next ? 'dark' : 'light'); } catch { /* ignore */ }
   }
 

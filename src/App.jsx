@@ -585,9 +585,8 @@ function PortfolioApp() {
                 <div className="anecdote-placeholder">TODO(ayan): Supply a real 3–4 line build / fail / learn anecdote.</div>
               </div>
               <div className="about-side">
-                <div className="about-photo-placeholder" role="img" aria-label="Portrait of Ayan Bhatia; photo to be supplied">
-                  <span>PHOTO</span>
-                  <small>TODO(ayan): Add your photo at /images/ayan-bhatia.jpg</small>
+                <div className="about-photo">
+                  <img src="/images/ayan-bhatia.jpg" alt="Ayan Bhatia in a navy suit and glasses, standing outdoors." width="720" height="900" loading="lazy" />
                 </div>
               </div>
             </div>

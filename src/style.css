@@ -198,9 +198,8 @@ h2 em, .hero h1 em { font-family: Georgia, serif; font-weight: 400; letter-spaci
 .currently-building { margin: 19px 0 0; padding: 13px 15px; background: var(--surface); border-left: 3px solid var(--accent); }
 .currently-building strong { display: block; margin-bottom: 3px; }
 .anecdote-placeholder { margin-top: 12px; padding: 14px 16px; border: 1px dashed var(--line); color: var(--muted); font: 13px/1.65 var(--mono); }
-.about-photo-placeholder { min-height: 315px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 22px; background: color-mix(in srgb, var(--surface) 65%, var(--soft)); border: 1px dashed var(--muted); text-align: center; }
-.about-photo-placeholder > span { width: 106px; height: 106px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--muted); font: 11px var(--mono); letter-spacing: .12em; }
-.about-photo-placeholder small { max-width: 210px; color: var(--muted); font: 11px/1.55 var(--mono); }
+.about-photo { overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+.about-photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 28%; }
 .skills-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 22px; }
 .skills-label { font: 10px var(--mono); letter-spacing: .1em; color: var(--muted); }
 .skill-tabs { display: flex; flex-wrap: wrap; gap: 6px; }

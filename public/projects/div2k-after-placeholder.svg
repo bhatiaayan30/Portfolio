@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" fill="none">
+  <rect width="720" height="420" fill="#d9e1d5"/>
+  <rect y="256" width="720" height="164" fill="#7f8c6a"/>
+  <path d="M0 281 160 92l150 186 112-122 180 170 118-107v201H0V281Z" fill="#72836d"/>
+  <path d="M38 286 164 132l108 154H38ZM313 277l111-119 129 119H313ZM477 281l124-133 103 133H477Z" fill="#eff0e1"/>
+  <circle cx="574" cy="80" r="33" fill="#d7ed78"/>
+  <path d="M164 132v154m-126 0h234m41-9h229m58 4 124-133m-216 13 129 119" stroke="#fbfaf6" stroke-opacity=".75" stroke-width="3"/>
+  <rect x="24" y="24" width="672" height="372" rx="12" stroke="#fbfaf6" stroke-opacity=".8" stroke-width="2"/>
+  <rect x="36" y="342" width="260" height="36" rx="5" fill="#172c25" fill-opacity=".9"/>
+  <text x="50" y="365" fill="#f6f5ee" font-family="Arial,sans-serif" font-size="14" font-weight="700">TODO · SRGAN OUTPUT IMAGE</text>
+</svg>

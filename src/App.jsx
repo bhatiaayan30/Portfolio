@@ -1,62 +1,48 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Award, BrainCircuit, BriefcaseBusiness, Check, Cloud, Code2,
-  Download, ExternalLink, FileText, FolderOpen, Github, GraduationCap, Linkedin, Mail, MapPin, Menu, Moon, Sun, X,
+  Download, ExternalLink, FileText, Github, GraduationCap, Linkedin, Mail, Menu, Moon, Sun, X,
 } from 'lucide-react';
 import {
-  CERT_FOLDER, CREDENTIAL_TRACKS, EMAIL, GITHUB, INTERNSHIP_CERT, ISSUER_CHIPS, LINKEDIN, SKILL_CATEGORIES, SKILLS_DATA,
-  credentialAreas, credentials, projects,
+  CREDENTIAL_TRACKS, EMAIL, GITHUB, INTERNSHIP_CERT, ISSUER_CHIPS, LINKEDIN, SKILL_CATEGORIES, SKILLS_DATA,
+  TESTIMONIAL, credentialAreas, credentials, projects,
 } from './data.js';
-import CaseStudy from './CaseStudy.jsx';
+import CaseStudyPage from './CaseStudyPage.jsx';
+import { track } from './analytics.js';
 
-const NAV = [['work', 'Work'], ['about', 'About'], ['experience', 'Experience'], ['credentials', 'Credentials']];
-const FILTERS = ['All', 'AI', 'Machine learning', 'Deep learning'];
+const NAV = [['work', 'Work'], ['about', 'About'], ['skills', 'Skills'], ['experience', 'Experience'], ['credentials', 'Credentials']];
 const TICKER = ['PYTHON', 'DJANGO REST', 'AWS CLOUD ARCHITECT', 'CCNA', 'PALO ALTO SECURITY', 'CLAUDE CODE', 'POSTGRESQL', 'PYTORCH'];
+const EXPERIENCE_SKILL_TARGETS = {
+  'Django REST Framework': ['experience-apis', '15+ secure REST APIs'],
+  SQL: ['experience-modules', 'Tenant-isolated data modules'],
+  PostgreSQL: ['experience-modules', 'PostgreSQL backend modules'],
+  Django: ['experience-modules', 'Django REST Framework modules'],
+  Python: ['experience-modules', 'Python backend modules'],
+  Celery: ['experience-async', 'Celery and Redis async email'],
+  Redis: ['experience-async', 'Celery and Redis async email'],
+  'AWS Cloud Architecting': ['experience-async', 'AWS S3 media storage'],
+  'Postman API Testing': ['experience-async', 'Postman regression suites'],
+  'Data Structures & Algorithms': ['experience-education', 'KIIT Computer Science education'],
+  'C++': ['experience-education', 'KIIT Computer Science education'],
+};
 
-function ProjectVisual({ project, srSplit, onSrMove }) {
-  const Icon = project.icon;
+function recordOncePerSession(key) {
+  try {
+    if (window.sessionStorage.getItem(key) === '1') return false;
+    window.sessionStorage.setItem(key, '1');
+  } catch {
+    // Keep the interaction usable when session storage is unavailable.
+  }
+  return true;
+}
+
+function ProjectVisual({ project, srSplit, onSrMove, onSrKeyDown }) {
   if (project.image) {
-    return <img src={project.image} alt={project.imageAlt || project.title + ' screenshot'} loading="lazy" />;
-  }
-
-  if (project.visualType === 'ats') {
     return (
       <>
         <span className="project-no">PROJECT / {project.n}</span>
-        <div className="mini-ui ats-ui" aria-hidden="true">
-          <div className="mini-ui-top">
-            <span>ATS MATCH</span>
-            <strong>92% FIT</strong>
-          </div>
-          <div className="mini-bar"><span style={{ width: '92%' }} /></div>
-          <div className="mini-chips">
-            <span>Django ✓</span>
-            <span>Llama-3 ✓</span>
-            <span>GCP ✓</span>
-          </div>
-          <div className="mini-meta">100+ profiles · 40% faster review</div>
-        </div>
-        <span className="visual-caption">{project.category.toUpperCase()}</span>
-      </>
-    );
-  }
-
-  if (project.visualType === 'matrix') {
-    return (
-      <>
-        <span className="project-no">PROJECT / {project.n}</span>
-        <div className="mini-ui matrix-ui" aria-hidden="true">
-          <div className="mini-ui-top">
-            <span>COSINE SIMILARITY</span>
-            <strong>100K RATINGS</strong>
-          </div>
-          <div className="matrix-rows">
-            <div><span>User × Item #14</span><b>0.94</b><i style={{ width: '94%' }} /></div>
-            <div><span>User × Item #08</span><b>0.89</b><i style={{ width: '89%' }} /></div>
-            <div><span>Content Signal</span><b>0.84</b><i style={{ width: '84%' }} /></div>
-          </div>
-        </div>
-        <span className="visual-caption">{project.category.toUpperCase()}</span>
+        <img className="project-image" src={project.image} alt={project.imageAlt || project.title + ' illustrative preview'} loading="lazy" width="720" height="420" />
+        <span className="visual-caption">ILLUSTRATIVE PREVIEW · TODO: REPLACE WITH PROJECT SCREENSHOT</span>
       </>
     );
   }
@@ -65,49 +51,92 @@ function ProjectVisual({ project, srSplit, onSrMove }) {
     return (
       <>
         <span className="project-no">PROJECT / {project.n}</span>
-        <div className="mini-ui srgan-ui" aria-hidden="true" onMouseMove={onSrMove}>
+        <div
+          className="srgan-slider"
+          role="slider"
+          tabIndex={0}
+          aria-label="Drag to compare"
+          aria-valuemin={18}
+          aria-valuemax={82}
+          aria-valuenow={srSplit}
+          aria-valuetext={`${srSplit}% comparison split`}
+          onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); onSrMove(e); }}
+          onPointerMove={(e) => { if (e.buttons > 0 || e.pointerType === 'touch') onSrMove(e); }}
+          onKeyDown={onSrKeyDown}
+        >
           <div className="srgan-compare">
-            <div className="srgan-low" style={{ width: `${srSplit}%` }}>
-              <span>1× BICUBIC</span>
-            </div>
-            <div className="srgan-high">
-              <span>4× SRGAN</span>
-            </div>
-            <div className="srgan-handle" style={{ left: `${srSplit}%` }} />
+            <img className="srgan-before" src={project.imageBefore} alt="TODO placeholder for the low-resolution DIV2K input image." loading="lazy" width="720" height="420" draggable="false" />
+            <img className="srgan-after" src={project.imageAfter} alt="TODO placeholder for the SRGAN output image." loading="lazy" width="720" height="420" draggable="false" style={{ clipPath: `inset(0 0 0 ${srSplit}%)` }} />
+            <span className="srgan-label srgan-label-before">1× BICUBIC · PLACEHOLDER</span>
+            <span className="srgan-label srgan-label-after">4× SRGAN · PLACEHOLDER</span>
+            <span className="srgan-handle" style={{ left: `${srSplit}%` }} aria-hidden="true"><span /></span>
           </div>
-          <div className="mini-meta">Hover to compare · DIV2K perceptual loss</div>
+          <span className="srgan-instructions">Drag to compare · use ← and → keys</span>
         </div>
-        <span className="visual-caption">{project.category.toUpperCase()}</span>
+        <span className="visual-caption">TODO(ayan): Replace /projects/div2k-before-placeholder.svg and /projects/div2k-after-placeholder.svg with a real DIV2K pair.</span>
       </>
     );
   }
 
+  return null;
+}
+
+function CredentialItem({ credential, onOpen = () => {} }) {
   return (
-    <>
-      <span className="project-no">PROJECT / {project.n}</span>
-      <div className="visual-shape"><Icon size={52} strokeWidth={1.2} /><span className="shape-ring" /><span className="shape-ring ring-two" /></div>
-      <span className="visual-caption">{project.category.toUpperCase()}</span>
-    </>
+    <article className="credential" id={'credential-' + credential.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>
+      <div className="credential-icon" aria-hidden="true"><Award size={18} /></div>
+      <div className="credential-name">
+        <span>{credential.group}</span>
+        <h3>{credential.title}</h3>
+        <p>{credential.issuer}</p>
+      </div>
+      <time>{credential.date || 'Completed'}</time>
+      <div className="credential-actions" role="group" aria-label={credential.title + ' links'}>
+        {credential.fileUrl ? (
+          <a className="credential-action" href={credential.fileUrl} target="_blank" rel="noopener noreferrer" aria-label={'View PDF for ' + credential.title + ' (opens in a new tab)'} onClick={() => { track('certificate_open', { credential: credential.title, type: 'pdf' }); onOpen(credential, 'pdf'); track('outbound_click', { destination: 'certificate_pdf' }); }}>
+            View PDF <FileText size={14} aria-hidden="true" />
+          </a>
+        ) : (
+          <span className="credential-missing"><strong>View PDF</strong><small>TODO(ayan): Add PDF URL</small></span>
+        )}
+        {credential.url ? (
+          <a className="credential-action secondary" href={credential.url} target="_blank" rel="noopener noreferrer" aria-label={'Verify ' + credential.title + ' (opens in a new tab)'} onClick={() => { track('certificate_open', { credential: credential.title, type: 'verify' }); onOpen(credential, 'verify'); track('outbound_click', { destination: 'certificate_verification' }); }}>
+            Verify <ExternalLink size={14} aria-hidden="true" />
+          </a>
+        ) : (
+          <span className="credential-missing"><strong>Verify</strong><small>TODO(ayan): Add verification URL</small></span>
+        )}
+      </div>
+    </article>
   );
 }
 
 export default function App({ initialPath = '/' } = {}) {
-  const [filter, setFilter] = useState('All');
+  const match = initialPath.match(/^\/work\/([^/]+)\/?$/);
+  const project = match && projects.find((item) => item.slug === match[1]);
+  if (project) return <CaseStudyPage project={project} />;
+  return <PortfolioApp />;
+}
+
+function PortfolioApp() {
   const [skillCat, setSkillCat] = useState('All');
-  const [activeSkillName, setActiveSkillName] = useState(null);
+  const [activeSkillName, setActiveSkillName] = useState('Django REST Framework');
   const [activeTrack, setActiveTrack] = useState('highlights');
   const [activeBrand, setActiveBrand] = useState('');
+  const [activePreset, setActivePreset] = useState('');
+  const [showAllCredentials, setShowAllCredentials] = useState(false);
   const [visitedTracks, setVisitedTracks] = useState(() => new Set(['highlights']));
   const [activeSection, setActiveSection] = useState('home');
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [scrollY, setScrollY] = useState(0);
   const [srSplit, setSrSplit] = useState(52);
   const [copiedKey, setCopiedKey] = useState('');
   const [toast, setToast] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeProject, setActiveProject] = useState(null);
   const [dark, setDark] = useState(false);
   const copyTimerRef = useRef(null);
   const toastTimerRef = useRef(null);
+  const skillPulseTimerRef = useRef(null);
 
   useEffect(() => {
     setDark(document.documentElement.dataset.theme === 'dark');
@@ -122,7 +151,14 @@ export default function App({ initialPath = '/' } = {}) {
   useEffect(() => {
     const updateScroll = () => {
       const total = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(total > 0 ? Math.min(100, Math.max(0, (window.scrollY / total) * 100)) : 0);
+      setScrollY(window.scrollY);
+      const percent = total > 0 ? Math.min(100, Math.max(0, (window.scrollY / total) * 100)) : 0;
+      setScrollProgress(percent);
+      [25, 50, 75, 100].forEach((depth) => {
+        if (percent >= depth && recordOncePerSession(`ayan-scroll-depth-${depth}`)) {
+          track('scroll_depth', { percent: depth });
+        }
+      });
     };
     updateScroll();
     window.addEventListener('scroll', updateScroll, { passive: true });
@@ -133,6 +169,7 @@ export default function App({ initialPath = '/' } = {}) {
     return () => {
       if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
       if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+      if (skillPulseTimerRef.current) clearTimeout(skillPulseTimerRef.current);
     };
   }, []);
 
@@ -154,6 +191,34 @@ export default function App({ initialPath = '/' } = {}) {
       { rootMargin: '-32% 0px -52% 0px', threshold: 0 },
     );
 
+    const observedSections = Array.from(document.querySelectorAll('main > section[id]'));
+    const sectionOrder = new Map(observedSections.map((section, index) => [section.id, index]));
+    const visibleRatios = new Map();
+    const viewTimers = new Map();
+    const sectionViewObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const id = entry.target.id;
+        const ratio = entry.isIntersecting ? entry.intersectionRatio : 0;
+        visibleRatios.set(id, ratio);
+        if (ratio >= 0.5) {
+          if (viewTimers.has(id)) continue;
+          const timer = setTimeout(() => {
+            viewTimers.delete(id);
+            if (visibleRatios.get(id) < 0.5 || !recordOncePerSession(`ayan-section-view-${id}`)) return;
+            track('section_view', {
+              section_id: id,
+              order_index: sectionOrder.get(id),
+              device: window.innerWidth < 768 ? 'mobile' : 'desktop',
+            });
+          }, 1000);
+          viewTimers.set(id, timer);
+        } else if (viewTimers.has(id)) {
+          clearTimeout(viewTimers.get(id));
+          viewTimers.delete(id);
+        }
+      }
+    }, { threshold: [0, 0.5, 1] });
+
     const revealObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -166,11 +231,16 @@ export default function App({ initialPath = '/' } = {}) {
       { threshold: 0.06 },
     );
 
-    document.querySelectorAll('main > section[id]').forEach((el) => sectionObserver.observe(el));
+    observedSections.forEach((el) => {
+      sectionObserver.observe(el);
+      sectionViewObserver.observe(el);
+    });
     document.querySelectorAll('[data-reveal]').forEach((el) => revealObserver.observe(el));
 
     return () => {
       sectionObserver.disconnect();
+      sectionViewObserver.disconnect();
+      viewTimers.forEach((timer) => clearTimeout(timer));
       revealObserver.disconnect();
     };
   }, []);
@@ -183,19 +253,11 @@ export default function App({ initialPath = '/' } = {}) {
   }
 
   const closeMenu = () => setMenuOpen(false);
-  const closeCase = useCallback(() => setActiveProject(null), []);
-
-  // Filters only earn their space once there are more than a handful of projects.
-  const showFilters = projects.length > 4;
-  const shown = useMemo(
-    () => (filter === 'All' ? projects : projects.filter((p) => p.category.includes(filter) || p.tags.some((t) => t.toLowerCase().includes(filter.toLowerCase())))),
-    [filter],
-  );
+  const shown = projects;
 
   const trackCounts = useMemo(() => {
     const counts = {
       highlights: credentials.filter((c) => c.featured).length,
-      all: credentials.length,
     };
     for (const c of credentials) {
       counts[c.track] = (counts[c.track] || 0) + 1;
@@ -213,6 +275,8 @@ export default function App({ initialPath = '/' } = {}) {
 
   const selectTrack = useCallback((trackId) => {
     setActiveBrand('');
+    setActivePreset('');
+    setShowAllCredentials(false);
     setActiveTrack(trackId);
     setVisitedTracks((prev) => {
       if (prev.has(trackId)) return prev;
@@ -223,14 +287,37 @@ export default function App({ initialPath = '/' } = {}) {
   }, []);
 
   const toggleBrand = useCallback((brand) => {
+    setShowAllCredentials(false);
+    setActivePreset('');
     setActiveBrand((prev) => (prev === brand ? '' : brand));
   }, []);
+
+  const followSkillProof = useCallback((e, targetId, trackId) => {
+    e.preventDefault();
+    if (trackId) selectTrack(trackId);
+    const target = document.getElementById(targetId);
+    if (!target) return;
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+    if (reducedMotion) return;
+    target.classList.remove('skill-proof-pulse');
+    void target.offsetWidth;
+    target.classList.add('skill-proof-pulse');
+    if (skillPulseTimerRef.current) clearTimeout(skillPulseTimerRef.current);
+    skillPulseTimerRef.current = setTimeout(() => target.classList.remove('skill-proof-pulse'), 1400);
+  }, [selectTrack]);
 
   const handleSrMove = useCallback((e) => {
     const rect = e.currentTarget.getBoundingClientRect();
     if (!rect.width) return;
     const pct = ((e.clientX - rect.left) / rect.width) * 100;
     setSrSplit(Math.max(18, Math.min(82, Math.round(pct))));
+  }, []);
+
+  const handleSrKeyDown = useCallback((e) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+    e.preventDefault();
+    setSrSplit((value) => e.key === 'Home' ? 18 : e.key === 'End' ? 82 : Math.max(18, Math.min(82, value + (e.key === 'ArrowRight' ? 4 : -4))));
   }, []);
 
   const showToast = useCallback((message) => {
@@ -290,33 +377,39 @@ export default function App({ initialPath = '/' } = {}) {
     () => (activeSkillName ? shownSkills.find((s) => s.name === activeSkillName) || null : null),
     [activeSkillName, shownSkills],
   );
+  const activeSkillProjectIndices = useMemo(() => {
+    if (!activeSkill) return [];
+    const indices = activeSkill.projectIndices || (typeof activeSkill.projectIndex === 'number' ? [activeSkill.projectIndex] : []);
+    return [...new Set(indices)].filter((index) => projects[index]);
+  }, [activeSkill]);
 
   const selectSkillCategory = useCallback((cat) => {
     setSkillCat(cat);
     if (cat === 'All') {
-      setActiveSkillName(null);
+      setActiveSkillName('Django REST Framework');
+      track('skill_proof_view', { skill: 'Django REST Framework', filter_tab: cat });
       return;
     }
     const firstMatch = SKILLS_DATA.find((s) => s.cat === cat);
     setActiveSkillName(firstMatch ? firstMatch.name : null);
+    if (firstMatch) track('skill_proof_view', { skill: firstMatch.name, filter_tab: cat });
   }, []);
 
-  const openSkillInstance = useCallback((skill) => {
-    if (typeof skill.projectIndex === 'number' && projects[skill.projectIndex]) {
-      setActiveProject(projects[skill.projectIndex]);
-      return;
-    }
-    if (skill.trackId) {
-      selectTrack(skill.trackId);
-    }
-    if (skill.href) {
-      const target = document.querySelector(skill.href);
-      target?.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, [selectTrack]);
+  const selectSkill = useCallback((skill) => {
+    setActiveSkillName(skill.name);
+    track('skill_proof_view', { skill: skill.name, filter_tab: skillCat });
+  }, [skillCat]);
+
+  const selectCredentialPreset = useCallback((preset) => {
+    const next = activePreset === preset ? '' : preset;
+    setActiveBrand('');
+    setShowAllCredentials(false);
+    setActivePreset(next);
+    track('credential_filter', { filter_type: 'role_preset', value: next || 'cleared' });
+  }, [activePreset]);
 
   const currentTrackObj = CREDENTIAL_TRACKS.find((t) => t.id === activeTrack) || CREDENTIAL_TRACKS[0];
-  const guidedTrackIds = ['highlights', 'cloud-security', 'ai-coding', 'business-analytics', 'languages-experience'];
+  const guidedTrackIds = ['highlights', 'cloud-security', 'ai-coding', 'business-analytics', 'beyond-tech'];
   const exploredCount = guidedTrackIds.filter((id) => visitedTracks.has(id)).length;
   const currentTrackIndex = CREDENTIAL_TRACKS.findIndex((t) => t.id === activeTrack);
   const prevTrack = currentTrackIndex > 0 ? CREDENTIAL_TRACKS[currentTrackIndex - 1] : null;
@@ -324,19 +417,39 @@ export default function App({ initialPath = '/' } = {}) {
     ? CREDENTIAL_TRACKS[currentTrackIndex + 1]
     : CREDENTIAL_TRACKS[0];
 
+  useEffect(() => {
+    if (recordOncePerSession(`ayan-credential-track-view-${activeTrack}`)) {
+      track('credential_track_view', { track: activeTrack, tracks_viewed: exploredCount });
+    }
+  }, [activeTrack, exploredCount]);
+
   const visibleCredentials = useMemo(() => {
     if (activeBrand) return credentials.filter((c) => c.brand === activeBrand);
-    if (activeTrack === 'all') return credentials;
+    if (activePreset === 'swe') return credentials.filter((c) => ['AWS Academy Graduate - Cloud Architecting', 'Python Essentials 2', 'Claude Code 101'].includes(c.title));
+    if (activePreset === 'ai') return credentials.filter((c) => ['Claude Code 101', 'Claude 101', 'Generative AI with Microsoft 365 and Copilot', 'Software Testing with AI Bootcamp'].includes(c.title));
     if (activeTrack === 'highlights') return credentials.filter((c) => c.featured);
     return credentials.filter((c) => c.track === activeTrack);
-  }, [activeBrand, activeTrack]);
+  }, [activeBrand, activePreset, activeTrack]);
+
+  const credentialKinds = useMemo(() => ({
+    professional: credentials.filter((credential) => credential.type === 'professional').length,
+    courses: credentials.filter((credential) => credential.type === 'course').length,
+    experience: credentials.filter((credential) => credential.type === 'experience').length,
+  }), []);
+  const allCredentialGroups = useMemo(
+    () => CREDENTIAL_TRACKS.filter((track) => track.id !== 'highlights').map((track) => ({
+      track,
+      items: credentials.filter((credential) => credential.track === track.id),
+    })),
+    [],
+  );
 
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header">
         <div className="header-inner">
-          <a className="brand" href="#home" aria-label="Ayan Bhatia, back to top">
+          <a className="brand" href="#home" aria-label="Ayan Bhatia, back to top" onClick={() => track('nav_click', { target: 'home', source: 'brand' })}>
             <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
               <rect x="1" y="1" width="38" height="38" rx="9" className="brand-bg" />
               <text x="8" y="26" className="brand-text">AB</text>
@@ -347,12 +460,16 @@ export default function App({ initialPath = '/' } = {}) {
             <strong>AYAN BHATIA</strong>
             <span>BACKEND <i>·</i> APPLIED AI <i>·</i> CLOUD</span>
           </div>
-          <button className="menu-toggle" onClick={() => setMenuOpen((o) => !o)} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls="primary-nav">
-            {menuOpen ? <X /> : <Menu />}
-          </button>
+          <div className="header-quick-actions">
+            <span className="mobile-status">Reading <strong>{NAV.find(([id]) => id === activeSection)?.[1] || 'Top'}</strong></span>
+            <a className="mobile-contact" href="#contact" onClick={() => { track('nav_click', { target: 'contact', source: 'mobile_header' }); closeMenu(); }}>Contact <ArrowUpRight size={14} /></a>
+            <button className="menu-toggle" onClick={() => setMenuOpen((o) => !o)} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls="primary-nav">
+              {menuOpen ? <X /> : <Menu />}
+            </button>
+          </div>
           <nav id="primary-nav" aria-label="Primary" className={menuOpen ? 'open' : ''}>
             {NAV.map(([id, label]) => (
-              <a key={id} href={'#' + id} className={activeSection === id ? 'active' : ''} onClick={closeMenu}>
+              <a key={id} href={'#' + id} className={activeSection === id ? 'active' : ''} aria-current={activeSection === id ? 'location' : undefined} onClick={() => { track('nav_click', { target: id, source: 'primary_nav' }); closeMenu(); }}>
                 {label}
                 {id === 'credentials' && <span className="nav-count">{credentials.length}</span>}
               </a>
@@ -360,7 +477,7 @@ export default function App({ initialPath = '/' } = {}) {
             <button className="theme-toggle" onClick={toggleTheme} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} title={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
               {dark ? <Sun size={16} /> : <Moon size={16} />}<span>{dark ? 'Light' : 'Dark'}</span>
             </button>
-            <a className="nav-contact" href="#contact" onClick={closeMenu}>Let’s talk <ArrowUpRight size={15} /></a>
+            <a className="nav-contact" href="#contact" onClick={() => { track('nav_click', { target: 'contact', source: 'primary_nav' }); closeMenu(); }}>Let’s talk <ArrowUpRight size={15} /></a>
           </nav>
         </div>
         <div className="scroll-progress" style={{ width: `${scrollProgress}%` }} aria-hidden="true" />
@@ -376,47 +493,42 @@ export default function App({ initialPath = '/' } = {}) {
             <h1>Building useful<br /><em>things with</em><br />code &amp; curiosity<span className="period">.</span></h1>
             <p className="hero-lead">I’m Ayan Bhatia, a software engineer exploring the space where <strong>backend systems, AI, and real-world problems</strong> meet.</p>
             <div className="hero-actions">
-              <a className="button dark" href="#work">Explore my work <ArrowDownRight size={17} /></a>
+              <a className="button dark" href="#work" onClick={() => { track('hero_cta_click', { which: 'builds' }); track('cta_click', { name: 'see_builds', section: 'hero' }); }}>See the builds <ArrowDownRight size={17} /></a>
               <a
                 className="text-link"
                 href="/Ayan-Bhatia-Resume.pdf"
                 download
-                onClick={() => showToast('Downloading résumé PDF…')}
+                onClick={() => { track('hero_cta_click', { which: 'resume' }); track('resume_download'); showToast('Downloading résumé PDF…'); }}
               >
                 Download resume <Download size={15} />
               </a>
             </div>
-            <div className="hero-meta"><span><MapPin size={14} /> Hisar, India</span><span>B.Tech CS ’26 · Open to SWE &amp; AI roles</span></div>
             <div className="hero-proof" aria-label="Quick portfolio highlights">
-              <a className="proof-pill" href="#credentials">
+              <a className="proof-pill" href="#credentials" onClick={() => track('nav_click', { target: 'credentials', source: 'hero_proof' })}>
                 <strong>{credentials.length} Verified Credentials</strong>
-                <span>AWS · Cisco · Palo Alto · Anthropic</span>
-                <ArrowUpRight size={14} />
+                <ArrowRight size={14} aria-hidden="true" />
               </a>
-              <a className="proof-pill" href="#work">
+              <a className="proof-pill" href="#work" onClick={() => track('nav_click', { target: 'work', source: 'hero_proof' })}>
                 <strong>{projects.length} Shipped Builds</strong>
-                <span>90%+ ATS accuracy · 4× SRGAN</span>
-                <ArrowUpRight size={14} />
+                <ArrowRight size={14} aria-hidden="true" />
               </a>
-              <a className="proof-pill" href="#experience">
+              <a className="proof-pill" href="#experience" onClick={() => track('nav_click', { target: 'experience', source: 'hero_proof' })}>
                 <strong>Prodinit Intern</strong>
-                <span>15+ REST APIs · Multi-tenant backend</span>
-                <ArrowUpRight size={14} />
+                <ArrowRight size={14} aria-hidden="true" />
               </a>
             </div>
           </div>
           <div className="hero-art" aria-hidden="true">
             <div className="art-grid" /><div className="orbit orbit-one" /><div className="orbit orbit-two" />
-            <div className="art-core"><span>AB</span><small>BUILD / LEARN / SHIP</small></div>
+            <div className="art-core"><span>AB</span></div>
             <div className="float-card card-code"><Code2 /><span>Backend<br />engineering</span></div>
             <div className="float-card card-ai"><BrainCircuit /><span>Applied<br />AI &amp; ML</span></div>
             <div className="float-card card-cloud"><Cloud /><span>Cloud<br />foundations</span></div>
           </div>
-          <a className="scroll-cue" href="#work"><span>SCROLL TO EXPLORE</span><ArrowDown size={15} /></a>
         </section>
 
-        <section className="ticker" aria-hidden="true">
-          <div>{[...TICKER, ...TICKER].map((t, i) => <span key={i}>{t}<b>✳</b></span>)}</div>
+        <section className="ticker" aria-label="Selected technologies">
+          <div>{TICKER.map((t) => <span key={t}>{t}<b aria-hidden="true">✳</b></span>)}<div className="ticker-duplicate" aria-hidden="true">{TICKER.map((t) => <span key={t}>{t}<b>✳</b></span>)}</div></div>
         </section>
 
         <section className="section wrap reveal-section" id="work" data-reveal>
@@ -424,132 +536,121 @@ export default function App({ initialPath = '/' } = {}) {
             <div><div className="eyebrow">SELECTED BUILDS</div><h2>Curiosity, <em>in practice.</em></h2></div>
             <p>A few projects where I’ve been learning by building, from intelligent applications to machine learning systems.</p>
           </div>
-          {showFilters && (
-            <div className="filters">
-              {FILTERS.map((x) => <button key={x} className={filter === x ? 'active' : ''} onClick={() => setFilter(x)}>{x}</button>)}
-            </div>
-          )}
           <div className="project-grid">
             {shown.map((p) => (
-              <article
-                className={'project ' + p.tone}
-                key={p.n}
-                role="button"
-                tabIndex={0}
-                onClick={() => setActiveProject(p)}
-                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveProject(p); } }}
-                aria-label={'Open case study: ' + p.title}
-              >
-                <div className={'project-visual' + (p.image ? ' has-image' : '')}>
-                  <ProjectVisual project={p} srSplit={srSplit} onSrMove={handleSrMove} />
-                  <span className="project-arrow"><ArrowUpRight /></span>
+              <article className={'project ' + p.tone} key={p.n}>
+                <a className="project-hit-area" href={'/work/' + p.slug + '/'} aria-label={'Open case study: ' + p.title} onClick={() => track('case_study_open', { project: p.slug, source: 'project_card' })} />
+                <div className={'project-visual' + (p.image ? ' has-image' : '') + (p.visualType === 'srgan' ? ' srgan-visual' : '')}>
+                  <ProjectVisual project={p} srSplit={srSplit} onSrMove={handleSrMove} onSrKeyDown={handleSrKeyDown} />
+                  <span className="project-arrow" aria-hidden="true"><ArrowUpRight /></span>
                 </div>
                 <div className="project-body">
-                  <div className="tags">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
+                  <div className="project-result">{p.result}</div>
                   <h3>{p.title}</h3>
-                  <p>{p.desc}</p>
-                  <div className="project-foot"><span>{p.result}</span><span className="project-open">Case study <ArrowUpRight size={15} /></span></div>
+                  <p className="project-problem">{p.problemLine}</p>
+                  <p className="project-description">{p.desc}</p>
+                  <div className="project-tags">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
+                  <div className="project-foot">
+                    <a className="project-open" href={'/work/' + p.slug + '/'} onClick={() => track('case_study_open', { project: p.slug, source: 'project_button' })}>View case study <ArrowRight size={15} /></a>
+                    {p.repo ? <a className="project-code" href={p.repo} target="_blank" rel="noopener noreferrer" aria-label={'Code for ' + p.title + ' (opens in a new tab)'} onClick={() => track('outbound_click', { destination: 'github_project' })}>Code ↗</a> : <span className="project-code-todo">TODO(ayan): Add repo URL</span>}
+                  </div>
                 </div>
               </article>
             ))}
           </div>
           <div className="work-note">
             <span className="note-mark">✳</span>
-            <p>More experiments are taking shape. I’m always building, testing, and learning what’s next.</p>
-            <a
-              href={GITHUB}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => copyText(GITHUB, 'work-github', 'GitHub URL copied & opened')}
-              title="Opens GitHub & copies URL"
-            >
-              Find me on GitHub <ArrowUpRight size={15} />
-            </a>
+            <a href={GITHUB} target="_blank" rel="noopener noreferrer" onClick={() => track('outbound_click', { destination: 'github_profile' })}>Want the code? Everything is on GitHub <ArrowUpRight size={15} /></a>
           </div>
+          <div className="section-next"><a className="inline-link" href="#about" onClick={() => track('nav_click', { target: 'about', source: 'section_handoff' })}>Curious who’s behind these builds? ↓ <ArrowDown size={15} /></a></div>
         </section>
 
         <section className="about-band reveal-section" id="about" data-reveal>
-          <div className="wrap about-layout">
-            <div className="about-stamp" aria-hidden="true"><span>CURIOUS<br />BY DESIGN</span><div className="stamp-orbit" /></div>
-            <div className="about-copy">
-              <div className="eyebrow">A LITTLE ABOUT ME</div>
-              <h2>Engineer by training.<br /><em>Builder by nature.</em></h2>
-              <p>I studied Computer Science at KIIT, with a hands-on interest in building dependable software and intelligent tools. I enjoy moving between the details (APIs, data, model behavior) and the bigger question: how can technology make a real task easier?</p>
-              <p>My path so far has taken me from multi-tenant backend systems to AI-assisted products and deep learning experiments. I’m looking for opportunities to keep contributing, learning, and shipping with thoughtful teams.</p>
-              <div className="skills-head">
-                <span className="skills-label">SKILLS · HOVER OR CLICK FOR PROOF</span>
-                <div className="skill-tabs" role="group" aria-label="Filter skills by category">
-                  {SKILL_CATEGORIES.map((cat) => (
-                    <button
-                      key={cat}
-                      type="button"
-                      className={'skill-tab' + (skillCat === cat ? ' active' : '')}
-                      onClick={() => selectSkillCategory(cat)}
-                      aria-pressed={skillCat === cat}
-                    >
-                      {cat}
-                    </button>
-                  ))}
+          <div className="wrap">
+            <div className="about-layout">
+              <div className="about-copy">
+                <div className="eyebrow">A LITTLE ABOUT ME</div>
+                <h2>Engineer by training.<br /><em>Builder by nature.</em></h2>
+                <p>I studied Computer Science at KIIT and like building dependable software and intelligent tools. I enjoy moving between the details—APIs, data, model behavior—and the bigger question: how can technology make a real task easier?</p>
+                <p>My work so far spans backend systems, AI-assisted products, and deep learning experiments.</p>
+                <div className="quick-facts" aria-label="A few facts">
+                  <span>B.Tech, Computer Science · KIIT</span>
+                  <span>Prodinit intern</span>
+                  <span>AI trainer · 500+ samples</span>
+                </div>
+                <div className="build-chips" aria-label="Build, learn, ship">
+                  <span>BUILD</span><span>LEARN</span><span>SHIP</span>
+                </div>
+                <p className="currently-building"><strong>Currently building / learning:</strong> TODO(ayan): add current focus · TODO(ayan): add last-updated date.</p>
+                <div className="anecdote-placeholder">TODO(ayan): Supply a real 3–4 line build / fail / learn anecdote.</div>
+              </div>
+              <div className="about-side">
+                <div className="about-photo-placeholder" role="img" aria-label="Portrait of Ayan Bhatia; photo to be supplied">
+                  <span>PHOTO</span>
+                  <small>TODO(ayan): Add your photo at /images/ayan-bhatia.jpg</small>
                 </div>
               </div>
-              <div className="skill-cloud">
-                {shownSkills.map((s) => (
-                  <button
-                    key={s.name}
-                    type="button"
-                    className={'skill-pill' + (activeSkill?.name === s.name ? ' active' : '')}
-                    onMouseEnter={() => setActiveSkillName(s.name)}
-                    onFocus={() => setActiveSkillName(s.name)}
-                    onClick={() => setActiveSkillName(s.name)}
-                    aria-pressed={activeSkill?.name === s.name}
-                  >
-                    {s.name}
-                  </button>
-                ))}
-              </div>
-              <div className="skill-peek" aria-live="polite">
-                {activeSkill ? (
-                  <>
-                    <div className="skill-peek-copy">
-                      <div className="skill-peek-head">
-                        <strong>{activeSkill.name}</strong>
-                        <span>{activeSkill.where}</span>
-                      </div>
-                      <p>{activeSkill.proof}</p>
-                    </div>
-                    <button
-                      type="button"
-                      className="skill-peek-link"
-                      onClick={() => openSkillInstance(activeSkill)}
-                    >
-                      <span>{typeof activeSkill.projectIndex === 'number' ? 'Case study' : 'See instance'}</span>
-                      <ArrowUpRight size={14} />
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <div className="skill-peek-copy">
-                      <div className="skill-peek-head">
-                        <strong>All {SKILLS_DATA.length} Skills</strong>
-                        <span>Backend · AI &amp; Data · Cloud · Web &amp; CS</span>
-                      </div>
-                      <p>Hover or click any skill above to inspect a project, internship module, or credential where it was applied.</p>
-                    </div>
-                    <a className="skill-peek-link" href="#work">
-                      <span>See builds</span>
-                      <ArrowUpRight size={14} />
-                    </a>
-                  </>
-                )}
-              </div>
-              <a href="#experience" className="inline-link">See my experience <ArrowRight size={15} /></a>
             </div>
-            <div className="about-side">
-              <p>“The best way to learn a system is to build one, question it, and make it better.”</p>
-              <div className="side-rule" />
-              <span>ALWAYS LEARNING · ALWAYS ITERATING</span>
+            <div className="section-next"><a className="inline-link" href="#skills" onClick={() => track('nav_click', { target: 'skills', source: 'section_handoff' })}>Here’s the stack behind those builds ↓ <ArrowDown size={15} /></a></div>
+          </div>
+        </section>
+
+        <section className="section wrap reveal-section" id="skills" data-reveal onKeyDown={(e) => { if (e.key === 'Escape') setActiveSkillName(null); }}>
+          <div className="section-head">
+            <div><div className="eyebrow">SKILLS · CROSS-LINKED PROOF</div><h2>Skills, <em>in context.</em></h2></div>
+            <p>Tap any skill to see where I used it.</p>
+          </div>
+          <div className="skills-head">
+            <span className="skills-label">{SKILLS_DATA.length} SKILLS</span>
+            <div className="skill-tabs" role="group" aria-label="Filter skills by category">
+              {SKILL_CATEGORIES.map((cat) => (
+                <button key={cat} type="button" className={'skill-tab' + (skillCat === cat ? ' active' : '')} onClick={() => selectSkillCategory(cat)} aria-pressed={skillCat === cat}>
+                  {cat}
+                </button>
+              ))}
             </div>
           </div>
+          <div className="skill-groups">
+            {(skillCat === 'All' ? SKILL_CATEGORIES.filter((cat) => cat !== 'All') : [skillCat]).map((cat) => {
+              const groupSkills = shownSkills.filter((skill) => skill.cat === cat);
+              if (!groupSkills.length) return null;
+              return (
+                <div className="skill-group" key={cat}>
+                  <h3>{cat}</h3>
+                  <div className="skill-cloud">
+                    {groupSkills.map((skill) => (
+                <button key={skill.name} type="button" className={'skill-pill' + (activeSkillName === skill.name ? ' active' : '')} onClick={() => selectSkill(skill)} aria-pressed={activeSkillName === skill.name}>
+                        {skill.name}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <div className="skill-peek" aria-live="polite" aria-atomic="true">
+            {activeSkill ? (
+              <div className="skill-peek-copy">
+                <div className="skill-peek-head"><strong>{activeSkill.name}</strong><span>{activeSkill.where}</span></div>
+                <p>{activeSkill.proof}</p>
+                <div className="skill-proof-links">
+                  {activeSkillProjectIndices.map((index) => {
+                    const project = projects[index];
+                    return <a className="skill-proof-link" key={project.slug} href={'/work/' + project.slug + '/'} onClick={() => track('case_study_open', { project: project.slug, source: 'skill_proof' })}>Project · {project.title} <ArrowUpRight size={14} /></a>;
+                  })}
+                  {(EXPERIENCE_SKILL_TARGETS[activeSkill.name] || (activeSkill.href === '#experience' ? ['experience-education', 'KIIT education'] : null)) && (() => {
+                    const [targetId, targetLabel] = EXPERIENCE_SKILL_TARGETS[activeSkill.name] || ['experience-education', 'KIIT education'];
+                    return <a className="skill-proof-link" href={'#' + targetId} onClick={(e) => { track('nav_click', { target: 'experience', source: 'skill_proof' }); followSkillProof(e, targetId); }}>Experience · {targetLabel} <ArrowUpRight size={14} /></a>;
+                  })()}
+                  {activeSkill.href === '#work' && <a className="skill-proof-link" href="#work" onClick={(e) => { track('nav_click', { target: 'work', source: 'skill_proof' }); followSkillProof(e, 'work'); }}>Portfolio · selected builds <ArrowUpRight size={14} /></a>}
+                  {activeSkill.trackId && <a className="skill-proof-link" href="#credentials" onClick={(e) => { track('nav_click', { target: 'credentials', source: 'skill_proof' }); followSkillProof(e, 'credentials', activeSkill.trackId); }}>Credentials · {CREDENTIAL_TRACKS.find((track) => track.id === activeSkill.trackId)?.title} <ArrowUpRight size={14} /></a>}
+                </div>
+              </div>
+            ) : (
+              <div className="skill-peek-copy"><div className="skill-peek-head"><strong>Choose a skill</strong><span>Keyboard: focus a skill and press Enter · Esc clears</span></div><p>The proof links show related projects, experience, and credentials when available.</p></div>
+            )}
+          </div>
+          <div className="section-next"><a className="inline-link" href="#experience" onClick={() => track('nav_click', { target: 'experience', source: 'section_handoff' })}>See where I used these in the real world ↓ <ArrowDown size={15} /></a></div>
         </section>
 
         <section className="section wrap reveal-section" id="experience" data-reveal>
@@ -558,20 +659,26 @@ export default function App({ initialPath = '/' } = {}) {
             <p>Foundations from classrooms, teams, and the habit of making things.</p>
           </div>
           <div className="timeline">
-            <div className="timeline-row">
-              <div className="timeline-date">DEC 2025 · FEB 2026</div><div className="timeline-dot" />
+          <div className="timeline-row timeline-featured">
+            <div className="timeline-date">Dec 2025 – Feb 2026</div><div className="timeline-dot" />
               <div className="timeline-content">
                 <div className="timeline-title"><div><span className="overline">PRODINIT · DELHI, INDIA</span><h3>Software Engineer Intern</h3></div><BriefcaseBusiness /></div>
-                <p>Architected <strong>4 backend modules</strong> (auth, organizations, jobs, emails) for the AI Circle platform using Python, Django REST Framework, and PostgreSQL, with normalized schemas and multi-tenant data isolation. Built <strong>15+ secure REST APIs</strong> with JWT authentication, OTP password reset, and role-based access across 3 user tiers. Integrated Celery and Redis for async email and AWS S3 for media storage, and validated every endpoint with structured Postman regression test suites.</p>
+              <p className="role-summary">Built secure, tenant-isolated backend services for the AI Circle platform.</p>
+              <ul className="experience-bullets">
+                <li id="experience-apis"><strong>15+ secure REST APIs</strong> with JWT authentication, OTP password reset, and role-based access across 3 user tiers.</li>
+                <li id="experience-modules"><strong>4 tenant-isolated backend modules</strong> for auth, organizations, jobs, and emails, using Django REST Framework and PostgreSQL.</li>
+                <li id="experience-async">Celery / Redis asynchronous email and AWS S3 media storage; every endpoint validated with Postman regression suites.</li>
+              </ul>
                 <div className="timeline-foot">
                   <div className="mini-tags"><span>Backend APIs</span><span>PostgreSQL</span><span>Async tasks</span><span>AWS</span><span>Postman testing</span></div>
-                  <a className="timeline-proof" href={INTERNSHIP_CERT} target="_blank" rel="noreferrer">
+                  <a className="timeline-proof" href={INTERNSHIP_CERT} target="_blank" rel="noopener noreferrer" onClick={() => { track('certificate_open', { credential: 'Software Engineer Intern', type: 'pdf' }); track('outbound_click', { destination: 'certificate_pdf' }); }}>
                     View internship certificate <ArrowUpRight size={14} />
                   </a>
                 </div>
+              <a className="experience-cross-link" href="/work/resume-analyzer-ai/" onClick={() => track('case_study_open', { project: 'resume-analyzer-ai', source: 'experience' })}>Related build: Resume Analyzer AI <ArrowUpRight size={14} /></a>
               </div>
             </div>
-            <div className="timeline-row">
+            <div className="timeline-row" id="experience-remotasks">
               <div className="timeline-date">2024</div><div className="timeline-dot" />
               <div className="timeline-content">
                 <div className="timeline-title"><div><span className="overline">REMOTASKS · REMOTE</span><h3>Freelance AI Trainer</h3></div><BrainCircuit /></div>
@@ -579,32 +686,53 @@ export default function App({ initialPath = '/' } = {}) {
                 <div className="mini-tags"><span>Data annotation</span><span>NLP</span><span>Computer vision</span></div>
               </div>
             </div>
-            <div className="timeline-row">
+            <div className="timeline-row" id="experience-education">
               <div className="timeline-date">2022 · 2026</div><div className="timeline-dot" />
               <div className="timeline-content">
                 <div className="timeline-title"><div><span className="overline">KIIT · BHUBANESWAR, INDIA</span><h3>B.Tech, Computer Science</h3></div><GraduationCap /></div>
-                <p>A broad computer science foundation, with a focus on software engineering, data, and machine learning built through projects and hands-on work.</p>
+              <p>B.Tech in Computer Science at KIIT, with a focus on software engineering, data, and machine learning.</p>
                 <div className="mini-tags"><span>CGPA 7.5</span><span>Class of 2026</span></div>
+                <small className="profile-todo">TODO(ayan): Confirm post-graduation wording for Class of 2026.</small>
               </div>
             </div>
           </div>
-          <div className="section-next">
-            <span>Next: verified proof across cloud, security, AI, and analytics</span>
-            <a className="inline-link" href="#credentials">Explore {credentials.length} credentials <ArrowRight size={15} /></a>
-          </div>
+          <div className="section-next"><a className="inline-link" href="#credentials" onClick={() => track('nav_click', { target: 'credentials', source: 'section_handoff' })}>Next: verified proof across cloud, security, AI and analytics → Explore {credentials.length} credentials <ArrowRight size={15} /></a></div>
         </section>
+
+        {TESTIMONIAL?.quote && (
+          <blockquote className="testimonial-slot">
+            <p>“{TESTIMONIAL.quote}”</p><footer>{TESTIMONIAL.name} · {TESTIMONIAL.role}</footer>
+            {TESTIMONIAL.link && <a href={TESTIMONIAL.link} target="_blank" rel="noopener noreferrer">Source <ArrowUpRight size={14} /></a>}
+          </blockquote>
+        )}
+
+        <div className="mid-cta wrap" aria-label="Contact Ayan">
+          <strong>Like what you see?</strong>
+          <div><a href={'mailto:' + EMAIL} onClick={() => { track('cta_click', { name: 'email', section: 'experience' }); track('contact_start', { method: 'mailto' }); }}>Email <ArrowUpRight size={14} /></a><a href={LINKEDIN} target="_blank" rel="noopener noreferrer" onClick={() => track('outbound_click', { destination: 'linkedin' })}>LinkedIn <ArrowUpRight size={14} /></a></div>
+        </div>
 
         <section className="credential-section reveal-section" id="credentials" data-reveal>
           <div className="wrap">
             <div className="section-head">
-              <div><div className="eyebrow">LEARNING, VERIFIED</div><h2>Credentials &amp; <em>curiosity.</em></h2></div>
-              <p>Step through each track one by one or filter by company to inspect verified credentials and direct certificate PDFs.</p>
+              <div><div className="eyebrow">LEARNING, VERIFIED</div><h2>{credentials.length} credentials</h2></div>
+              <p>{credentialKinds.professional} professional certifications · {credentialKinds.courses} further courses{credentialKinds.experience ? ` · ${credentialKinds.experience} internship certificate` : ''}. Browse the five tracks or open the complete grouped list.</p>
             </div>
             <div className="credential-stats">
               <div><strong>{credentials.length}</strong><span>CREDENTIALS</span></div>
               <div><strong>{String(credentialAreas).padStart(2, '0')}</strong><span>LEARNING AREAS</span></div>
-              <div><strong>{exploredCount}/{guidedTrackIds.length}</strong><span>TRACKS VIEWED</span></div>
-              <div className="credential-legend"><Award /><span>Click any track on the left, or a company pill below, to inspect certificates one group at a time.</span></div>
+              <div><strong>{exploredCount}/{guidedTrackIds.length}</strong><span aria-live="polite">TRACKS VIEWED</span></div>
+              <div className="credential-legend"><Award aria-hidden="true" /><span>Each record links to its PDF and verification source when available.</span></div>
+            </div>
+
+            <div className="credential-controls" aria-label="Credential shortcuts">
+              <div className="credential-presets">
+                <button type="button" className={'preset-chip' + (activePreset === 'swe' ? ' active' : '')} aria-pressed={activePreset === 'swe'} onClick={() => selectCredentialPreset('swe')}>For backend/SWE roles</button>
+                <button type="button" className={'preset-chip' + (activePreset === 'ai' ? ' active' : '')} aria-pressed={activePreset === 'ai'} onClick={() => selectCredentialPreset('ai')}>For AI roles</button>
+              </div>
+              <button type="button" className="view-all-toggle" aria-expanded={showAllCredentials} aria-controls="credential-results" onClick={() => { const next = !showAllCredentials; setShowAllCredentials(next); if (next) { setActiveBrand(''); setActivePreset(''); track('credential_view_all', { credential_count: credentials.length }); } }}>
+                {showAllCredentials ? 'Show Top Highlights' : `View all ${credentials.length}`}
+                <ArrowRight size={15} aria-hidden="true" />
+              </button>
             </div>
 
             <div className="issuer-strip" role="group" aria-label="Filter credentials by organization">
@@ -614,7 +742,7 @@ export default function App({ initialPath = '/' } = {}) {
                   key={brand}
                   type="button"
                   className={'issuer-chip' + (activeBrand === brand ? ' active' : '')}
-                  onClick={() => toggleBrand(brand)}
+                  onClick={() => { toggleBrand(brand); track('credential_filter', { filter_type: 'issuer', value: activeBrand === brand ? 'cleared' : brand }); }}
                   aria-pressed={activeBrand === brand}
                 >
                   <span>{brand}</span>
@@ -622,23 +750,40 @@ export default function App({ initialPath = '/' } = {}) {
                 </button>
               ))}
               {activeBrand && (
-                <button type="button" className="issuer-clear" onClick={() => setActiveBrand('')}>
+                <button type="button" className="issuer-clear" onClick={() => { setActiveBrand(''); track('credential_filter', { filter_type: 'issuer', value: 'cleared' }); }}>
                   Reset filter <X size={13} />
                 </button>
               )}
             </div>
 
-            <div className="credential-explorer">
+            <div id="credential-results">
+            {showAllCredentials ? (
+              <div className="all-credentials" aria-label="All credentials grouped by track">
+                {allCredentialGroups.map(({ track, items }) => {
+                  const groupItems = activeBrand ? items.filter((credential) => credential.brand === activeBrand) : items;
+                  if (!groupItems.length) return null;
+                  return (
+                    <section className="all-credential-group" key={track.id}>
+                      <div className="all-credential-heading"><span>{track.num}</span><h3>{track.title}</h3><small>{groupItems.length} credentials</small></div>
+                      <div className="credential-list">{groupItems.map((credential) => <CredentialItem key={credential.title} credential={credential} />)}</div>
+                    </section>
+                  );
+                })}
+              </div>
+            ) : <div className="credential-explorer">
               <aside className="track-pane" role="tablist" aria-label="Credential tracks">
                 {CREDENTIAL_TRACKS.map((track, idx) => {
-                  const isSelected = !activeBrand && activeTrack === track.id;
+                  const isSelected = activeTrack === track.id;
                   const isVisited = visitedTracks.has(track.id);
                   return (
                     <button
                       key={track.id}
                       type="button"
                       role="tab"
+                      id={'credential-track-' + track.id}
                       aria-selected={isSelected}
+                      aria-controls="credential-panel"
+                      tabIndex={isSelected ? 0 : -1}
                       className={'track-tab' + (isSelected ? ' active' : '')}
                       onClick={() => selectTrack(track.id)}
                       onKeyDown={(e) => handleTrackKeyDown(e, idx)}
@@ -656,72 +801,35 @@ export default function App({ initialPath = '/' } = {}) {
                 })}
               </aside>
 
-              <div className="credential-feed" role="tabpanel">
+              <div className="credential-feed" id="credential-panel" role="tabpanel" aria-labelledby={'credential-track-' + activeTrack}>
                 <div className="feed-head">
                   <div>
                     <div className="feed-kicker">
-                      {activeBrand ? `ISSUER FILTER · ${activeBrand.toUpperCase()}` : `TRACK ${currentTrackObj.num} · ${currentTrackObj.subtitle}`}
+                      {activePreset ? `ROLE PRESET · ${activePreset === 'swe' ? 'BACKEND / SWE' : 'AI'}` : activeBrand ? `ISSUER FILTER · ${activeBrand.toUpperCase()}` : `TRACK ${currentTrackObj.num} · ${currentTrackObj.subtitle}`}
                     </div>
-                    <h3>{activeBrand ? `${activeBrand} Credentials` : currentTrackObj.title}</h3>
+                    <h3>{activePreset ? (activePreset === 'swe' ? 'Backend / SWE picks' : 'AI role picks') : activeBrand ? `${activeBrand} Credentials` : currentTrackObj.title}</h3>
                     <p className="feed-takeaway">
-                      {activeBrand
+                      {activePreset === 'swe'
+                        ? 'AWS Cloud Architecting, Python Essentials 2, and Claude Code 101: cloud architecture, Python, and a current coding assistant workflow.'
+                        : activePreset === 'ai'
+                          ? 'Claude Code 101, Claude 101, Generative AI with Microsoft 365 and Copilot, and Software Testing with AI Bootcamp: LLM tools, generative AI, and AI-assisted testing.'
+                          : activeBrand
                         ? `Showing all ${visibleCredentials.length} credential${visibleCredentials.length === 1 ? '' : 's'} from ${activeBrand}.`
                         : currentTrackObj.takeaway}
                     </p>
                   </div>
-                  <span className="feed-badge">
-                    {visibleCredentials.length} of {credentials.length}
-                  </span>
+                  <span className="feed-badge">{visibleCredentials.length} of {credentials.length}</span>
                 </div>
 
                 <div className="credential-list">
-                  {visibleCredentials.map((c) => {
-                    const href = c.url || c.fileUrl || CERT_FOLDER;
-                    const isOfficial = Boolean(c.url);
-                    const isDirectFile = !isOfficial && Boolean(c.fileUrl);
-                    const label = isOfficial
-                      ? 'Verify ' + c.title + ' (opens in a new tab)'
-                      : isDirectFile
-                        ? 'Open ' + c.title + ' certificate (opens in a new tab)'
-                        : 'Open certificate folder for ' + c.title + ' (Google Drive, new tab)';
-                    const title = isOfficial
-                      ? 'Official verification'
-                      : isDirectFile
-                        ? 'View certificate PDF'
-                        : 'Certificate files in Google Drive';
-                    return (
-                      <a
-                        className="credential"
-                        key={c.title}
-                        href={href}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={label}
-                        title={title}
-                      >
-                        <div className="credential-icon"><Award size={18} /></div>
-                        <div className="credential-name">
-                          <span>{c.group}</span>
-                          <h3>{c.title}</h3>
-                          <p>{c.issuer}</p>
-                        </div>
-                        <time>{c.date || 'Completed'}</time>
-                        <span className="credential-open" aria-hidden="true">
-                          {isOfficial ? <ExternalLink size={16} /> : isDirectFile ? <FileText size={16} /> : <FolderOpen size={16} />}
-                        </span>
-                      </a>
-                    );
-                  })}
+                  {visibleCredentials.map((credential) => <CredentialItem key={credential.title} credential={credential} />)}
                 </div>
 
                 <div className="feed-stepper">
-                  {activeBrand ? (
+                  {activeBrand || activePreset ? (
                     <>
-                      <button type="button" className="step-btn" onClick={() => setActiveBrand('')}>
+                      <button type="button" className="step-btn" onClick={() => { setActiveBrand(''); setActivePreset(''); }}>
                         <ArrowLeft size={14} /> Back to {currentTrackObj.title}
-                      </button>
-                      <button type="button" className="step-btn next" onClick={() => selectTrack('all')}>
-                        View all {credentials.length} credentials <ArrowRight size={14} />
                       </button>
                     </>
                   ) : (
@@ -743,8 +851,9 @@ export default function App({ initialPath = '/' } = {}) {
                   )}
                 </div>
               </div>
+            </div>}
             </div>
-            <p className="credential-footnote">The external-link icon opens official verification. The document icon opens the certificate PDF directly on Google Drive.</p>
+            <div className="section-next"><a className="inline-link" href="#contact" onClick={() => track('nav_click', { target: 'contact', source: 'section_handoff' })}>Seen enough proof? Let’s talk → <ArrowDown size={15} /></a></div>
           </div>
         </section>
 
@@ -752,60 +861,37 @@ export default function App({ initialPath = '/' } = {}) {
           <div className="wrap contact-wrap">
             <div className="eyebrow">HAVE SOMETHING IN MIND?</div>
             <h2>Let’s make<br /><em>something matter.</em></h2>
-            <p>Open to software engineering, AI/ML, and early-career opportunities. If you’re building something interesting, I’d be glad to hear about it.</p>
+            <p>If you’re building something interesting, I’d be glad to hear about it.</p>
             <a
               className="button light"
-              href={'mailto:' + EMAIL}
-              onClick={() => copyText(EMAIL, '', `Copied ${EMAIL}`)}
+              href={'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Opportunity for Ayan — [role]')}
+              onClick={() => { track('cta_click', { name: 'start_conversation', section: 'contact' }); track('contact_start', { method: 'mailto' }); }}
             >
               Start a conversation <ArrowUpRight size={17} />
             </a>
             <div className="contact-links">
-              <button
-                type="button"
-                className={'contact-smart-link' + (copiedKey === 'email' ? ' is-copied' : '')}
-                data-tip={copiedKey === 'email' ? 'Copied ✓' : 'Click to copy email'}
-                onClick={() => copyText(EMAIL, 'email', `Copied ${EMAIL}`)}
-                aria-label={`Copy email address ${EMAIL}`}
-              >
-                {copiedKey === 'email' ? <Check size={15} /> : <Mail size={15} />}
+              <div className="contact-email">
+                <Mail size={16} aria-hidden="true" />
                 <span>{EMAIL}</span>
-              </button>
-              <a
-                className={'contact-smart-link' + (copiedKey === 'linkedin' ? ' is-copied' : '')}
-                data-tip={copiedKey === 'linkedin' ? 'Copied ✓' : 'Opens & copies link'}
-                href={LINKEDIN}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => copyText(LINKEDIN, 'linkedin', 'LinkedIn URL copied & opened')}
-              >
-                <Linkedin size={15} /> LinkedIn <ArrowUpRight size={13} />
-              </a>
-              <a
-                className={'contact-smart-link' + (copiedKey === 'github' ? ' is-copied' : '')}
-                data-tip={copiedKey === 'github' ? 'Copied ✓' : 'Opens & copies link'}
-                href={GITHUB}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => copyText(GITHUB, 'github', 'GitHub URL copied & opened')}
-              >
-                <Github size={15} /> GitHub <ArrowUpRight size={13} />
-              </a>
+                <button type="button" className="contact-copy" onClick={() => { track('contact_start', { method: 'copy' }); copyText(EMAIL, 'email', 'Email copied'); }} aria-label={'Copy email address ' + EMAIL}>
+                  {copiedKey === 'email' ? 'Copied ✓' : 'Copy'}
+                </button>
+                <span className="copy-feedback" role="status" aria-live="polite">{copiedKey === 'email' ? 'Copied ✓' : ''}</span>
+              </div>
+              <a className="contact-smart-link" href={LINKEDIN} target="_blank" rel="noopener noreferrer" onClick={() => track('outbound_click', { destination: 'linkedin' })}> <Linkedin size={15} /> LinkedIn <ArrowUpRight size={13} /></a>
+              <a className="contact-smart-link" href={GITHUB} target="_blank" rel="noopener noreferrer" onClick={() => track('outbound_click', { destination: 'github_profile' })}><Github size={15} /> GitHub <ArrowUpRight size={13} /></a>
             </div>
+            <div className="contact-profile-todos">
+              <span>TODO(ayan): Confirm “Based in Hisar, India”.</span>
+              <span>TODO(ayan): Confirm openness to remote work / relocation.</span>
+              <span>TODO(ayan): Confirm current availability.</span>
+            </div>
+            <a className="contact-resume" href="/Ayan-Bhatia-Resume.pdf" download onClick={() => { track('resume_download'); track('outbound_click', { destination: 'resume_pdf' }); }}>Download resume <Download size={15} /></a>
             <div className="contact-index">LET’S BUILD SOMETHING USEFUL · 2026</div>
           </div>
           <div className="contact-orb" aria-hidden="true"><span>OPEN<br />TO WHAT’S<br />NEXT</span></div>
         </section>
       </main>
-
-      {activeProject && (
-        <CaseStudy
-          project={activeProject}
-          projects={shown}
-          onSelect={setActiveProject}
-          onClose={closeCase}
-        />
-      )}
 
       <footer className="footer wrap">
         <a className="brand" href="#home" aria-label="Back to top">AB<span>.</span></a>
@@ -813,8 +899,8 @@ export default function App({ initialPath = '/' } = {}) {
         <span className="footer-year">AYAN BHATIA · 2026</span>
       </footer>
 
-      {scrollProgress > 14 && !activeProject && (
-        <a className="back-to-top" href="#home" aria-label="Back to top" title="Back to top">
+      {scrollY > 600 && (
+        <a className="back-to-top" href="#home" aria-label="Back to top" title="Back to top" onClick={() => track('nav_click', { target: 'home', source: 'back_to_top' })}>
           <ArrowUp size={15} />
           <span>Top</span>
         </a>

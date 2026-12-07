@@ -13,10 +13,15 @@ export const INTERNSHIP_CERT = driveFile('1tBHYd_puYU6IulE9uFtbO4vMlZas9dst');
 export const projects = [
   {
     n: '01',
+    slug: 'resume-analyzer-ai',
     title: 'Resume Analyzer AI',
+    image: '/projects/resume-analyzer-preview.svg',
+    imageAlt: 'Illustrative Resume Analyzer interface preview; replace with a real project screenshot.',
+    relatedCredentials: ['Claude Code 101', 'Claude 101'],
+    problemLine: 'Hiring teams drown in resumes.',
     category: 'AI · Full-stack',
     tags: ['Python', 'Django', 'LLMs', 'GCP'],
-    desc: 'An AI-assisted hiring toolkit that compares resumes with job descriptions and helps teams review candidate profiles faster.',
+    desc: 'Reached 90%+ ATS match accuracy and cut manual review by 40%. The Django and Groq-hosted Llama workflow compares resumes with job descriptions to help teams review candidates faster.',
     result: '90%+ ATS match accuracy · 40% faster review',
     icon: BrainCircuit,
     visualType: 'ats',
@@ -45,10 +50,15 @@ export const projects = [
   },
   {
     n: '02',
+    slug: 'movie-recommendation-system',
     title: 'Movie Recommendation System',
+    image: '/projects/movie-recommender-preview.svg',
+    imageAlt: 'Illustrative movie recommendation output preview with placeholder titles.',
+    relatedCredentials: ['Business Analytics for Decision Making'],
+    problemLine: '100K ratings, one question: what should this user watch next?',
     category: 'Machine learning',
     tags: ['Python', 'Scikit-learn', 'Pandas'],
-    desc: 'A collaborative filtering engine built on MovieLens ratings, pairing user preferences with item similarity to generate personalized suggestions.',
+    desc: 'Generates personalized movie suggestions from MovieLens 100K ratings, combining user-based and content-based filtering with cosine similarity.',
     result: 'User- and content-based recommendations',
     icon: Sparkles,
     visualType: 'matrix',
@@ -75,10 +85,15 @@ export const projects = [
   },
   {
     n: '03',
+    slug: 'super-resolution-gan',
     title: 'Super-Resolution GAN',
+    imageBefore: '/projects/div2k-before-placeholder.svg',
+    imageAfter: '/projects/div2k-after-placeholder.svg',
+    relatedCredentials: [],
+    problemLine: '4× resolution from a single low-res input.',
     category: 'Deep learning',
     tags: ['PyTorch', 'GANs', 'Computer vision'],
-    desc: 'A super-resolution model trained on DIV2K, using perceptual loss and residual blocks to reconstruct sharper high-resolution imagery.',
+    desc: 'Produces 4× super-resolution outputs from DIV2K inputs using a residual GAN and perceptual loss to reconstruct sharper imagery.',
     result: '4× image super-resolution',
     icon: Layers,
     visualType: 'srgan',
@@ -123,13 +138,13 @@ const rows = [
   ['Business Analytics for Decision Making', 'University of Colorado Boulder · Coursera', '19 Mar 2025', 'https://coursera.org/verify/DDXHQC0XC3JN', 'Analytics', false, '', 'business-analytics', 'Top Universities'],
   ['Entrepreneurship I: Laying the Foundation', 'University of Illinois Urbana-Champaign · Coursera', '09 Aug 2025', 'https://coursera.org/verify/S00APVRVXJQW', 'Business', false, '', 'business-analytics', 'Top Universities'],
   ['Entrepreneurship II: Preparing for Launch', 'University of Illinois Urbana-Champaign · Coursera', '24 Aug 2025', 'https://coursera.org/verify/T07RB9PEO3J4', 'Business', false, '', 'business-analytics', 'Top Universities'],
-  ['Software Testing with AI Bootcamp', 'Physics Wallah', '12 Jul 2026', '', 'Testing', false, driveFile('1CRjygGv0P0UXhGZrfBVAq_dOqyFoi7FG'), 'ai-coding', 'Physics Wallah'],
-  ['Generative AI with Microsoft 365 and Copilot', 'Physics Wallah', '12 Jul 2026', '', 'AI', false, driveFile('10BjlhzuCn_ZAYhQIiAOc-LAOkrItQYYf'), 'ai-coding', 'Physics Wallah'],
-  ['Basics of Data Analytics', 'Physics Wallah', '19 May 2026', '', 'Analytics', false, driveFile('14BA_58wYoygtFiMz2wbcFM14GRxlfIpW'), 'business-analytics', 'Physics Wallah'],
-  ['A2_Spanish', 'Busuu', '02 Dec 2026', '', 'Language', false, driveFile('1FZxfkJ-Ieme2jDkR6owQrj_ADLzcuQIz'), 'languages-experience', 'Busuu'],
-  ['A1_Spanish', 'Busuu', '18 Sep 2025', '', 'Language', false, driveFile('1Zkn5clvsrhCIideInn691s3XbtbyB2lF'), 'languages-experience', 'Busuu'],
-  ['AI Tools & Claude Workshop', 'Be10x', '20 Oct 2026', '', 'AI', false, driveFile('11WmlSAJ2NdHwCnFuF8eQbI6NlWxBI6Nl'), 'ai-coding', 'Be10x'],
-  ['Software Engineer Intern', 'Prodinit Software Solutions', '23 Feb 2026', '', 'Experience', false, INTERNSHIP_CERT, 'languages-experience', 'Prodinit'],
+  ['Software Testing with AI Bootcamp', 'Physics Wallah', '12 Jul 2026', '', 'Testing', false, driveFile('1CRjygGv0P0UXhGZrfBVAq_dOqyFoi7FG'), 'beyond-tech', 'Physics Wallah'],
+  ['Generative AI with Microsoft 365 and Copilot', 'Physics Wallah', '12 Jul 2026', '', 'AI', false, driveFile('10BjlhzuCn_ZAYhQIiAOc-LAOkrItQYYf'), 'beyond-tech', 'Physics Wallah'],
+  ['Basics of Data Analytics', 'Physics Wallah', '19 May 2026', '', 'Analytics', false, driveFile('14BA_58wYoygtFiMz2wbcFM14GRxlfIpW'), 'beyond-tech', 'Physics Wallah'],
+  ['A2_Spanish', 'Busuu', '02 Dec 2026', '', 'Language', false, driveFile('1FZxfkJ-Ieme2jDkR6owQrj_ADLzcuQIz'), 'beyond-tech', 'Busuu'],
+  ['A1_Spanish', 'Busuu', '18 Sep 2025', '', 'Language', false, driveFile('1Zkn5clvsrhCIideInn691s3XbtbyB2lF'), 'beyond-tech', 'Busuu'],
+  ['AI Tools & Claude Workshop', 'Be10x', '20 Oct 2026', '', 'AI', false, driveFile('11WmlSAJ2NdHwCnFuF8eQbI6NlWxBI6Nl'), 'beyond-tech', 'Be10x'],
+  ['Software Engineer Intern', 'Prodinit Software Solutions', '23 Feb 2026', '', 'Experience', false, INTERNSHIP_CERT, 'ai-coding', 'Prodinit'],
 ];
 
 export const credentials = rows
@@ -143,8 +158,11 @@ export const credentials = rows
     featured: !!featured,
     track,
     brand,
+    type: ['AWS', 'Cisco', 'Palo Alto', 'Anthropic'].includes(brand) ? 'professional' : brand === 'Prodinit' ? 'experience' : 'course',
   }))
   .sort((a, b) => Number(b.featured) - Number(a.featured));
+
+export const TESTIMONIAL = null; // TODO(ayan): Add a real quote, name, role, and source link when supplied.
 
 export const CREDENTIAL_TRACKS = [
   {
@@ -164,9 +182,9 @@ export const CREDENTIAL_TRACKS = [
   {
     id: 'ai-coding',
     num: '03',
-    title: 'AI, Coding & Testing',
-    subtitle: 'Anthropic · Cisco · Physics Wallah · Be10x',
-    takeaway: 'Applied LLM & Claude workflows, Python engineering, and AI-assisted software testing.',
+    title: 'AI & Software Engineering',
+    subtitle: 'Anthropic · Cisco Python · Prodinit',
+    takeaway: 'Claude learning, Python foundations, and a software engineering internship certificate.',
   },
   {
     id: 'business-analytics',
@@ -176,18 +194,11 @@ export const CREDENTIAL_TRACKS = [
     takeaway: 'Strategic decision-making, business analytics, data foundations, and venture building.',
   },
   {
-    id: 'languages-experience',
+    id: 'beyond-tech',
     num: '05',
-    title: 'Languages & Internship',
-    subtitle: 'Spanish · Prodinit Software Solutions',
-    takeaway: 'Verified Spanish proficiency milestones alongside industry software engineering experience.',
-  },
-  {
-    id: 'all',
-    num: '06',
-    title: 'All Credentials',
-    subtitle: 'Complete verified archive',
-    takeaway: 'Every certificate and training record across all 10 areas, ordered by issuer recognition.',
+    title: 'Beyond tech — language & productivity courses',
+    subtitle: 'Busuu · Physics Wallah · Be10x',
+    takeaway: 'Language and productivity courses alongside learning records from Physics Wallah and Be10x.',
   },
 ];
 
@@ -210,14 +221,14 @@ export const SKILLS_DATA = [
   { name: 'Java', cat: 'Web & CS', where: 'Academic & Web Stack', proof: 'Core OOP foundations paired with Servlets and JSP server-side web apps.', href: '#experience' },
   { name: 'SQL', cat: 'Backend', where: 'Prodinit & Analytics', proof: 'Relational schema design, multi-table joins, aggregations, and query tuning.', href: '#experience' },
   { name: 'PostgreSQL', cat: 'Backend', where: 'Prodinit Intern', proof: 'Normalized multi-tenant schemas with strict data isolation across organizations and jobs.', href: '#experience' },
-  { name: 'Python', cat: 'Backend', where: 'Prodinit & All 3 Projects', proof: 'Primary language across 4 Django backend modules, Groq Llama pipelines, Scikit-learn, and PyTorch.', projectIndex: 0 },
+  { name: 'Python', cat: 'Backend', where: 'Prodinit & All 3 Projects', proof: 'Primary language across 4 Django backend modules, Groq Llama pipelines, Scikit-learn, and PyTorch.', projectIndices: [0, 1, 2] },
   { name: 'Django', cat: 'Backend', where: 'Prodinit & Resume Analyzer AI', proof: 'Built production recruiting toolkit and 4 modular backend services with ORM migrations.', projectIndex: 0 },
   { name: 'Django REST Framework', cat: 'Backend', where: 'Prodinit Intern', proof: 'Architected 15+ secure RESTful APIs with JWT auth, OTP reset, and 3-tier RBAC.', href: '#experience' },
   { name: 'JavaScript', cat: 'Web & CS', where: 'Resume Analyzer & Portfolio', proof: 'Interactive UI logic and the candidate profile-capture Chrome extension.', projectIndex: 0 },
   { name: 'React.js', cat: 'Web & CS', where: 'Portfolio Website', proof: 'Component architecture powering live scrollspy, case studies, and credential explorer.', href: '#work' },
   { name: 'Servlets', cat: 'Web & CS', where: 'Java Web Foundations', proof: 'Server-side HTTP request/response handling and session management.', href: '#experience' },
   { name: 'JSP', cat: 'Web & CS', where: 'Java Web Foundations', proof: 'Dynamic server-rendered views connected to Java servlet controllers.', href: '#experience' },
-  { name: 'Data Structures & Algorithms', cat: 'Web & CS', where: 'KIIT B.Tech CS', proof: 'Algorithmic efficiency behind sparse similarity matrices and multi-tenant queries.', href: '#experience' },
+  { name: 'Data Structures & Algorithms', cat: 'Web & CS', where: 'KIIT B.Tech CS', proof: 'Algorithmic efficiency behind sparse similarity matrices and multi-tenant queries.', projectIndices: [0, 1], href: '#experience' },
   { name: 'AWS Cloud Architecting', cat: 'Cloud', where: 'AWS Academy & Prodinit', proof: '60-hour AWS Academy Graduate credential plus AWS S3 media storage at Prodinit.', trackId: 'cloud-security', href: '#credentials' },
   { name: 'Google Cloud', cat: 'Cloud', where: 'Resume Analyzer AI', proof: 'Cloud deployment and infrastructure for the AI-assisted hiring toolkit.', projectIndex: 0 },
   { name: 'Celery', cat: 'Backend', where: 'Prodinit Intern', proof: 'Asynchronous email dispatch and background task processing outside request cycles.', href: '#experience' },
@@ -226,7 +237,7 @@ export const SKILLS_DATA = [
   { name: 'Tableau', cat: 'AI & Data', where: 'Data Analytics', proof: 'Interactive KPI dashboards and visual exploration of structured datasets.', trackId: 'business-analytics', href: '#credentials' },
   { name: 'Power BI', cat: 'AI & Data', where: 'Business Analytics', proof: 'Business intelligence reporting, KPI tracking, and decision-making visuals.', trackId: 'business-analytics', href: '#credentials' },
   { name: 'Scikit-learn', cat: 'AI & Data', where: 'Movie Recommendation System', proof: 'Cosine similarity collaborative and content-based filtering on 100K MovieLens ratings.', projectIndex: 1 },
-  { name: 'LLM Integration', cat: 'AI & Data', where: 'Resume Analyzer AI & Anthropic Certs', proof: 'Groq-hosted Llama scoring for 90%+ ATS match accuracy and Claude Code workflows.', projectIndex: 0 },
+  { name: 'LLM Integration', cat: 'AI & Data', where: 'Resume Analyzer AI & Anthropic Certs', proof: 'Groq-hosted Llama scoring for 90%+ ATS match accuracy and Claude Code workflows.', projectIndex: 0, trackId: 'ai-coding' },
 ];
 
 export const credentialAreas = new Set(credentials.map((c) => c.group)).size;

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Award, BrainCircuit, BriefcaseBusiness, Check, Cloud, Code2,
-  Download, ExternalLink, FileText, Github, GraduationCap, Linkedin, Mail, Menu, Moon, Sun, X,
+  Download, FileText, Github, GraduationCap, Linkedin, Mail, Menu, Moon, Sun, X,
 } from 'lucide-react';
 import {
   CREDENTIAL_TRACKS, EMAIL, GITHUB, INTERNSHIP_CERT, ISSUER_CHIPS, LINKEDIN, SKILL_CATEGORIES, SKILLS_DATA,
@@ -37,12 +37,34 @@ function recordOncePerSession(key) {
 }
 
 function ProjectVisual({ project, srSplit, onSrMove, onSrKeyDown }) {
-  if (project.image) {
+  if (project.visualType === 'ats') {
     return (
       <>
         <span className="project-no">PROJECT / {project.n}</span>
-        <img className="project-image" src={project.image} alt={project.imageAlt || project.title + ' illustrative preview'} loading="lazy" width="720" height="420" />
-        <span className="visual-caption">ILLUSTRATIVE PREVIEW · TODO: REPLACE WITH PROJECT SCREENSHOT</span>
+        <div className="project-preview ats-preview" aria-label="ATS matching score preview">
+          <div className="preview-heading"><span>ATS MATCH</span><strong>92% FIT</strong></div>
+          <div className="preview-meter"><span /></div>
+          <div className="preview-tags"><span>Django ✓</span><span>Llama-3 ✓</span><span>GCP ✓</span></div>
+          <p>100+ profiles · 40% faster review</p>
+        </div>
+        <span className="project-category">AI · FULL-STACK</span>
+      </>
+    );
+  }
+
+  if (project.visualType === 'matrix') {
+    return (
+      <>
+        <span className="project-no">PROJECT / {project.n}</span>
+        <div className="project-preview similarity-preview">
+          <div className="preview-heading"><span>COSINE SIMILARITY</span><strong>100K RATINGS</strong></div>
+          <div className="matrix-rows">
+            <div><span>User × Item #14</span><b>0.94</b><i style={{ width: '88%' }} /></div>
+            <div><span>User × Item #08</span><b>0.89</b><i style={{ width: '76%' }} /></div>
+            <div><span>Content Signal</span><b>0.84</b><i style={{ width: '67%' }} /></div>
+          </div>
+        </div>
+        <span className="project-category">MACHINE LEARNING</span>
       </>
     );
   }
@@ -61,19 +83,16 @@ function ProjectVisual({ project, srSplit, onSrMove, onSrKeyDown }) {
           aria-valuenow={srSplit}
           aria-valuetext={`${srSplit}% comparison split`}
           onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); onSrMove(e); }}
-          onPointerMove={(e) => { if (e.buttons > 0 || e.pointerType === 'touch') onSrMove(e); }}
+          onPointerMove={onSrMove}
           onKeyDown={onSrKeyDown}
         >
-          <div className="srgan-compare">
-            <img className="srgan-before" src={project.imageBefore} alt="TODO placeholder for the low-resolution DIV2K input image." loading="lazy" width="720" height="420" draggable="false" />
-            <img className="srgan-after" src={project.imageAfter} alt="TODO placeholder for the SRGAN output image." loading="lazy" width="720" height="420" draggable="false" style={{ clipPath: `inset(0 0 0 ${srSplit}%)` }} />
-            <span className="srgan-label srgan-label-before">1× BICUBIC · PLACEHOLDER</span>
-            <span className="srgan-label srgan-label-after">4× SRGAN · PLACEHOLDER</span>
+          <div className="srgan-compare" aria-label="Bicubic and SRGAN comparison preview">
+            <div className="srgan-low" style={{ width: `${srSplit}%` }}><span>1× BICUBIC</span></div>
+            <div className="srgan-high"><span>4× SRGAN</span></div>
             <span className="srgan-handle" style={{ left: `${srSplit}%` }} aria-hidden="true"><span /></span>
           </div>
-          <span className="srgan-instructions">Drag to compare · use ← and → keys</span>
+          <span className="srgan-instructions">Hover to compare · DIV2K perceptual loss</span>
         </div>
-        <span className="visual-caption">TODO(ayan): Replace /projects/div2k-before-placeholder.svg and /projects/div2k-after-placeholder.svg with a real DIV2K pair.</span>
       </>
     );
   }
@@ -81,9 +100,9 @@ function ProjectVisual({ project, srSplit, onSrMove, onSrKeyDown }) {
   return null;
 }
 
-function CredentialItem({ credential, onOpen = () => {} }) {
+function CredentialItem({ credential }) {
   return (
-    <article className="credential" id={'credential-' + credential.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>
+    <article className={'credential' + (credential.fileUrl ? ' has-pdf' : '')} id={'credential-' + credential.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>
       <div className="credential-icon" aria-hidden="true"><Award size={18} /></div>
       <div className="credential-name">
         <span>{credential.group}</span>
@@ -91,22 +110,13 @@ function CredentialItem({ credential, onOpen = () => {} }) {
         <p>{credential.issuer}</p>
       </div>
       <time>{credential.date || 'Completed'}</time>
-      <div className="credential-actions" role="group" aria-label={credential.title + ' links'}>
-        {credential.fileUrl ? (
-          <a className="credential-action" href={credential.fileUrl} target="_blank" rel="noopener noreferrer" aria-label={'View PDF for ' + credential.title + ' (opens in a new tab)'} onClick={() => { track('certificate_open', { credential: credential.title, type: 'pdf' }); onOpen(credential, 'pdf'); track('outbound_click', { destination: 'certificate_pdf' }); }}>
+      {credential.fileUrl && (
+        <div className="credential-actions" role="group" aria-label={credential.title + ' links'}>
+          <a className="credential-action" href={credential.fileUrl} target="_blank" rel="noopener noreferrer" aria-label={'View PDF for ' + credential.title + ' (opens in a new tab)'} onClick={() => { track('certificate_open', { credential: credential.title, type: 'pdf' }); track('outbound_click', { destination: 'certificate_pdf' }); }}>
             View PDF <FileText size={14} aria-hidden="true" />
           </a>
-        ) : (
-          <span className="credential-missing"><strong>View PDF</strong><small>TODO(ayan): Add PDF URL</small></span>
-        )}
-        {credential.url ? (
-          <a className="credential-action secondary" href={credential.url} target="_blank" rel="noopener noreferrer" aria-label={'Verify ' + credential.title + ' (opens in a new tab)'} onClick={() => { track('certificate_open', { credential: credential.title, type: 'verify' }); onOpen(credential, 'verify'); track('outbound_click', { destination: 'certificate_verification' }); }}>
-            Verify <ExternalLink size={14} aria-hidden="true" />
-          </a>
-        ) : (
-          <span className="credential-missing"><strong>Verify</strong><small>TODO(ayan): Add verification URL</small></span>
-        )}
-      </div>
+        </div>
+      )}
     </article>
   );
 }
@@ -505,7 +515,7 @@ function PortfolioApp() {
             </div>
             <div className="hero-proof" aria-label="Quick portfolio highlights">
               <a className="proof-pill" href="#credentials" onClick={() => track('nav_click', { target: 'credentials', source: 'hero_proof' })}>
-                <strong>{credentials.length} Verified Credentials</strong>
+                <strong>{credentials.length} Credentials</strong>
                 <ArrowRight size={14} aria-hidden="true" />
               </a>
               <a className="proof-pill" href="#work" onClick={() => track('nav_click', { target: 'work', source: 'hero_proof' })}>
@@ -552,7 +562,7 @@ function PortfolioApp() {
                   <div className="project-tags">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
                   <div className="project-foot">
                     <a className="project-open" href={'/work/' + p.slug + '/'} onClick={() => track('case_study_open', { project: p.slug, source: 'project_button' })}>View case study <ArrowRight size={15} /></a>
-                    {p.repo ? <a className="project-code" href={p.repo} target="_blank" rel="noopener noreferrer" aria-label={'Code for ' + p.title + ' (opens in a new tab)'} onClick={() => track('outbound_click', { destination: 'github_project' })}>Code ↗</a> : <span className="project-code-todo">TODO(ayan): Add repo URL</span>}
+                    {p.repo && <a className="project-code" href={p.repo} target="_blank" rel="noopener noreferrer" aria-label={'Code for ' + p.title + ' (opens in a new tab)'} onClick={() => track('outbound_click', { destination: 'github_project' })}>Code ↗</a>}
                   </div>
                 </div>
               </article>
@@ -581,8 +591,6 @@ function PortfolioApp() {
                 <div className="build-chips" aria-label="Build, learn, ship">
                   <span>BUILD</span><span>LEARN</span><span>SHIP</span>
                 </div>
-                <p className="currently-building"><strong>Currently building / learning:</strong> TODO(ayan): add current focus · TODO(ayan): add last-updated date.</p>
-                <div className="anecdote-placeholder">TODO(ayan): Supply a real 3–4 line build / fail / learn anecdote.</div>
               </div>
               <div className="about-side">
                 <div className="about-photo">
@@ -691,11 +699,10 @@ function PortfolioApp() {
                 <div className="timeline-title"><div><span className="overline">KIIT · BHUBANESWAR, INDIA</span><h3>B.Tech, Computer Science</h3></div><GraduationCap /></div>
               <p>B.Tech in Computer Science at KIIT, with a focus on software engineering, data, and machine learning.</p>
                 <div className="mini-tags"><span>CGPA 7.5</span><span>Class of 2026</span></div>
-                <small className="profile-todo">TODO(ayan): Confirm post-graduation wording for Class of 2026.</small>
               </div>
             </div>
           </div>
-          <div className="section-next"><a className="inline-link" href="#credentials" onClick={() => track('nav_click', { target: 'credentials', source: 'section_handoff' })}>Next: verified proof across cloud, security, AI and analytics → Explore {credentials.length} credentials <ArrowRight size={15} /></a></div>
+          <div className="section-next"><a className="inline-link" href="#credentials" onClick={() => track('nav_click', { target: 'credentials', source: 'section_handoff' })}>Explore credentials across cloud, security, AI and analytics <ArrowRight size={15} /></a></div>
         </section>
 
         {TESTIMONIAL?.quote && (
@@ -713,14 +720,14 @@ function PortfolioApp() {
         <section className="credential-section reveal-section" id="credentials" data-reveal>
           <div className="wrap">
             <div className="section-head">
-              <div><div className="eyebrow">LEARNING, VERIFIED</div><h2>{credentials.length} credentials</h2></div>
+              <div><div className="eyebrow">COURSES, CERTIFICATIONS &amp; EXPERIENCE</div><h2>{credentials.length} credentials</h2></div>
               <p>{credentialKinds.professional} professional certifications · {credentialKinds.courses} further courses{credentialKinds.experience ? ` · ${credentialKinds.experience} internship certificate` : ''}. Browse the five tracks or open the complete grouped list.</p>
             </div>
             <div className="credential-stats">
               <div><strong>{credentials.length}</strong><span>CREDENTIALS</span></div>
               <div><strong>{String(credentialAreas).padStart(2, '0')}</strong><span>LEARNING AREAS</span></div>
               <div><strong>{exploredCount}/{guidedTrackIds.length}</strong><span aria-live="polite">TRACKS VIEWED</span></div>
-              <div className="credential-legend"><Award aria-hidden="true" /><span>Each record links to its PDF and verification source when available.</span></div>
+              <div className="credential-legend"><Award aria-hidden="true" /><span>Open a certificate PDF when available.</span></div>
             </div>
 
             <div className="credential-controls" aria-label="Credential shortcuts">
@@ -860,30 +867,29 @@ function PortfolioApp() {
           <div className="wrap contact-wrap">
             <div className="eyebrow">HAVE SOMETHING IN MIND?</div>
             <h2>Let’s make<br /><em>something matter.</em></h2>
-            <p>If you’re building something interesting, I’d be glad to hear about it.</p>
+            <p>Open to software engineering, AI/ML, and early-career opportunities.<br />If you’re building something interesting, I’d be glad to hear about it.</p>
             <a
-              className="button light"
+              className="button light contact-start"
               href={'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Opportunity for Ayan — [role]')}
-              onClick={() => { track('cta_click', { name: 'start_conversation', section: 'contact' }); track('contact_start', { method: 'mailto' }); }}
+              data-tip="Opens & copies link"
+              onClick={() => { track('cta_click', { name: 'start_conversation', section: 'contact' }); track('contact_start', { method: 'mailto' }); copyText(EMAIL, 'email', 'Email copied — opening your email app'); }}
             >
               Start a conversation <ArrowUpRight size={17} />
             </a>
             <div className="contact-links">
-              <div className="contact-email">
+              <button
+                type="button"
+                className={'contact-smart-link contact-email' + (copiedKey === 'email' ? ' is-copied' : '')}
+                data-tip={copiedKey === 'email' ? 'Email copied' : 'Click to copy email'}
+                onClick={() => { track('contact_start', { method: 'copy' }); copyText(EMAIL, 'email', ''); }}
+                aria-label={copiedKey === 'email' ? 'Email copied to clipboard' : 'Copy email address ' + EMAIL}
+              >
                 <Mail size={16} aria-hidden="true" />
                 <span>{EMAIL}</span>
-                <button type="button" className="contact-copy" onClick={() => { track('contact_start', { method: 'copy' }); copyText(EMAIL, 'email', 'Email copied'); }} aria-label={'Copy email address ' + EMAIL}>
-                  {copiedKey === 'email' ? 'Copied ✓' : 'Copy'}
-                </button>
-                <span className="copy-feedback" role="status" aria-live="polite">{copiedKey === 'email' ? 'Copied ✓' : ''}</span>
-              </div>
-              <a className="contact-smart-link" href={LINKEDIN} target="_blank" rel="noopener noreferrer" onClick={() => track('outbound_click', { destination: 'linkedin' })}> <Linkedin size={15} /> LinkedIn <ArrowUpRight size={13} /></a>
-              <a className="contact-smart-link" href={GITHUB} target="_blank" rel="noopener noreferrer" onClick={() => track('outbound_click', { destination: 'github_profile' })}><Github size={15} /> GitHub <ArrowUpRight size={13} /></a>
-            </div>
-            <div className="contact-profile-todos">
-              <span>TODO(ayan): Confirm “Based in Hisar, India”.</span>
-              <span>TODO(ayan): Confirm openness to remote work / relocation.</span>
-              <span>TODO(ayan): Confirm current availability.</span>
+                <span className="sr-only" role="status" aria-live="polite">{copiedKey === 'email' ? 'Email copied to clipboard' : ''}</span>
+              </button>
+              <button type="button" className={'contact-smart-link' + (copiedKey === 'linkedin' ? ' is-copied' : '')} data-tip={copiedKey === 'linkedin' ? 'LinkedIn link copied' : 'Click to copy LinkedIn'} aria-label={copiedKey === 'linkedin' ? 'LinkedIn profile link copied' : 'Copy LinkedIn profile link'} onClick={() => { track('contact_start', { method: 'copy' }); copyText(LINKEDIN, 'linkedin', 'LinkedIn link copied'); }}><Linkedin size={15} aria-hidden="true" /> LinkedIn <ArrowUpRight size={13} aria-hidden="true" /></button>
+              <button type="button" className={'contact-smart-link' + (copiedKey === 'github' ? ' is-copied' : '')} data-tip={copiedKey === 'github' ? 'GitHub link copied' : 'Click to copy GitHub'} aria-label={copiedKey === 'github' ? 'GitHub profile link copied' : 'Copy GitHub profile link'} onClick={() => { track('contact_start', { method: 'copy' }); copyText(GITHUB, 'github', 'GitHub link copied'); }}><Github size={15} aria-hidden="true" /> GitHub <ArrowUpRight size={13} aria-hidden="true" /></button>
             </div>
             <a className="contact-resume" href="/Ayan-Bhatia-Resume.pdf" download onClick={() => { track('resume_download'); track('outbound_click', { destination: 'resume_pdf' }); }}>Download resume <Download size={15} /></a>
             <div className="contact-index">LET’S BUILD SOMETHING USEFUL · 2026</div>

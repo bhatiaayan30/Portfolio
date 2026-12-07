@@ -7,7 +7,7 @@ Personal portfolio built with **React** and **Vite**, showcasing backend enginee
 ## Highlights
 
 - **Interactive Project Cards & Case Studies:** Custom UI previews (including an interactive `1× Bicubic` vs. `4× SRGAN` hover comparison) paired with modal case studies featuring clickable 4-stage system architecture pipelines and keyboard navigation (`←` / `→` / `Esc`).
-- **Guided Credentials Explorer:** Split-pane track navigator and issuer filter bar organizing 22 credentials across Cloud, Networking, Security, AI, Analytics, Business, and Languages, with direct links to official verification pages and certificate PDFs.
+- **Guided Credentials Explorer:** Split-pane track navigator and issuer filter bar organizing 22 credentials across Cloud, Networking, Security, AI, Analytics, Business, and Languages, with direct links to available certificate PDFs.
 - **Thoughtful UX Details:** Light and dark mode with pre-paint persistence, scrollspy navigation, scroll progress indicator, click-to-copy contact links (`Email`, `LinkedIn`, `GitHub`), and responsive mobile layouts.
 
 ## Tech Stack

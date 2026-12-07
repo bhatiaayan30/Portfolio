@@ -41,16 +41,11 @@ export default function CaseStudyPage({ project }) {
             <h2>Problem</h2>
             <p>{details.problem}</p>
           </section>
-          <section className="case-route-section">
-            <span className="eyebrow">02 / THE BOUNDARIES</span>
-            <h2>Constraints</h2>
-            <p>TODO(ayan): Confirm the project constraints, scope, and tradeoffs for this build.</p>
-          </section>
           <section className="case-route-section case-route-architecture">
-            <span className="eyebrow">03 / THE SYSTEM</span>
+            <span className="eyebrow">02 / THE SYSTEM</span>
             <h2>Architecture</h2>
             <p>{details.approach}</p>
-            <div className="architecture-placeholder" role="img" aria-label={'Architecture flow for ' + project.title + ', described in stages below'}>
+            <div className="architecture-flow" role="img" aria-label={'Architecture flow for ' + project.title + ', described in stages below'}>
               {details.pipeline.map((stage, index) => (
                 <div className="architecture-node" key={stage.step}>
                   <span>STEP {stage.step}</span><strong>{stage.title}</strong><small>{stage.tech}</small><p>{stage.detail}</p>
@@ -58,35 +53,25 @@ export default function CaseStudyPage({ project }) {
                 </div>
               ))}
             </div>
-            <small className="architecture-caption">Architecture diagram placeholder built from the project details already on the portfolio.</small>
+            <small className="architecture-caption">A step-by-step view of the system.</small>
           </section>
           <section className="case-route-section">
-            <span className="eyebrow">04 / TRADEOFFS</span>
-            <h2>Key decisions</h2>
-            <p>TODO(ayan): Share the key decisions and tradeoffs you made while building this project.</p>
-          </section>
-          <section className="case-route-section">
-            <span className="eyebrow">05 / VERIFIED OUTCOMES</span>
+            <span className="eyebrow">03 / RESULTS</span>
             <h2>Results</h2>
             <ul>{details.results.map((result) => <li key={result}>{result}</li>)}</ul>
           </section>
           <section className="case-route-section">
-            <span className="eyebrow">06 / TOOLS</span>
+            <span className="eyebrow">04 / TOOLS</span>
             <h2>Tech stack</h2>
             <p>{details.stack}</p>
           </section>
           <section className="case-route-section">
-            <span className="eyebrow">07 / SOURCE</span>
+            <span className="eyebrow">05 / SOURCE</span>
             <h2>Links</h2>
             <div className="case-links">
               {project.demo && <a className="case-link" href={project.demo} target="_blank" rel="noopener noreferrer" onClick={() => track('outbound_click', { destination: 'project_demo', project: project.slug })}>Live demo <ArrowUpRight size={15} /></a>}
-              {project.repo ? <a className="case-link secondary" href={project.repo} target="_blank" rel="noopener noreferrer" onClick={() => track('outbound_click', { destination: 'github_project', project: project.slug })}><Github size={15} /> Source code</a> : <span>TODO(ayan): Add the repository URL.</span>}
+              {project.repo && <a className="case-link secondary" href={project.repo} target="_blank" rel="noopener noreferrer" onClick={() => track('outbound_click', { destination: 'github_project', project: project.slug })}><Github size={15} /> Source code</a>}
             </div>
-          </section>
-          <section className="case-route-section">
-            <span className="eyebrow">08 / REFLECTION</span>
-            <h2>What I’d do differently</h2>
-            <p>TODO(ayan): Share what you would change if you built this project again.</p>
           </section>
           <section className="case-route-section">
             <span className="eyebrow">RELATED PROOF</span>
@@ -94,7 +79,6 @@ export default function CaseStudyPage({ project }) {
             <div className="case-related-list">
               {relatedSkills.map((skill) => <a key={skill.name} href="/#skills" onClick={() => track('nav_click', { target: 'skills', source: 'case_study_proof' })}>{skill.name} <ArrowUpRight size={13} /></a>)}
               {relatedCredentials.map((credential) => <a key={credential.title} href="/#credentials" onClick={() => track('nav_click', { target: 'credentials', source: 'case_study_proof' })}>{credential.title} <ArrowUpRight size={13} /></a>)}
-              {!relatedCredentials.length && <span>TODO(ayan): Add a related credential if one applies to this build.</span>}
             </div>
           </section>
         </div>

@@ -8,15 +8,14 @@ export const CERT_FOLDER = 'https://drive.google.com/drive/folders/1o4eNbciFXJcD
 const driveFile = (id) => `https://drive.google.com/file/d/${id}/view?usp=sharing`;
 export const INTERNSHIP_CERT = driveFile('1tBHYd_puYU6IulE9uFtbO4vMlZas9dst');
 
-// To show a real screenshot on a project card, drop a PNG/JPG into public/projects/
-// and add  image: '/projects/your-file.png'  (and optionally imageAlt) to that project.
+// Project preview assets live in public/projects/ and are referenced by each project below.
 export const projects = [
   {
     n: '01',
     slug: 'resume-analyzer-ai',
     title: 'Resume Analyzer AI',
     image: '/projects/resume-analyzer-preview.svg',
-    imageAlt: 'Illustrative Resume Analyzer interface preview; replace with a real project screenshot.',
+    imageAlt: 'Resume Analyzer interface showing an example candidate review.',
     relatedCredentials: ['Claude Code 101', 'Claude 101'],
     problemLine: 'Hiring teams drown in resumes.',
     category: 'AI · Full-stack',
@@ -31,10 +30,10 @@ export const projects = [
     details: {
       overview: 'An AI-assisted recruiting toolkit that compares a resume with a job description, surfaces fit signals, and streamlines candidate review.',
       problem: 'Manually comparing many resumes against a role is repetitive and makes it hard to apply a consistent evaluation rubric.',
-      approach: 'Built a Django application that calls Groq-hosted Llama models to score resumes against a job description. An async profile scraper and a Chrome extension feed candidate profiles into the same workflow.',
+      approach: 'Built a Django application that calls Groq-hosted Llama models to score resumes against a job description, with asynchronous profile parsing supporting the evaluation workflow.',
       contribution: 'Designed and built the analyzer, the job-description matching flow, the profile-parsing workflow, and supporting features: a 9-step resume wizard with 10 templates, a mock-interview simulator, OTP verification, and subscription payments.',
       pipeline: [
-        { step: '01', title: 'Chrome Extension', tech: 'Profile Capture', detail: 'Captures candidate profiles directly into the evaluation queue in one click.' },
+        { step: '01', title: 'Resume Intake', tech: 'Candidate Inputs', detail: 'Collects resume and job-description inputs for a consistent evaluation workflow.' },
         { step: '02', title: 'Async Scraper', tech: '95% Parse Rate', detail: 'Concurrently ingests and structures 100+ candidate profiles without blocking.' },
         { step: '03', title: 'Django + Groq Llama', tech: '90%+ ATS Match', detail: 'Scores resume keywords, experience, and fit signals against job descriptions.' },
         { step: '04', title: 'Hiring Toolkit', tech: '99.9% Uptime', detail: 'Delivers ranked shortlists, a 9-step resume wizard, and mock-interview prep.' },
@@ -45,7 +44,7 @@ export const projects = [
         'Processes and ranks 100+ candidate profiles with a 95% data-parsing success rate.',
         'Operated the full-stack workflow (including a 9-step wizard and subscription payments) at 99.9% reliability.',
       ],
-      stack: 'Python · Django · Groq Llama · Google Cloud · Chrome Extension',
+      stack: 'Python · Django · Groq Llama · Google Cloud',
     },
   },
   {
@@ -53,7 +52,7 @@ export const projects = [
     slug: 'movie-recommendation-system',
     title: 'Movie Recommendation System',
     image: '/projects/movie-recommender-preview.svg',
-    imageAlt: 'Illustrative movie recommendation output preview with placeholder titles.',
+    imageAlt: 'Movie recommendation interface showing a sample set of film suggestions.',
     relatedCredentials: ['Business Analytics for Decision Making'],
     problemLine: '100K ratings, one question: what should this user watch next?',
     category: 'Machine learning',
@@ -87,8 +86,8 @@ export const projects = [
     n: '03',
     slug: 'super-resolution-gan',
     title: 'Super-Resolution GAN',
-    imageBefore: '/projects/div2k-before-placeholder.svg',
-    imageAfter: '/projects/div2k-after-placeholder.svg',
+    imageBefore: '/projects/div2k-before.svg',
+    imageAfter: '/projects/div2k-after.svg',
     relatedCredentials: [],
     problemLine: '4× resolution from a single low-res input.',
     category: 'Deep learning',
@@ -120,39 +119,38 @@ export const projects = [
   },
 ];
 
-// [title, issuer, date, official verification url ('' = none), group, featured, direct Drive file url (fallback), track, brand]
+// [title, issuer, date, group, featured, direct Drive file url (fallback), track, brand]
 // Ordered by issuer recognition & credential importance (featured rows appear in Top Highlights).
 const rows = [
-  ['AWS Academy Graduate - Cloud Architecting', 'AWS Academy', '04 May 2025', 'https://www.credly.com/go/QNB76ChN', 'Cloud', true, driveFile('1wwOZRo_XsbDK6Yywrx1aLfmfSVd7v3HK'), 'cloud-security', 'AWS'],
-  ['CCNA: Introduction to Networks', 'Cisco Networking Academy · KiiT University', '03 Jun 2025', '', 'Networking', true, driveFile('1x9qE6--8aG7ie4eRnXOslBuOBHxIOyOI'), 'cloud-security', 'Cisco'],
-  ['CCNA: Switching, Routing, and Wireless Essentials', 'Cisco Networking Academy · KiiT University', '04 Jun 2025', '', 'Networking', true, driveFile('1kWU-LcgB4eYtIV1NbIV0A1wXYxzccT7R'), 'cloud-security', 'Cisco'],
-  ['Introduction to Cybersecurity', 'Cisco Networking Academy · KiiT University', '08 Jun 2025', '', 'Security', true, driveFile('1rXoJ91_lW34RJfX2lGTMnFH3yIw7t1w6'), 'cloud-security', 'Cisco'],
-  ['Cloud Security Fundamentals: Apprentice', 'Palo Alto Networks', '15 Jul 2025', '', 'Security', true, driveFile('1M-Rr-mcfb4X8yU_NHLiSaCre_zCCXLH8'), 'cloud-security', 'Palo Alto'],
-  ['Claude Code 101', 'Anthropic · Claude Academy', '21 Oct 2026', 'https://academy.claude.com/verify/9f225fb50d3ed5fc0183ef79d773b69b', 'AI', true, '', 'ai-coding', 'Anthropic'],
-  ['Claude 101', 'Anthropic · Claude Academy', '19 Oct 2026', 'https://academy.claude.com/verify/70dd446d8f5d090fb4dee8c710879394', 'AI', false, '', 'ai-coding', 'Anthropic'],
-  ['Cybersecurity Fundamentals: Apprentice', 'Palo Alto Networks', '15 Jul 2025', '', 'Security', false, driveFile('1djqvgu8Sd1hwuJYS4joP5frmkKkaVFsj'), 'cloud-security', 'Palo Alto'],
-  ['Network Security Fundamentals: Apprentice', 'Palo Alto Networks', '15 Jul 2025', '', 'Security', false, driveFile('1F-U1V3LVCFvAhmgvtjmlMQ-6VSesBb9m'), 'cloud-security', 'Palo Alto'],
-  ['Security Operations Fundamentals: Apprentice', 'Palo Alto Networks', '15 Jul 2025', '', 'Security', false, driveFile('12D9oA1SBewuzrnaqLxBMUibIgxJNRUzO'), 'cloud-security', 'Palo Alto'],
-  ['Python Essentials 2', 'Cisco Networking Academy', '10 Jun 2025', '', 'Python', false, driveFile('138Kz0bbPZIc3oCnsF8mwASba8EcFQokr'), 'ai-coding', 'Cisco'],
-  ['Strategy and Game Theory for Management', 'IIM Ahmedabad · Coursera', '19 Mar 2025', 'https://coursera.org/verify/F6X3G1TOZVQ7', 'Business', false, '', 'business-analytics', 'Top Universities'],
-  ['Business Analytics for Decision Making', 'University of Colorado Boulder · Coursera', '19 Mar 2025', 'https://coursera.org/verify/DDXHQC0XC3JN', 'Analytics', false, '', 'business-analytics', 'Top Universities'],
-  ['Entrepreneurship I: Laying the Foundation', 'University of Illinois Urbana-Champaign · Coursera', '09 Aug 2025', 'https://coursera.org/verify/S00APVRVXJQW', 'Business', false, '', 'business-analytics', 'Top Universities'],
-  ['Entrepreneurship II: Preparing for Launch', 'University of Illinois Urbana-Champaign · Coursera', '24 Aug 2025', 'https://coursera.org/verify/T07RB9PEO3J4', 'Business', false, '', 'business-analytics', 'Top Universities'],
-  ['Software Testing with AI Bootcamp', 'Physics Wallah', '12 Jul 2026', '', 'Testing', false, driveFile('1CRjygGv0P0UXhGZrfBVAq_dOqyFoi7FG'), 'beyond-tech', 'Physics Wallah'],
-  ['Generative AI with Microsoft 365 and Copilot', 'Physics Wallah', '12 Jul 2026', '', 'AI', false, driveFile('10BjlhzuCn_ZAYhQIiAOc-LAOkrItQYYf'), 'beyond-tech', 'Physics Wallah'],
-  ['Basics of Data Analytics', 'Physics Wallah', '19 May 2026', '', 'Analytics', false, driveFile('14BA_58wYoygtFiMz2wbcFM14GRxlfIpW'), 'beyond-tech', 'Physics Wallah'],
-  ['A2_Spanish', 'Busuu', '02 Dec 2026', '', 'Language', false, driveFile('1FZxfkJ-Ieme2jDkR6owQrj_ADLzcuQIz'), 'beyond-tech', 'Busuu'],
-  ['A1_Spanish', 'Busuu', '18 Sep 2025', '', 'Language', false, driveFile('1Zkn5clvsrhCIideInn691s3XbtbyB2lF'), 'beyond-tech', 'Busuu'],
-  ['AI Tools & Claude Workshop', 'Be10x', '20 Oct 2026', '', 'AI', false, driveFile('11WmlSAJ2NdHwCnFuF8eQbI6NlWxBI6Nl'), 'beyond-tech', 'Be10x'],
-  ['Software Engineer Intern', 'Prodinit Software Solutions', '23 Feb 2026', '', 'Experience', false, INTERNSHIP_CERT, 'ai-coding', 'Prodinit'],
+  ['AWS Academy Graduate - Cloud Architecting', 'AWS Academy', '04 May 2025', 'Cloud', true, driveFile('1wwOZRo_XsbDK6Yywrx1aLfmfSVd7v3HK'), 'cloud-security', 'AWS'],
+  ['CCNA: Introduction to Networks', 'Cisco Networking Academy · KiiT University', '03 Jun 2025', 'Networking', true, driveFile('1x9qE6--8aG7ie4eRnXOslBuOBHxIOyOI'), 'cloud-security', 'Cisco'],
+  ['CCNA: Switching, Routing, and Wireless Essentials', 'Cisco Networking Academy · KiiT University', '04 Jun 2025', 'Networking', true, driveFile('1kWU-LcgB4eYtIV1NbIV0A1wXYxzccT7R'), 'cloud-security', 'Cisco'],
+  ['Introduction to Cybersecurity', 'Cisco Networking Academy · KiiT University', '08 Jun 2025', 'Security', true, driveFile('1rXoJ91_lW34RJfX2lGTMnFH3yIw7t1w6'), 'cloud-security', 'Cisco'],
+  ['Cloud Security Fundamentals: Apprentice', 'Palo Alto Networks', '15 Jul 2025', 'Security', true, driveFile('1M-Rr-mcfb4X8yU_NHLiSaCre_zCCXLH8'), 'cloud-security', 'Palo Alto'],
+  ['Claude Code 101', 'Anthropic · Claude Academy', '21 Oct 2026', 'AI', true, '', 'ai-coding', 'Anthropic'],
+  ['Claude 101', 'Anthropic · Claude Academy', '19 Oct 2026', 'AI', false, '', 'ai-coding', 'Anthropic'],
+  ['Cybersecurity Fundamentals: Apprentice', 'Palo Alto Networks', '15 Jul 2025', 'Security', false, driveFile('1djqvgu8Sd1hwuJYS4joP5frmkKkaVFsj'), 'cloud-security', 'Palo Alto'],
+  ['Network Security Fundamentals: Apprentice', 'Palo Alto Networks', '15 Jul 2025', 'Security', false, driveFile('1F-U1V3LVCFvAhmgvtjmlMQ-6VSesBb9m'), 'cloud-security', 'Palo Alto'],
+  ['Security Operations Fundamentals: Apprentice', 'Palo Alto Networks', '15 Jul 2025', 'Security', false, driveFile('12D9oA1SBewuzrnaqLxBMUibIgxJNRUzO'), 'cloud-security', 'Palo Alto'],
+  ['Python Essentials 2', 'Cisco Networking Academy', '10 Jun 2025', 'Python', false, driveFile('138Kz0bbPZIc3oCnsF8mwASba8EcFQokr'), 'ai-coding', 'Cisco'],
+  ['Strategy and Game Theory for Management', 'IIM Ahmedabad · Coursera', '19 Mar 2025', 'Business', false, '', 'business-analytics', 'Top Universities'],
+  ['Business Analytics for Decision Making', 'University of Colorado Boulder · Coursera', '19 Mar 2025', 'Analytics', false, '', 'business-analytics', 'Top Universities'],
+  ['Entrepreneurship I: Laying the Foundation', 'University of Illinois Urbana-Champaign · Coursera', '09 Aug 2025', 'Business', false, '', 'business-analytics', 'Top Universities'],
+  ['Entrepreneurship II: Preparing for Launch', 'University of Illinois Urbana-Champaign · Coursera', '24 Aug 2025', 'Business', false, '', 'business-analytics', 'Top Universities'],
+  ['Software Testing with AI Bootcamp', 'Physics Wallah', '12 Jul 2026', 'Testing', false, driveFile('1CRjygGv0P0UXhGZrfBVAq_dOqyFoi7FG'), 'beyond-tech', 'Physics Wallah'],
+  ['Generative AI with Microsoft 365 and Copilot', 'Physics Wallah', '12 Jul 2026', 'AI', false, driveFile('10BjlhzuCn_ZAYhQIiAOc-LAOkrItQYYf'), 'beyond-tech', 'Physics Wallah'],
+  ['Basics of Data Analytics', 'Physics Wallah', '19 May 2026', 'Analytics', false, driveFile('14BA_58wYoygtFiMz2wbcFM14GRxlfIpW'), 'beyond-tech', 'Physics Wallah'],
+  ['A2_Spanish', 'Busuu', '02 Dec 2026', 'Language', false, driveFile('1FZxfkJ-Ieme2jDkR6owQrj_ADLzcuQIz'), 'beyond-tech', 'Busuu'],
+  ['A1_Spanish', 'Busuu', '18 Sep 2025', 'Language', false, driveFile('1Zkn5clvsrhCIideInn691s3XbtbyB2lF'), 'beyond-tech', 'Busuu'],
+  ['AI Tools & Claude Workshop', 'Be10x', '20 Oct 2026', 'AI', false, driveFile('11WmlSAJ2NdHwCnFuF8eQbI6NlWxBI6Nl'), 'beyond-tech', 'Be10x'],
+  ['Software Engineer Intern', 'Prodinit Software Solutions', '23 Feb 2026', 'Experience', false, INTERNSHIP_CERT, 'ai-coding', 'Prodinit'],
 ];
 
 export const credentials = rows
-  .map(([title, issuer, date, url, group, featured, fileUrl, track, brand]) => ({
+  .map(([title, issuer, date, group, featured, fileUrl, track, brand]) => ({
     title,
     issuer,
     date,
-    url,
     fileUrl: fileUrl || '',
     group,
     featured: !!featured,
@@ -162,7 +160,7 @@ export const credentials = rows
   }))
   .sort((a, b) => Number(b.featured) - Number(a.featured));
 
-export const TESTIMONIAL = null; // TODO(ayan): Add a real quote, name, role, and source link when supplied.
+export const TESTIMONIAL = null;
 
 export const CREDENTIAL_TRACKS = [
   {
@@ -224,7 +222,7 @@ export const SKILLS_DATA = [
   { name: 'Python', cat: 'Backend', where: 'Prodinit & All 3 Projects', proof: 'Primary language across 4 Django backend modules, Groq Llama pipelines, Scikit-learn, and PyTorch.', projectIndices: [0, 1, 2] },
   { name: 'Django', cat: 'Backend', where: 'Prodinit & Resume Analyzer AI', proof: 'Built production recruiting toolkit and 4 modular backend services with ORM migrations.', projectIndex: 0 },
   { name: 'Django REST Framework', cat: 'Backend', where: 'Prodinit Intern', proof: 'Architected 15+ secure RESTful APIs with JWT auth, OTP reset, and 3-tier RBAC.', href: '#experience' },
-  { name: 'JavaScript', cat: 'Web & CS', where: 'Resume Analyzer & Portfolio', proof: 'Interactive UI logic and the candidate profile-capture Chrome extension.', projectIndex: 0 },
+  { name: 'JavaScript', cat: 'Web & CS', where: 'Resume Analyzer & Portfolio', proof: 'Interactive UI logic across the resume analyzer and this portfolio.', projectIndex: 0 },
   { name: 'React.js', cat: 'Web & CS', where: 'Portfolio Website', proof: 'Component architecture powering live scrollspy, case studies, and credential explorer.', href: '#work' },
   { name: 'Servlets', cat: 'Web & CS', where: 'Java Web Foundations', proof: 'Server-side HTTP request/response handling and session management.', href: '#experience' },
   { name: 'JSP', cat: 'Web & CS', where: 'Java Web Foundations', proof: 'Dynamic server-rendered views connected to Java servlet controllers.', href: '#experience' },

@@ -11,7 +11,7 @@ import CaseStudyPage from './CaseStudyPage.jsx';
 import HeroAsk from './HeroAsk.jsx';
 import { track } from './analytics.js';
 
-const NAV = [['work', 'Work'], ['about', 'About'], ['skills', 'Skills'], ['education', 'Education'], ['experience', 'Experience'], ['credentials', 'Credentials']];
+const NAV = [['work', 'Work'], ['about', 'About'], ['skills', 'Skills'], ['education', 'Education'], ['experience', 'Experience'], ['credentials', 'Certifications']];
 const TICKER = ['PYTHON', 'DJANGO REST', 'AWS CLOUD ARCHITECT', 'CCNA', 'PALO ALTO SECURITY', 'CLAUDE CODE', 'POSTGRESQL', 'PYTORCH'];
 const EXPERIENCE_SKILL_TARGETS = {
   'Django REST Framework': ['experience-apis', '15+ secure REST APIs'],
@@ -148,7 +148,6 @@ function PortfolioApp() {
   const [activeTrack, setActiveTrack] = useState('highlights');
   const [activeBrand, setActiveBrand] = useState('');
   const [activePreset, setActivePreset] = useState('');
-  const [showAllCredentials, setShowAllCredentials] = useState(false);
   const [visitedTracks, setVisitedTracks] = useState(() => new Set(['highlights']));
   const [activeSection, setActiveSection] = useState('home');
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -307,7 +306,6 @@ function PortfolioApp() {
   const selectTrack = useCallback((trackId) => {
     setActiveBrand('');
     setActivePreset('');
-    setShowAllCredentials(false);
     setActiveTrack(trackId);
     setVisitedTracks((prev) => {
       if (prev.has(trackId)) return prev;
@@ -318,7 +316,6 @@ function PortfolioApp() {
   }, []);
 
   const toggleBrand = useCallback((brand) => {
-    setShowAllCredentials(false);
     setActivePreset('');
     setActiveBrand((prev) => (prev === brand ? '' : brand));
   }, []);
@@ -440,7 +437,6 @@ function PortfolioApp() {
   const selectCredentialPreset = useCallback((preset) => {
     const next = activePreset === preset ? '' : preset;
     setActiveBrand('');
-    setShowAllCredentials(false);
     setActivePreset(next);
     track('credential_filter', { filter_type: 'role_preset', value: next || 'cleared' });
   }, [activePreset]);
@@ -473,14 +469,6 @@ function PortfolioApp() {
     courses: credentials.filter((credential) => credential.type === 'course').length,
     experience: credentials.filter((credential) => credential.type === 'experience').length,
   }), []);
-  const allCredentialGroups = useMemo(
-    () => CREDENTIAL_TRACKS.filter((track) => track.id !== 'highlights').map((track) => ({
-      track,
-      items: credentials.filter((credential) => credential.track === track.id),
-    })),
-    [],
-  );
-
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
@@ -542,7 +530,7 @@ function PortfolioApp() {
             </div>
             <div className="hero-proof" aria-label="Quick portfolio highlights">
               <a className="proof-pill" href="#credentials" onClick={() => track('nav_click', { target: 'credentials', source: 'hero_proof' })}>
-                <strong>{credentials.length} Credentials</strong>
+                <strong>{credentials.length} Certifications</strong>
                 <ArrowRight size={14} aria-hidden="true" />
               </a>
               <a className="proof-pill" href="#work" onClick={() => track('nav_click', { target: 'work', source: 'hero_proof' })}>
@@ -674,11 +662,11 @@ function PortfolioApp() {
                     return <a className="skill-proof-link" href={'#' + targetId} onClick={(e) => { track('nav_click', { target: 'experience', source: 'skill_proof' }); followSkillProof(e, targetId); }}>Experience · {targetLabel} <ArrowUpRight size={14} /></a>;
                   })()}
                   {activeSkill.href === '#work' && <a className="skill-proof-link" href="#work" onClick={(e) => { track('nav_click', { target: 'work', source: 'skill_proof' }); followSkillProof(e, 'work'); }}>Portfolio · selected builds <ArrowUpRight size={14} /></a>}
-                  {activeSkill.trackId && <a className="skill-proof-link" href="#credentials" onClick={(e) => { track('nav_click', { target: 'credentials', source: 'skill_proof' }); followSkillProof(e, 'credentials', activeSkill.trackId); }}>Credentials · {CREDENTIAL_TRACKS.find((track) => track.id === activeSkill.trackId)?.title} <ArrowUpRight size={14} /></a>}
+                  {activeSkill.trackId && <a className="skill-proof-link" href="#credentials" onClick={(e) => { track('nav_click', { target: 'credentials', source: 'skill_proof' }); followSkillProof(e, 'credentials', activeSkill.trackId); }}>Certifications · {CREDENTIAL_TRACKS.find((track) => track.id === activeSkill.trackId)?.title} <ArrowUpRight size={14} /></a>}
                 </div>
               </div>
             ) : (
-              <div className="skill-peek-copy"><div className="skill-peek-head"><strong>Choose a skill</strong><span>Keyboard: focus a skill and press Enter · Esc clears</span></div><p>The proof links show related projects, experience, and credentials when available.</p></div>
+              <div className="skill-peek-copy"><div className="skill-peek-head"><strong>Choose a skill</strong><span>Keyboard: focus a skill and press Enter · Esc clears</span></div><p>The proof links show related projects, experience, and certifications when available.</p></div>
             )}
           </div>
           <div className="section-next"><a className="inline-link" href="#experience" onClick={() => track('nav_click', { target: 'experience', source: 'section_handoff' })}>See where I used these in the real world ↓ <ArrowDown size={15} /></a></div>
@@ -752,7 +740,7 @@ function PortfolioApp() {
               </div>
             </div>
           </div>
-          <div className="section-next"><a className="inline-link" href="#credentials" onClick={() => track('nav_click', { target: 'credentials', source: 'section_handoff' })}>Explore credentials across cloud, security, AI and analytics <ArrowRight size={15} /></a></div>
+          <div className="section-next"><a className="inline-link" href="#credentials" onClick={() => track('nav_click', { target: 'credentials', source: 'section_handoff' })}>Explore certifications across cloud, security, AI and analytics <ArrowRight size={15} /></a></div>
         </section>
 
         {TESTIMONIAL?.quote && (
@@ -770,28 +758,23 @@ function PortfolioApp() {
         <section className="credential-section reveal-section" id="credentials" data-reveal>
           <div className="wrap">
             <div className="section-head">
-              <div><div className="eyebrow">COURSES, CERTIFICATIONS &amp; EXPERIENCE</div><h2>{credentials.length} credentials</h2></div>
-              <p>{credentialKinds.professional} professional certifications · {credentialKinds.courses} further courses{credentialKinds.experience ? ` · ${credentialKinds.experience} internship certificate` : ''}. Browse the five tracks or open the complete grouped list.</p>
+              <div><div className="eyebrow">COURSES, CERTIFICATIONS &amp; EXPERIENCE</div><h2>{credentials.length} certifications</h2></div>
+              <p>{credentialKinds.professional} professional certifications · {credentialKinds.courses} further courses{credentialKinds.experience ? ` · ${credentialKinds.experience} internship certificate` : ''}. Browse the five curated tracks.</p>
             </div>
             <div className="credential-stats">
-              <div><strong>{credentials.length}</strong><span>CREDENTIALS</span></div>
+              <div><strong>{credentials.length}</strong><span>CERTIFICATIONS</span></div>
               <div><strong>{String(credentialAreas).padStart(2, '0')}</strong><span>LEARNING AREAS</span></div>
               <div><strong>{exploredCount}/{guidedTrackIds.length}</strong><span aria-live="polite">TRACKS VIEWED</span></div>
-              <div className="credential-legend"><Award aria-hidden="true" /><span>Open a certificate PDF when available.</span></div>
             </div>
 
-            <div className="credential-controls" aria-label="Credential shortcuts">
+            <div className="credential-controls" aria-label="Certification shortcuts">
               <div className="credential-presets">
                 <button type="button" className={'preset-chip' + (activePreset === 'swe' ? ' active' : '')} aria-pressed={activePreset === 'swe'} onClick={() => selectCredentialPreset('swe')}>For backend/SWE roles</button>
                 <button type="button" className={'preset-chip' + (activePreset === 'ai' ? ' active' : '')} aria-pressed={activePreset === 'ai'} onClick={() => selectCredentialPreset('ai')}>For AI roles</button>
               </div>
-              <button type="button" className="view-all-toggle" aria-expanded={showAllCredentials} aria-controls="credential-results" onClick={() => { const next = !showAllCredentials; setShowAllCredentials(next); if (next) { setActiveBrand(''); setActivePreset(''); track('credential_view_all', { credential_count: credentials.length }); } }}>
-                {showAllCredentials ? 'Show Top Highlights' : `View all ${credentials.length}`}
-                <ArrowRight size={15} aria-hidden="true" />
-              </button>
             </div>
 
-            <div className="issuer-strip" role="group" aria-label="Filter credentials by organization">
+            <div className="issuer-strip" role="group" aria-label="Filter certifications by organization">
               <span className="issuer-label">BY ISSUER</span>
               {ISSUER_CHIPS.map((brand) => (
                 <button
@@ -813,21 +796,8 @@ function PortfolioApp() {
             </div>
 
             <div id="credential-results">
-            {showAllCredentials ? (
-              <div className="all-credentials" aria-label="All credentials grouped by track">
-                {allCredentialGroups.map(({ track, items }) => {
-                  const groupItems = activeBrand ? items.filter((credential) => credential.brand === activeBrand) : items;
-                  if (!groupItems.length) return null;
-                  return (
-                    <section className="all-credential-group" key={track.id}>
-                      <div className="all-credential-heading"><span>{track.num}</span><h3>{track.title}</h3><small>{groupItems.length} credentials</small></div>
-                      <div className="credential-list">{groupItems.map((credential) => <CredentialItem key={credential.title} credential={credential} />)}</div>
-                    </section>
-                  );
-                })}
-              </div>
-            ) : <div className="credential-explorer">
-              <aside className="track-pane" role="tablist" aria-label="Credential tracks">
+            <div className="credential-explorer">
+              <aside className="track-pane" role="tablist" aria-label="Certification tracks">
                 {CREDENTIAL_TRACKS.map((track, idx) => {
                   const isSelected = activeTrack === track.id;
                   const isVisited = visitedTracks.has(track.id);
@@ -863,14 +833,14 @@ function PortfolioApp() {
                     <div className="feed-kicker">
                       {activePreset ? `ROLE PRESET · ${activePreset === 'swe' ? 'BACKEND / SWE' : 'AI'}` : activeBrand ? `ISSUER FILTER · ${activeBrand.toUpperCase()}` : `TRACK ${currentTrackObj.num} · ${currentTrackObj.subtitle}`}
                     </div>
-                    <h3 id="credential-panel-title">{activePreset ? (activePreset === 'swe' ? 'Backend / SWE picks' : 'AI role picks') : activeBrand ? `${activeBrand} Credentials` : currentTrackObj.title}</h3>
+                    <h3 id="credential-panel-title">{activePreset ? (activePreset === 'swe' ? 'Backend / SWE picks' : 'AI role picks') : activeBrand ? `${activeBrand} Certifications` : currentTrackObj.title}</h3>
                     <p className="feed-takeaway">
                       {activePreset === 'swe'
                         ? 'AWS Cloud Architecting, Python Essentials 2, and Claude Code 101: cloud architecture, Python, and a current coding assistant workflow.'
                         : activePreset === 'ai'
                           ? 'Claude Code 101, Claude 101, Generative AI with Microsoft 365 and Copilot, and Software Testing with AI Bootcamp: LLM tools, generative AI, and AI-assisted testing.'
                           : activeBrand
-                        ? `Showing all ${visibleCredentials.length} credential${visibleCredentials.length === 1 ? '' : 's'} from ${activeBrand}.`
+                        ? `Showing ${visibleCredentials.length} certification${visibleCredentials.length === 1 ? '' : 's'} from ${activeBrand}.`
                         : currentTrackObj.takeaway}
                     </p>
                   </div>
@@ -907,7 +877,7 @@ function PortfolioApp() {
                   )}
                 </div>
               </div>
-            </div>}
+            </div>
             </div>
             <div className="section-next"><a className="inline-link" href="#contact" onClick={() => track('nav_click', { target: 'contact', source: 'section_handoff' })}>Seen enough proof? Let’s talk → <ArrowDown size={15} /></a></div>
           </div>

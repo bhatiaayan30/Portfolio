@@ -50,9 +50,16 @@ export default function HeroAsk() {
       };
     } catch (error) {
       if (error?.name === 'AbortError') return;
+      const devErrorMessages = {
+        not_configured: 'The answer service is not configured. Add its API key to .env.local and restart the dev server.',
+        credentials: 'The answer service rejected its API key. Check the key in .env.local and restart the dev server.',
+        model_unavailable: 'The selected answer model is unavailable for this account. Check GROQ_ASK_MODEL in .env.local.',
+        rate_limited: 'The answer service is busy. Wait a moment, then try again.',
+        connection: 'Could not connect to the answer service. Check your internet connection and try again.',
+      };
       next = {
-        answer: error?.code === 'not_configured' && import.meta.env.DEV
-          ? 'Groq is not configured locally. Add your GROQ_API_KEY to .env.local, then restart the dev server.'
+        answer: import.meta.env.DEV
+          ? devErrorMessages[error?.code] || 'Ask Ayan is temporarily unavailable. Please try again shortly.'
           : 'Ask Ayan is temporarily unavailable. Please try again shortly.',
         links: linksFor(['contact']),
         mode: 'error',

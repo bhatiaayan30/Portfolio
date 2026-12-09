@@ -85,7 +85,10 @@ async function callGroq(question) {
     if (!response.ok) {
       const errorText = await response.text().catch(() => '');
       console.error('[ask] groq error:', response.status, errorText.slice(0, 200));
-      return { error: 'groq_upstream', status: 502 };
+      if (response.status === 401 || response.status === 403) return { error: 'credentials', status: 502 };
+      if (response.status === 404 || response.status === 400) return { error: 'model_unavailable', status: 502 };
+      if (response.status === 429) return { error: 'rate_limited', status: 429 };
+      return { error: 'upstream', status: 502 };
     }
 
     const data = await response.json();
@@ -93,7 +96,7 @@ async function callGroq(question) {
     return text ? { text } : { error: 'bad_output', status: 502 };
   } catch (error) {
     console.error('[ask] groq exception:', error?.message || error);
-    return { error: 'groq_upstream', status: 502 };
+    return { error: 'connection', status: 502 };
   }
 }
 

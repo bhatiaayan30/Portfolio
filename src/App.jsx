@@ -1,17 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Award, BrainCircuit, BriefcaseBusiness, Check,
-  Download, FileText, Github, GraduationCap, Linkedin, Mail, Menu, Moon, Sun, X,
+  Download, FileText, Github, GraduationCap, Linkedin, Mail, Menu, Moon, PhoneCall, Send, Sun, X,
 } from 'lucide-react';
 import {
-  CREDENTIAL_TRACKS, EMAIL, GITHUB, INTERNSHIP_CERT, ISSUER_CHIPS, LINKEDIN, SKILL_CATEGORIES, SKILLS_DATA,
+  CREDENTIAL_TRACKS, EMAIL, GITHUB, INTERNSHIP_CERT, ISSUER_CHIPS, LINKEDIN, PHONE, SKILL_CATEGORIES, SKILLS_DATA,
   TESTIMONIAL, credentialAreas, credentials, projects,
 } from './data.js';
 import CaseStudyPage from './CaseStudyPage.jsx';
 import HeroAsk from './HeroAsk.jsx';
 import { track } from './analytics.js';
 
-const NAV = [['work', 'Work'], ['about', 'About'], ['skills', 'Skills'], ['experience', 'Experience'], ['credentials', 'Credentials']];
+const NAV = [['work', 'Work'], ['about', 'About'], ['skills', 'Skills'], ['education', 'Education'], ['experience', 'Experience'], ['credentials', 'Credentials']];
 const TICKER = ['PYTHON', 'DJANGO REST', 'AWS CLOUD ARCHITECT', 'CCNA', 'PALO ALTO SECURITY', 'CLAUDE CODE', 'POSTGRESQL', 'PYTORCH'];
 const EXPERIENCE_SKILL_TARGETS = {
   'Django REST Framework': ['experience-apis', '15+ secure REST APIs'],
@@ -23,8 +23,8 @@ const EXPERIENCE_SKILL_TARGETS = {
   Redis: ['experience-async', 'Celery and Redis async email'],
   'AWS Cloud Architecting': ['experience-async', 'AWS S3 media storage'],
   'Postman API Testing': ['experience-async', 'Postman regression suites'],
-  'Data Structures & Algorithms': ['experience-education', 'KIIT Computer Science education'],
-  'C++': ['experience-education', 'KIIT Computer Science education'],
+  'Data Structures & Algorithms': ['education-btech', 'KIIT Computer Science education'],
+  'C++': ['education-btech', 'KIIT Computer Science education'],
 };
 
 function recordOncePerSession(key) {
@@ -35,6 +35,19 @@ function recordOncePerSession(key) {
     // Keep the interaction usable when session storage is unavailable.
   }
   return true;
+}
+
+function handleContactSubmit(event) {
+  event.preventDefault();
+  const formData = new FormData(event.currentTarget);
+  const name = String(formData.get('name') || '').trim();
+  const senderEmail = String(formData.get('email') || '').trim();
+  const message = String(formData.get('message') || '').trim();
+  const subject = `Portfolio message from ${name}`;
+  const body = `Hi Ayan,\n\n${message}\n\n${name}\n${senderEmail}`;
+  track('cta_click', { name: 'send_message', section: 'contact' });
+  track('contact_start', { method: 'mailto_form' });
+  window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 function ProjectVisual({ project, srSplit, onSrMove, onSrKeyDown }) {
@@ -592,7 +605,7 @@ function PortfolioApp() {
               <div className="about-copy">
                 <div className="eyebrow">A LITTLE ABOUT ME</div>
                 <h2>Engineer by training.<br /><em>Builder by nature.</em></h2>
-                <p>I studied Computer Science at KIIT and like building dependable software and intelligent tools. I enjoy moving between the details—APIs, data, model behavior—and the bigger question: how can technology make a real task easier?</p>
+                <p>I studied Computer Science at KIIT and like building dependable software and intelligent tools. I enjoy moving between the details (APIs, data, model behavior) and the bigger question: how can technology make a real task easier?</p>
                 <p>My work so far spans backend systems, AI-assisted products, and deep learning experiments.</p>
                 <div className="quick-facts" aria-label="A few facts">
                   <span>B.Tech, Computer Science · KIIT</span>
@@ -656,8 +669,8 @@ function PortfolioApp() {
                     const project = projects[index];
                     return <a className="skill-proof-link" key={project.slug} href={'/work/' + project.slug + '/'} onClick={() => track('case_study_open', { project: project.slug, source: 'skill_proof' })}>Project · {project.title} <ArrowUpRight size={14} /></a>;
                   })}
-                  {(EXPERIENCE_SKILL_TARGETS[activeSkill.name] || (activeSkill.href === '#experience' ? ['experience-education', 'KIIT education'] : null)) && (() => {
-                    const [targetId, targetLabel] = EXPERIENCE_SKILL_TARGETS[activeSkill.name] || ['experience-education', 'KIIT education'];
+                  {(EXPERIENCE_SKILL_TARGETS[activeSkill.name] || (activeSkill.href === '#experience' ? ['education-btech', 'KIIT education'] : null)) && (() => {
+                    const [targetId, targetLabel] = EXPERIENCE_SKILL_TARGETS[activeSkill.name] || ['education-btech', 'KIIT education'];
                     return <a className="skill-proof-link" href={'#' + targetId} onClick={(e) => { track('nav_click', { target: 'experience', source: 'skill_proof' }); followSkillProof(e, targetId); }}>Experience · {targetLabel} <ArrowUpRight size={14} /></a>;
                   })()}
                   {activeSkill.href === '#work' && <a className="skill-proof-link" href="#work" onClick={(e) => { track('nav_click', { target: 'work', source: 'skill_proof' }); followSkillProof(e, 'work'); }}>Portfolio · selected builds <ArrowUpRight size={14} /></a>}
@@ -671,29 +684,63 @@ function PortfolioApp() {
           <div className="section-next"><a className="inline-link" href="#experience" onClick={() => track('nav_click', { target: 'experience', source: 'section_handoff' })}>See where I used these in the real world ↓ <ArrowDown size={15} /></a></div>
         </section>
 
-        <section className="section wrap reveal-section" id="experience" data-reveal>
+        <section className="section wrap reveal-section" id="education" data-reveal>
           <div className="section-head">
-            <div><div className="eyebrow">WHERE I’VE BEEN</div><h2>Experience &amp; <em>education.</em></h2></div>
-            <p>Foundations from classrooms, teams, and the habit of making things.</p>
+            <div><div className="eyebrow">EDUCATION</div><h2>What I’ve <em>studied.</em></h2></div>
+            <p>Computer science foundations and advanced computing.</p>
           </div>
           <div className="timeline">
-          <div className="timeline-row timeline-featured">
-            <div className="timeline-date">Dec 2025 – Feb 2026</div><div className="timeline-dot" />
+            <div className="timeline-row education-row education-row-featured" id="education-advanced">
+              <div className="timeline-date">Sep 2026 - Feb 2027</div><div className="timeline-dot" />
+              <div className="timeline-content">
+                <div className="timeline-title"><div><span className="overline">C-DAC · ADVANCED STUDIES</span><h3>Advanced Computing</h3></div><GraduationCap /></div>
+              </div>
+            </div>
+            <div className="timeline-row education-row" id="education-btech">
+              <div className="timeline-date">2022 - 2026</div><div className="timeline-dot" />
+              <div className="timeline-content">
+                <div className="timeline-title"><div><span className="overline">KIIT · BHUBANESWAR, INDIA</span><h3>B.Tech, Computer Science</h3></div><GraduationCap /></div>
+                <p>Kalinga Institute of Industrial Technology · B.Tech in Computer Science.</p>
+                <div className="education-metrics"><span>CGPA <strong>7.5</strong></span></div>
+              </div>
+            </div>
+            <div className="timeline-row education-row" id="education-school">
+              <div className="timeline-date">School</div><div className="timeline-dot" />
+              <div className="timeline-content">
+                <div className="timeline-title"><div><span className="overline">EARLIER EDUCATION</span><h3>School grades</h3></div><GraduationCap /></div>
+                <div className="education-records" aria-label="School grades">
+                  <div><span>CLASS XII · CBSE</span><strong>Siddhartha Public School</strong><small>2022 · 78%</small></div>
+                  <div><span>CLASS X · CBSE</span><strong>O.P. Jindal Modern School</strong><small>2020 · 93%</small></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="section-next"><a className="inline-link" href="#experience" onClick={() => track('nav_click', { target: 'experience', source: 'section_handoff' })}>Next: professional experience <ArrowDown size={15} /></a></div>
+        </section>
+
+        <section className="section wrap reveal-section" id="experience" data-reveal>
+          <div className="section-head">
+            <div><div className="eyebrow">EXPERIENCE</div><h2>Work in <em>practice.</em></h2></div>
+            <p>Software engineering and freelance AI training.</p>
+          </div>
+          <div className="timeline">
+            <div className="timeline-row timeline-featured">
+              <div className="timeline-date">Dec 2025 - Feb 2026</div><div className="timeline-dot" />
               <div className="timeline-content">
                 <div className="timeline-title"><div><span className="overline">PRODINIT · DELHI, INDIA</span><h3>Software Engineer Intern</h3></div><BriefcaseBusiness /></div>
-              <p className="role-summary">Built secure, tenant-isolated backend services for the AI Circle platform.</p>
-              <ul className="experience-bullets">
-                <li id="experience-apis"><strong>15+ secure REST APIs</strong> with JWT authentication, OTP password reset, and role-based access across 3 user tiers.</li>
-                <li id="experience-modules"><strong>4 tenant-isolated backend modules</strong> for auth, organizations, jobs, and emails, using Django REST Framework and PostgreSQL.</li>
-                <li id="experience-async">Celery / Redis asynchronous email and AWS S3 media storage; every endpoint validated with Postman regression suites.</li>
-              </ul>
+                <p className="role-summary">Built secure, tenant-isolated backend services for the AI Circle platform.</p>
+                <ul className="experience-bullets">
+                  <li id="experience-apis"><strong>15+ secure REST APIs</strong> with JWT authentication, OTP password reset, and role-based access across 3 user tiers.</li>
+                  <li id="experience-modules"><strong>4 tenant-isolated backend modules</strong> for auth, organizations, jobs, and emails, using Django REST Framework and PostgreSQL.</li>
+                  <li id="experience-async">Celery / Redis asynchronous email and AWS S3 media storage; every endpoint validated with Postman regression suites.</li>
+                </ul>
                 <div className="timeline-foot">
                   <div className="mini-tags"><span>Backend APIs</span><span>PostgreSQL</span><span>Async tasks</span><span>AWS</span><span>Postman testing</span></div>
                   <a className="timeline-proof" href={INTERNSHIP_CERT} target="_blank" rel="noopener noreferrer" onClick={() => { track('certificate_open', { credential: 'Software Engineer Intern', type: 'pdf' }); track('outbound_click', { destination: 'certificate_pdf' }); }}>
                     View internship certificate <ArrowUpRight size={14} />
                   </a>
                 </div>
-              <a className="experience-cross-link" href="/work/resume-analyzer-ai/" onClick={() => track('case_study_open', { project: 'resume-analyzer-ai', source: 'experience' })}>Related build: Resume Analyzer AI <ArrowUpRight size={14} /></a>
+                <a className="experience-cross-link" href="/work/resume-analyzer-ai/" onClick={() => track('case_study_open', { project: 'resume-analyzer-ai', source: 'experience' })}>Related build: Resume Analyzer AI <ArrowUpRight size={14} /></a>
               </div>
             </div>
             <div className="timeline-row" id="experience-remotasks">
@@ -702,14 +749,6 @@ function PortfolioApp() {
                 <div className="timeline-title"><div><span className="overline">REMOTASKS · REMOTE</span><h3>Freelance AI Trainer</h3></div><BrainCircuit /></div>
                 <p>Annotated <strong>500+ NLP and computer vision samples</strong>, giving structured quality feedback that supported iterative model training.</p>
                 <div className="mini-tags"><span>Data annotation</span><span>NLP</span><span>Computer vision</span></div>
-              </div>
-            </div>
-            <div className="timeline-row" id="experience-education">
-              <div className="timeline-date">2022 · 2026</div><div className="timeline-dot" />
-              <div className="timeline-content">
-                <div className="timeline-title"><div><span className="overline">KIIT · BHUBANESWAR, INDIA</span><h3>B.Tech, Computer Science</h3></div><GraduationCap /></div>
-              <p>B.Tech in Computer Science at KIIT, with a focus on software engineering, data, and machine learning.</p>
-                <div className="mini-tags"><span>CGPA 7.5</span><span>Class of 2026</span></div>
               </div>
             </div>
           </div>
@@ -875,55 +914,45 @@ function PortfolioApp() {
         </section>
 
         <section className="contact-section reveal-section" id="contact" data-reveal>
-          <div className="wrap contact-wrap">
-            <div className="eyebrow">HAVE SOMETHING IN MIND?</div>
-            <h2>Let’s make<br /><em>something matter.</em></h2>
-            <p>Open to software engineering, AI/ML, and early-career opportunities.<br />If you’re building something interesting, I’d be glad to hear about it.</p>
-            <a
-              className="button light contact-start"
-              href={'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Opportunity for Ayan — [role]')}
-              data-tip="Opens mail & copies email"
-              onClick={() => { track('cta_click', { name: 'start_conversation', section: 'contact' }); track('contact_start', { method: 'mailto' }); copyText(EMAIL, 'email', 'Email copied — opening your email app'); }}
-            >
-              Start a conversation <ArrowUpRight size={17} />
-            </a>
-            <div className="contact-links">
-              <button
-                type="button"
-                className={'contact-smart-link contact-email' + (copiedKey === 'email' ? ' is-copied' : '')}
-                data-tip={copiedKey === 'email' ? 'Email copied' : 'Click to copy email'}
-                onClick={() => { track('contact_start', { method: 'copy' }); copyText(EMAIL, 'email', 'Email copied to clipboard'); }}
-                aria-label={copiedKey === 'email' ? 'Email copied to clipboard' : 'Copy email address ' + EMAIL}
-              >
-                <Mail size={16} aria-hidden="true" />
-                <span>{EMAIL}</span>
-                <span className="sr-only" role="status" aria-live="polite">{copiedKey === 'email' ? 'Email copied to clipboard' : ''}</span>
-              </button>
-              <a
-                className="contact-smart-link"
-                href={LINKEDIN}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-tip="Opens LinkedIn profile"
-                onClick={() => track('outbound_click', { destination: 'linkedin', source: 'contact' })}
-              >
-                <Linkedin size={15} aria-hidden="true" /> LinkedIn <ArrowUpRight size={13} aria-hidden="true" />
-              </a>
-              <a
-                className="contact-smart-link"
-                href={GITHUB}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-tip="Opens GitHub profile"
-                onClick={() => track('outbound_click', { destination: 'github_profile', source: 'contact' })}
-              >
-                <Github size={15} aria-hidden="true" /> GitHub <ArrowUpRight size={13} aria-hidden="true" />
-              </a>
+          <div className="wrap contact-shell">
+            <div className="contact-intro">
+              <div className="eyebrow">HAVE SOMETHING IN MIND?</div>
+              <h2>Let’s make<br /><em>something matter.</em></h2>
+              <p>Open to software engineering, AI/ML, and early-career opportunities. If you’re building something interesting, I’d be glad to hear about it.</p>
             </div>
-            <a className="contact-resume" href="/Ayan-Bhatia-Resume.pdf" download onClick={() => { track('resume_download'); track('outbound_click', { destination: 'resume_pdf' }); }}>Download resume <Download size={15} /></a>
-            <div className="contact-index">LET’S BUILD SOMETHING USEFUL · 2026</div>
+            <div className="contact-wrap">
+              <form className="contact-form" onSubmit={handleContactSubmit}>
+                <label htmlFor="contact-name">Your name</label>
+                <input id="contact-name" name="name" type="text" autoComplete="name" placeholder="Your name" required />
+                <label htmlFor="contact-email">Email address</label>
+                <input id="contact-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required />
+                <label htmlFor="contact-message">Your message</label>
+                <textarea id="contact-message" name="message" rows="4" placeholder="Tell me what you’re working on…" required />
+                <button className="contact-submit" type="submit">Send message <Send size={17} aria-hidden="true" /></button>
+                <small>Opens a message in your email app. The site does not store your message.</small>
+              </form>
+              <aside className="contact-aside" aria-label="Other ways to contact Ayan">
+                <button className="contact-info-card" type="button" onClick={() => { navigator.clipboard.writeText(EMAIL); setCopiedKey('contact-email'); setToast('Email copied'); window.setTimeout(() => { setCopiedKey(''); setToast(''); }, 1800); track('contact_copy', { method: 'email' }); }} aria-label="Copy email address">
+                  <span className="contact-icon"><Mail size={22} aria-hidden="true" /></span>
+                  <strong>{copiedKey === 'contact-email' ? 'Email copied' : 'Email me'}</strong>
+                  <span>{EMAIL}</span>
+                </button>
+                <button className="contact-info-card" type="button" onClick={() => { navigator.clipboard.writeText(PHONE); setCopiedKey('contact-phone'); setToast('Phone number copied'); window.setTimeout(() => { setCopiedKey(''); setToast(''); }, 1800); track('contact_copy', { method: 'phone' }); }} aria-label="Copy phone number">
+                  <span className="contact-icon"><PhoneCall size={22} aria-hidden="true" /></span>
+                  <strong>{copiedKey === 'contact-phone' ? 'Phone copied' : 'Phone'}</strong>
+                  <span>{PHONE}</span>
+                </button>
+                <div className="contact-social-block">
+                  <h3>Connect with me</h3>
+                  <div className="contact-socials">
+                    <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" onClick={() => track('outbound_click', { destination: 'linkedin', source: 'contact' })}><Linkedin size={19} /></a>
+                    <a href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub" onClick={() => track('outbound_click', { destination: 'github_profile', source: 'contact' })}><Github size={19} /></a>
+                    <a href="/Ayan-Bhatia-Resume.pdf" download aria-label="Download resume" onClick={() => { track('resume_download'); track('outbound_click', { destination: 'resume_pdf' }); }}><Download size={18} /></a>
+                  </div>
+                </div>
+              </aside>
+            </div>
           </div>
-          <div className="contact-orb" aria-hidden="true"><span>OPEN<br />TO WHAT’S<br />NEXT</span></div>
         </section>
       </main>
 

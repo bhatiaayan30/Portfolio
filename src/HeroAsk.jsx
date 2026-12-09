@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, CornerDownLeft } from 'lucide-react';
-import { MAX_QUESTION, SUGGESTIONS, linksFor, localAnswer } from './knowledge.mjs';
+import { MAX_QUESTION, SUGGESTIONS, linksFor } from './knowledge.mjs';
 import { track } from './analytics.js';
 
-// Hero: "Ask Ayan". Visitors ask a question and get a short answer plus links to the proof.
-// Answers come from /api/ask (an AI grounded only in knowledge.mjs). If that endpoint is missing,
-// slow or rate-limited (for example in `npm run dev`), the same facts are matched locally instead.
+// Hero: "Ask Ayan". Every answer is generated server-side by Groq from retrieved portfolio facts.
 export default function HeroAsk() {
   const [value, setValue] = useState('');
   const [status, setStatus] = useState('idle');
@@ -20,11 +18,12 @@ export default function HeroAsk() {
     if (question.length < 2 || (status === 'loading' && question === asked)) return;
 
     abortRef.current?.abort();
+    setAsked(question);
+    track('ask_submit', { source });
+
     const controller = new AbortController();
     abortRef.current = controller;
-    setAsked(question);
     setStatus('loading');
-    track('ask_submit', { source });
 
     let next;
     try {
@@ -34,16 +33,34 @@ export default function HeroAsk() {
         body: JSON.stringify({ q: question }),
         signal: controller.signal,
       });
-      if (!response.ok) throw new Error('ask failed');
-      const data = await response.json();
-      next = { answer: data.answer, links: linksFor(data.sources), mode: 'ai' };
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const error = new Error('ask failed');
+        error.code = data.error;
+        throw error;
+      }
+      if (data.provider !== 'groq') throw new Error('unexpected answer provider');
+      if (typeof data.answer !== 'string' || !data.answer.trim()) throw new Error('empty ask answer');
+      const relatedLinks = linksFor(Array.isArray(data.sources) ? data.sources : []);
+      next = {
+        answer: data.answer.trim(),
+        links: relatedLinks.length ? relatedLinks : linksFor(['contact']),
+        mode: 'ai',
+        provider: 'groq',
+      };
     } catch (error) {
       if (error?.name === 'AbortError') return;
-      next = { ...localAnswer(question), mode: 'site' };
+      next = {
+        answer: error?.code === 'not_configured' && import.meta.env.DEV
+          ? 'Groq is not configured locally. Add your GROQ_API_KEY to .env.local, then restart the dev server.'
+          : 'Ask Ayan is temporarily unavailable. Please try again shortly.',
+        links: linksFor(['contact']),
+        mode: 'error',
+      };
     }
     setResult(next);
     setStatus('done');
-    track('ask_answer', { mode: next.mode });
+    track('ask_answer', { mode: next.mode, provider: next.provider || 'unavailable' });
   }
 
   function onSubmit(event) {
@@ -65,7 +82,7 @@ export default function HeroAsk() {
       </div>
 
       <div className="ask-body">
-        <p className="ask-intro">Ask what a recruiter would ask. I answer only from what is on this site, and link to the proof.</p>
+        <p className="ask-intro">Ask about my work, skills, or education. Short questions get short answers, with links to the proof.</p>
 
         <div className="ask-chips">
           {SUGGESTIONS.map((question) => (
@@ -99,14 +116,15 @@ export default function HeroAsk() {
           </button>
         </form>
 
-        <div className="ask-answer-slot" role="status" aria-live="polite">
+        <div className="ask-answer-slot" role="status" aria-live="polite" aria-busy={status === 'loading'}>
           {status === 'loading' && (
-            <div className="ask-answer"><p className="ask-q">{asked}</p><p className="ask-thinking">Looking through the portfolio…</p></div>
+            <div className="ask-answer"><p className="ask-q">{asked}</p><p className="ask-thinking">Generating a grounded answer with Groq…</p></div>
           )}
           {status === 'done' && result && (
             <div className="ask-answer" key={asked + result.mode}>
               <p className="ask-q">{asked}</p>
-              <p className="ask-text">{result.answer}</p>
+              {result.provider === 'groq' && <span className="ask-provider">GROQ · GENERATED ANSWER</span>}
+              <p className={'ask-text' + (result.mode === 'error' ? ' ask-error' : '')}>{result.answer}</p>
               {result.links.length > 0 && (
                 <div className="ask-links">
                   {result.links.map((link) => (
@@ -116,7 +134,6 @@ export default function HeroAsk() {
                   ))}
                 </div>
               )}
-              <p className="ask-note">{result.mode === 'ai' ? 'AI answer, based only on this portfolio. Check the linked proof.' : 'Matched from this portfolio’s content.'}</p>
             </div>
           )}
         </div>

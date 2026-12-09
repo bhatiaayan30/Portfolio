@@ -118,12 +118,11 @@ export default function HeroAsk() {
 
         <div className="ask-answer-slot" role="status" aria-live="polite" aria-busy={status === 'loading'}>
           {status === 'loading' && (
-            <div className="ask-answer"><p className="ask-q">{asked}</p><p className="ask-thinking">Generating a grounded answer with Groq…</p></div>
+            <div className="ask-answer"><p className="ask-q">{asked}</p><div className="ask-thinking" aria-label="Reply in progress"><span className="sr-only">Preparing a reply</span><i /><i /><i /></div></div>
           )}
           {status === 'done' && result && (
             <div className="ask-answer" key={asked + result.mode}>
               <p className="ask-q">{asked}</p>
-              {result.provider === 'groq' && <span className="ask-provider">GROQ · GENERATED ANSWER</span>}
               <p className={'ask-text' + (result.mode === 'error' ? ' ask-error' : '')}>{result.answer}</p>
               {result.links.length > 0 && (
                 <div className="ask-links">

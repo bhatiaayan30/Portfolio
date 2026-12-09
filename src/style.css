@@ -112,11 +112,13 @@ h2 em, .hero h1 em { font-family: Georgia, serif; font-weight: 400; letter-spaci
 .ask-answer { margin-top: 14px; padding: 14px; background: #0b100d; border: 1px solid #2d3830; animation: ask-answer-reveal .24s ease-out both; }
 @keyframes ask-answer-reveal { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 .ask-q { margin: 0 0 8px; font-size: 12px; letter-spacing: .04em; color: var(--green); overflow-wrap: anywhere; }
-.ask-provider { display: inline-flex; margin: 0 0 8px; padding: 4px 7px; border-left: 2px solid var(--green); background: var(--soft); color: var(--green); font: 10px var(--mono); letter-spacing: .06em; }
 .ask-text { margin: 0 0 12px; font: 500 14px/1.7 var(--sans); color: #e6ece3; }
 .ask-text.ask-error { color: #d7b8ac; }
-.ask-thinking { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; color: #a9b5a5; }
-.ask-thinking::before { content: ''; width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: var(--green); }
+.ask-thinking { min-height: 18px; display: flex; align-items: center; gap: 5px; margin: 0; }
+.ask-thinking i { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: ask-dot-talk .8s ease-in-out infinite; }
+.ask-thinking i:nth-of-type(2) { animation-delay: .12s; }
+.ask-thinking i:nth-of-type(3) { animation-delay: .24s; }
+@keyframes ask-dot-talk { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-4px); } }
 .ask-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .ask-link { min-height: 40px; display: inline-flex; align-items: center; gap: 6px; font: 700 13px var(--sans); color: var(--green); border-bottom: 1px solid transparent; transition: border-color .2s; }
 .ask-link:hover { border-bottom-color: var(--green); }

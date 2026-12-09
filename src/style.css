@@ -271,6 +271,8 @@ h2 em, .hero h1 em { font-family: Georgia, serif; font-weight: 400; letter-spaci
 .education-row-featured { border-left: 3px solid var(--accent); padding-left: 17px; background: color-mix(in srgb, var(--soft) 62%, transparent); }
 .timeline-date { padding-top: 4px; font: 11px var(--mono); letter-spacing: .04em; color: var(--muted); }
 .timeline-dot { width: 9px; height: 9px; margin-top: 4px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 18%, transparent); transition: transform .2s ease, box-shadow .2s ease; }
+.education-row-featured .timeline-dot,
+.education-row-featured:hover .timeline-dot { transform: scale(1.35); box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 24%, transparent); }
 .timeline-content { max-width: 720px; }
 .timeline-featured { margin: -1px -20px 0; padding: 30px 20px; background: var(--surface); border: 1px solid var(--line); }
 .timeline-title { display: flex; align-items: center; justify-content: space-between; }

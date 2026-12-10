@@ -3,6 +3,31 @@ import { ArrowUpRight, CornerDownLeft } from 'lucide-react';
 import { MAX_QUESTION, SUGGESTIONS, linksFor, localAnswer } from './knowledge.mjs';
 import { track } from './analytics.js';
 
+function answerLines(answer) {
+  return String(answer || '')
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => line.replace(/^(?:[-*•]\s+|\d+[.)]\s+)/, '').trim())
+    .filter(Boolean);
+}
+
+function renderAnswerLine(line) {
+  const parts = [];
+  const bold = /\*\*(.+?)\*\*/g;
+  let lastIndex = 0;
+  let match;
+  let key = 0;
+
+  while ((match = bold.exec(line))) {
+    if (match.index > lastIndex) parts.push(line.slice(lastIndex, match.index));
+    parts.push(<strong key={`bold-${key++}`}>{match[1]}</strong>);
+    lastIndex = bold.lastIndex;
+  }
+  if (lastIndex < line.length) parts.push(line.slice(lastIndex));
+  return parts.length ? parts : line;
+}
+
 // Hero: "Ask Ayan". Every answer is generated server-side by Groq from retrieved portfolio facts.
 export default function HeroAsk() {
   const [value, setValue] = useState('');
@@ -123,7 +148,11 @@ export default function HeroAsk() {
           {status === 'done' && result && (
             <div className="ask-answer" key={asked + result.mode}>
               <p className="ask-q">{asked}</p>
-              <p className={'ask-text' + (result.mode === 'error' ? ' ask-error' : '')}>{result.answer}</p>
+              <ul className={'ask-text ask-answer-list' + (result.mode === 'error' ? ' ask-error' : '')}>
+                {(answerLines(result.answer).length ? answerLines(result.answer) : [String(result.answer || '')]).map((line, index) => (
+                  <li key={`answer-${index}`}>{renderAnswerLine(line)}</li>
+                ))}
+              </ul>
               {result.links.length > 0 && (
                 <div className="ask-links">
                   {result.links.map((link) => (

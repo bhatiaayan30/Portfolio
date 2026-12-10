@@ -153,6 +153,11 @@ h2 em, .hero h1 em { font-family: Georgia, serif; font-weight: 400; letter-spaci
 @keyframes ask-answer-reveal { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 .ask-q { margin: 0 0 8px; font-size: 12px; letter-spacing: .04em; color: var(--ask-accent); overflow-wrap: anywhere; }
 .ask-text { margin: 0 0 12px; font: 500 14px/1.7 var(--sans); color: var(--ask-copy); }
+.ask-answer-list { padding-left: 19px; list-style: disc; }
+.ask-answer-list li { padding-left: 3px; }
+.ask-answer-list li + li { margin-top: 7px; }
+.ask-answer-list li::marker { color: var(--ask-accent); font-size: .85em; }
+.ask-answer-list strong { color: var(--ask-ink); font-weight: 750; }
 .ask-text.ask-error { color: var(--ask-error); }
 .ask-thinking { min-height: 18px; display: flex; align-items: center; gap: 5px; margin: 0; }
 .ask-thinking i { width: 6px; height: 6px; border-radius: 50%; background: var(--ask-accent); animation: ask-dot-talk .8s ease-in-out infinite; }

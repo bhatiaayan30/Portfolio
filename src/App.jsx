@@ -156,7 +156,7 @@ export default function App({ initialPath = '/' } = {}) {
 
 function PortfolioApp() {
   const [skillCat, setSkillCat] = useState('All');
-  const [activeSkillName, setActiveSkillName] = useState('Django REST Framework');
+  const [activeSkillKey, setActiveSkillKey] = useState(null);
   const [activeTrack, setActiveTrack] = useState('highlights');
   const [activeBrand, setActiveBrand] = useState('');
   const [activePreset, setActivePreset] = useState('');
@@ -420,8 +420,8 @@ function PortfolioApp() {
     [skillCat],
   );
   const activeSkill = useMemo(
-    () => (activeSkillName ? shownSkills.find((s) => s.name === activeSkillName) || null : null),
-    [activeSkillName, shownSkills],
+    () => (activeSkillKey ? shownSkills.find((s) => `${s.cat}:${s.name}` === activeSkillKey) || null : null),
+    [activeSkillKey, shownSkills],
   );
   const activeSkillProjectIndices = useMemo(() => {
     if (!activeSkill) return [];
@@ -431,18 +431,15 @@ function PortfolioApp() {
 
   const selectSkillCategory = useCallback((cat) => {
     setSkillCat(cat);
-    if (cat === 'All') {
-      setActiveSkillName('Django REST Framework');
-      track('skill_proof_view', { skill: 'Django REST Framework', filter_tab: cat });
-      return;
-    }
-    const firstMatch = SKILLS_DATA.find((s) => s.cat === cat);
-    setActiveSkillName(firstMatch ? firstMatch.name : null);
-    if (firstMatch) track('skill_proof_view', { skill: firstMatch.name, filter_tab: cat });
+    setActiveSkillKey(null);
+  }, []);
+
+  const previewSkill = useCallback((skill) => {
+    setActiveSkillKey(`${skill.cat}:${skill.name}`);
   }, []);
 
   const selectSkill = useCallback((skill) => {
-    setActiveSkillName(skill.name);
+    setActiveSkillKey(`${skill.cat}:${skill.name}`);
     track('skill_proof_view', { skill: skill.name, filter_tab: skillCat });
   }, [skillCat]);
 
@@ -626,10 +623,10 @@ function PortfolioApp() {
           </div>
         </section>
 
-        <section className="section wrap reveal-section" id="skills" data-reveal onKeyDown={(e) => { if (e.key === 'Escape') setActiveSkillName(null); }}>
+        <section className="section wrap reveal-section" id="skills" data-reveal onKeyDown={(e) => { if (e.key === 'Escape') setActiveSkillKey(null); }}>
           <div className="section-head">
             <div><div className="eyebrow">SKILLS · CROSS-LINKED PROOF</div><h2>Skills, <em>in context.</em></h2></div>
-            <p>Tap any skill to see where I used it.</p>
+            <p>Hover over or focus a skill to see its details.</p>
           </div>
           <div className="skills-head">
             <span className="skills-label">{SKILLS_DATA.length} SKILLS</span>
@@ -649,17 +646,20 @@ function PortfolioApp() {
                 <div className="skill-group" key={cat}>
                   <h3>{cat}</h3>
                   <div className="skill-cloud">
-                    {groupSkills.map((skill) => (
-                <button key={skill.name} type="button" className={'skill-pill' + (activeSkillName === skill.name ? ' active' : '')} onClick={() => selectSkill(skill)} aria-pressed={activeSkillName === skill.name}>
-                        {skill.name}
-                      </button>
-                    ))}
+                    {groupSkills.map((skill) => {
+                      const key = `${skill.cat}:${skill.name}`;
+                      return (
+                        <button key={key} type="button" className={'skill-pill' + (activeSkillKey === key ? ' active' : '')} onMouseEnter={() => previewSkill(skill)} onFocus={() => previewSkill(skill)} onClick={() => selectSkill(skill)} aria-pressed={activeSkillKey === key}>
+                          {skill.name}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               );
             })}
           </div>
-          <div className="skill-peek" aria-live="polite" aria-atomic="true">
+          <div className="skill-peek" id="skill-peek" aria-live="polite" aria-atomic="true">
             {activeSkill ? (
               <div className="skill-peek-copy">
                 <div className="skill-peek-head"><strong>{activeSkill.name}</strong><span>{activeSkill.where}</span></div>

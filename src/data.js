@@ -210,26 +210,41 @@ export const ISSUER_CHIPS = [
   'Prodinit',
 ];
 
-export const SKILL_CATEGORIES = ['All', 'Backend', 'AI & Data', 'Cloud', 'Web & CS'];
+export const SKILL_CATEGORIES = ['All', 'Backend', 'Languages', 'Database', 'Cloud', 'AI & Data', 'Web & CS'];
 
 export const SKILLS_DATA = [
-  { name: 'C++', cat: 'Web & CS', where: 'KIIT B.Tech CS', proof: 'Object-oriented systems programming and algorithmic problem solving.', href: '#experience' },
-  { name: 'Java', cat: 'Web & CS', where: 'Academic & Web Stack', proof: 'Core OOP foundations paired with Servlets and JSP server-side web apps.', href: '#experience' },
-  { name: 'SQL', cat: 'Backend', where: 'Prodinit & Analytics', proof: 'Relational schema design, multi-table joins, aggregations, and query tuning.', href: '#experience' },
-  { name: 'PostgreSQL', cat: 'Backend', where: 'Prodinit Intern', proof: 'Normalized multi-tenant schemas with strict data isolation across organizations and jobs.', href: '#experience' },
-  { name: 'Python', cat: 'Backend', where: 'Prodinit & All 3 Projects', proof: 'Primary language across 4 Django backend modules, Groq Llama pipelines, Scikit-learn, and PyTorch.', projectIndices: [0, 1, 2] },
+  { name: 'C', cat: 'Languages', where: 'Languages', proof: 'Listed in my programming-language toolkit.' },
+  { name: 'C++', cat: 'Languages', where: 'KIIT B.Tech CS', proof: 'Object-oriented systems programming and algorithmic problem solving.', href: '#experience' },
+  { name: 'SQL', cat: 'Languages', where: 'Languages & Databases', proof: 'Relational query language used for schema design, joins, aggregations, and query tuning.', href: '#experience' },
+  { name: 'Java', cat: 'Languages', where: 'Academic & Java Web Foundations', proof: 'Core OOP foundations paired with Servlets and JSP server-side web apps.', href: '#experience' },
+  { name: 'Python', cat: 'Languages', where: 'Prodinit & All 3 Projects', proof: 'Primary language across 4 Django backend modules, Groq Llama pipelines, Scikit-learn, and PyTorch.', projectIndices: [0, 1, 2] },
+  { name: 'JavaScript', cat: 'Languages', where: 'Resume Analyzer & Portfolio', proof: 'Interactive UI logic across the resume analyzer and this portfolio.', projectIndex: 0 },
+
   { name: 'Django', cat: 'Backend', where: 'Prodinit & Resume Analyzer AI', proof: 'Built production recruiting toolkit and 4 modular backend services with ORM migrations.', projectIndex: 0 },
   { name: 'Django REST Framework', cat: 'Backend', where: 'Prodinit Intern', proof: 'Architected 15+ secure RESTful APIs with JWT auth, OTP reset, and 3-tier RBAC.', href: '#experience' },
-  { name: 'JavaScript', cat: 'Web & CS', where: 'Resume Analyzer & Portfolio', proof: 'Interactive UI logic across the resume analyzer and this portfolio.', projectIndex: 0 },
-  { name: 'React.js', cat: 'Web & CS', where: 'Portfolio Website', proof: 'Component architecture powering live scrollspy, case studies, and credential explorer.', href: '#work' },
-  { name: 'Servlets', cat: 'Web & CS', where: 'Java Web Foundations', proof: 'Server-side HTTP request/response handling and session management.', href: '#experience' },
-  { name: 'JSP', cat: 'Web & CS', where: 'Java Web Foundations', proof: 'Dynamic server-rendered views connected to Java servlet controllers.', href: '#experience' },
-  { name: 'Data Structures & Algorithms', cat: 'Web & CS', where: 'KIIT B.Tech CS', proof: 'Algorithmic efficiency behind sparse similarity matrices and multi-tenant queries.', projectIndices: [0, 1], href: '#experience' },
-  { name: 'AWS Cloud Architecting', cat: 'Cloud', where: 'AWS Academy & Prodinit', proof: '60-hour AWS Academy Graduate credential plus AWS S3 media storage at Prodinit.', trackId: 'cloud-security', href: '#credentials' },
-  { name: 'Google Cloud', cat: 'Cloud', where: 'Resume Analyzer AI', proof: 'Cloud deployment and infrastructure for the AI-assisted hiring toolkit.', projectIndex: 0 },
+  { name: 'Servlets', cat: 'Backend', where: 'Java Web Foundations', proof: 'Server-side HTTP request/response handling and session management.', href: '#experience' },
+  { name: 'JSP', cat: 'Backend', where: 'Java Web Foundations', proof: 'Dynamic server-rendered views connected to Java servlet controllers.', href: '#experience' },
+  { name: 'Node.js', cat: 'Backend', where: 'Backend toolkit', proof: 'Listed among my backend technologies.' },
+  { name: 'Spring', cat: 'Backend', where: 'Java backend toolkit', proof: 'Listed among my Java backend technologies.' },
+  { name: 'Spring Boot', cat: 'Backend', where: 'Java backend toolkit', proof: 'Listed among my Java backend technologies.' },
   { name: 'Celery', cat: 'Backend', where: 'Prodinit Intern', proof: 'Asynchronous email dispatch and background task processing outside request cycles.', href: '#experience' },
   { name: 'Redis', cat: 'Backend', where: 'Prodinit Intern', proof: 'Message broker backing Celery async queues for dependable background delivery.', href: '#experience' },
   { name: 'Postman API Testing', cat: 'Backend', where: 'Prodinit Intern', proof: 'Validated every REST endpoint with structured regression test suites.', href: '#experience' },
+
+  { name: 'SQL', cat: 'Database', where: 'Prodinit & Analytics', proof: 'Relational schema design, multi-table joins, aggregations, and query tuning.', href: '#experience' },
+  { name: 'PL/SQL', cat: 'Database', where: 'Database toolkit', proof: 'Procedural SQL for writing database-side logic, stored procedures, and reusable routines.' },
+  { name: 'PostgreSQL', cat: 'Database', where: 'Prodinit Intern', proof: 'Normalized multi-tenant schemas with strict data isolation across organizations and jobs.', href: '#experience' },
+  { name: 'MySQL', cat: 'Database', where: 'Database toolkit', proof: 'Listed among my relational database technologies.' },
+  { name: 'MongoDB', cat: 'Database', where: 'Database toolkit', proof: 'Listed among my database technologies for working with document-oriented data.' },
+
+  { name: 'AWS', cat: 'Cloud', where: 'AWS Academy & Prodinit', proof: 'AWS Academy Graduate credential in Cloud Architecting plus AWS S3 media storage at Prodinit.', trackId: 'cloud-security', href: '#credentials' },
+  { name: 'Google Cloud (GCP)', cat: 'Cloud', where: 'Resume Analyzer AI', proof: 'Cloud deployment and infrastructure for the AI-assisted hiring toolkit.', projectIndex: 0 },
+
+  { name: 'PyTorch', cat: 'AI & Data', where: 'Super-Resolution GAN', proof: 'Used to train the Super-Resolution GAN on DIV2K images.', projectIndex: 2 },
+  { name: 'RAG', cat: 'AI & Data', where: 'AI & data toolkit', proof: 'Listed among my applied-AI technologies.' },
+  { name: 'LangChain', cat: 'AI & Data', where: 'AI & data toolkit', proof: 'Listed among my applied-AI technologies.' },
+  { name: 'React.js', cat: 'Web & CS', where: 'Portfolio Website', proof: 'Component architecture powering live scrollspy, case studies, and credential explorer.', href: '#work' },
+  { name: 'Data Structures & Algorithms', cat: 'Web & CS', where: 'KIIT B.Tech CS', proof: 'Algorithmic efficiency behind sparse similarity matrices and multi-tenant queries.', projectIndices: [0, 1], href: '#experience' },
   { name: 'Tableau', cat: 'AI & Data', where: 'Data Analytics', proof: 'Interactive KPI dashboards and visual exploration of structured datasets.', trackId: 'business-analytics', href: '#credentials' },
   { name: 'Power BI', cat: 'AI & Data', where: 'Business Analytics', proof: 'Business intelligence reporting, KPI tracking, and decision-making visuals.', trackId: 'business-analytics', href: '#credentials' },
   { name: 'Scikit-learn', cat: 'AI & Data', where: 'Movie Recommendation System', proof: 'Cosine similarity collaborative and content-based filtering on 100K MovieLens ratings.', projectIndex: 1 },

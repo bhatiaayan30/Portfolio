@@ -96,8 +96,8 @@ export const FACTS = [
   },
   {
     id: 'skills',
-    text: 'The portfolio lists C++, Java, SQL, PostgreSQL, Python, Django, Django REST Framework, JavaScript, React.js, Servlets, JSP, Data Structures and Algorithms, AWS Cloud Architecting, Google Cloud, Celery, Redis, Postman API Testing, Tableau, Power BI, Scikit-learn, LLM integration, PyTorch, and GANs. Evidence includes 15+ REST APIs and multi-tenant PostgreSQL modules at Prodinit; Django and async profile parsing in Resume Analyzer AI; Scikit-learn and cosine similarity in the Movie Recommendation System; PyTorch SRGAN training; Celery and Redis email queues; AWS S3; and Tableau/Power BI analytics dashboards.',
-    keywords: ['skill', 'skills', 'stack', 'technology', 'technologies', 'language', 'python', 'java', 'react', 'javascript', 'sql', 'tool', 'know', 'strong', 'c++', 'dsa', 'servlets', 'jsp', 'tableau', 'power bi', 'pytorch', 'django', 'postgresql', 'celery', 'redis'],
+    text: 'Ayan’s portfolio lists programming languages C, C++, SQL, Java, Python, and JavaScript; backend technologies Django, Django REST Framework, Servlets, JSP, Node.js, Spring, Spring Boot, Celery, Redis, and Postman API Testing; databases SQL, PL/SQL, PostgreSQL, MySQL, and MongoDB; cloud technologies AWS and Google Cloud (GCP); and AI/data technologies RAG, LangChain, PyTorch, Scikit-learn, LLM integration, Tableau, and Power BI. Project evidence includes 15+ REST APIs and multi-tenant PostgreSQL modules at Prodinit; Django and async profile parsing in Resume Analyzer AI; Scikit-learn and cosine similarity in the Movie Recommendation System; PyTorch SRGAN training; Celery and Redis email queues; AWS S3; and Tableau/Power BI analytics dashboards.',
+    keywords: ['skill', 'skills', 'stack', 'technology', 'technologies', 'language', 'programming language', 'python', 'java', 'javascript', 'react', 'sql', 'pl/sql', 'plsql', 'pl sql', 'mongodb', 'mongo db', 'mongo', 'tool', 'know', 'strong', 'c', 'c++', 'dsa', 'servlets', 'jsp', 'tableau', 'power bi', 'pytorch', 'django', 'postgresql', 'mysql', 'node.js', 'spring', 'spring boot', 'rag', 'langchain', 'database', 'databases', 'aws', 'google cloud', 'gcp', 'celery', 'redis'],
     link: { label: 'Skills with proof', href: '#skills' },
   },
   {
@@ -155,7 +155,7 @@ const INTENT_HINTS = [
   { pattern: /\b(problem statement|problem solving|problem-solving|approach.{0,18}(?:problem|challenge|task)|solve.{0,18}(?:problem|challenge|task)|break down|success criteria|measure success|technical challenge)\b/, ids: ['problem-solving', 'project-overview'] },
   { pattern: /\b(aws|cloud|cisco|ccna|palo alto|security|certificate|certification|credential|course|training|workshop|badge)\b/, ids: ['cloud', 'ai-credentials'] },
   { pattern: /\b(all|every|list|name|which).{0,28}(credential|certificate|certification|course|training)|\b(credentials|certificates|certifications).{0,20}(list|all|every)\b/, ids: ['credentials-list'] },
-  { pattern: /\b(skill|skills|stack|technology|technologies|programming languages?|coding languages?|frameworks?|databases?|developer tools|python|java|javascript|react|sql|pytorch|tableau|power bi|c\+\+|dsa)\b/, ids: ['skills'] },
+  { pattern: /\b(skill|skills|stack|technology|technologies|programming languages?|coding languages?|frameworks?|databases?|developer tools|python|java|javascript|react|pl\s*\/?\s*sql|mongo\s?db|mysql|postgresql|node\.?js|spring(?: boot)?|servlets?|jsp|rag|langchain|pytorch|tableau|power bi|c\+\+|dsa)\b/, ids: ['skills'] },
   { pattern: /\b(remotasks|annotat\w*|freelance|trainer|label(?:ing|led) data|computer vision samples|nlp samples)\b/, ids: ['freelance'] },
   { pattern: /\b(analytics|business|iim|coursera|spanish|busuu|entrepreneur|game theory|dashboard)\b/, ids: ['analytics-business'] },
   { pattern: /\b(contact|email|phone|call|linkedin|github|hire|hiring|opportunit\w*|role|job|available|reach|resume|cv)\b/, ids: ['contact'] },
@@ -366,7 +366,7 @@ const QUICK_ANSWERS = {
   cloud: 'My credentials include AWS Academy Cloud Architecting, Cisco CCNA coursework, and Palo Alto Networks cybersecurity certificates.',
   'ai-credentials': 'My AI credentials include Anthropic Claude 101 and Claude Code 101, plus Generative AI with Microsoft 365 and Copilot.',
   freelance: 'At Remotasks, I annotated 500+ NLP and computer-vision samples with structured quality feedback.',
-  skills: 'My listed skills are C++, Java, SQL, PostgreSQL, Python, Django, Django REST Framework, JavaScript, React.js, Servlets, JSP, data structures and algorithms, AWS Cloud Architecting, Google Cloud, Celery, Redis, Postman API Testing, Tableau, Power BI, Scikit-learn, LLM integration, PyTorch, and GANs.',
+  skills: 'My listed skills include C, C++, SQL, Java, Python, JavaScript, Django, Django REST Framework, Servlets, JSP, Node.js, Spring, Spring Boot, Celery, Redis, Postman API Testing, PostgreSQL, PL/SQL, MySQL, MongoDB, AWS, Google Cloud (GCP), RAG, LangChain, React.js, data structures and algorithms, PyTorch, Scikit-learn, LLM integration, Tableau, and Power BI.',
   'analytics-business': 'My portfolio includes courses in IIM Ahmedabad strategy and game theory, CU Boulder business analytics, UIUC entrepreneurship, Physics Wallah data analytics, and Busuu Spanish A1 and A2.',
   contact: 'I’m open to software engineering, backend, and AI/ML opportunities. You can reach me at Bhatiaayan30@gmail.com.',
   resume: 'The resume PDF is available from the home hero and contact section, or directly at /Ayan-Bhatia-Resume.pdf.',
@@ -464,19 +464,36 @@ export function localAnswer(question) {
 
   const skillQuestion = matched.some((fact) => fact.id === 'skills') && /\b(does|do|can|is|has)\b/.test(q);
   if (skillQuestion) {
-    const skill = ['Python', 'Java', 'C++', 'SQL', 'PostgreSQL', 'Django', 'React', 'PyTorch', 'AWS', 'Tableau', 'Power BI']
-      .find((name) => q.includes(name.toLowerCase()));
+    const skill = ['C++', 'JavaScript', 'Spring Boot', 'Node.js', 'Google Cloud', 'GCP', 'PostgreSQL', 'MongoDB', 'Mongo DB', 'MySQL', 'PL/SQL', 'PLSQL', 'PL SQL', 'SQL', 'Python', 'Java', 'C', 'Django', 'React', 'PyTorch', 'AWS', 'Spring', 'Servlets', 'JSP', 'RAG', 'LangChain', 'Tableau', 'Power BI']
+      .find((name) => name === 'C' ? /\bc\b/.test(q) : q.includes(name.toLowerCase()));
     if (skill) {
       const answers = {
         Python: 'Yes. I use Python for backend APIs, resume analysis, movie recommendations, and the SRGAN experiment.',
         Java: 'Yes. I have basic Java experience, including Servlet and JSP foundations.',
         'C++': 'Yes. I have used C++ for academic computer-science and algorithm work.',
+        C: 'C is included in my programming-language skills.',
+        JavaScript: 'Yes. I use JavaScript for interactive web interfaces and portfolio features.',
         SQL: 'Yes. I use SQL and PostgreSQL for relational data and multi-tenant backend modules.',
         PostgreSQL: 'Yes. I built PostgreSQL-backed, tenant-isolated modules at Prodinit.',
+        MySQL: 'MySQL is included in my database skills.',
+        MongoDB: 'MongoDB is included in my database skills.',
+        'Mongo DB': 'MongoDB is included in my database skills.',
+        'PL/SQL': 'PL/SQL is included in my database skills.',
+        PLSQL: 'PL/SQL is included in my database skills.',
+        'PL SQL': 'PL/SQL is included in my database skills.',
         Django: 'Yes. I used Django for the Resume Analyzer and Django REST Framework at Prodinit.',
         React: 'Yes. React.js powers this portfolio’s interactive interface.',
         PyTorch: 'Yes. I used PyTorch to train the Super-Resolution GAN.',
         AWS: 'Yes. My work includes AWS S3 media storage and an AWS Academy Cloud Architecting credential.',
+        'Google Cloud': 'Google Cloud (GCP) is part of the Resume Analyzer AI stack.',
+        GCP: 'Google Cloud (GCP) is part of the Resume Analyzer AI stack.',
+        'Node.js': 'Node.js is included in my backend technology skills.',
+        'Spring Boot': 'Spring Boot is included in my Java backend technology skills.',
+        Spring: 'Spring is included in my Java backend technology skills.',
+        Servlets: 'Yes. I have worked with Java Servlets and JSP foundations.',
+        JSP: 'Yes. I have worked with Java Servlets and JSP foundations.',
+        RAG: 'RAG is included in my applied-AI technology skills.',
+        LangChain: 'LangChain is included in my applied-AI technology skills.',
         Tableau: 'Yes. Tableau is part of my data-visualization toolkit for dashboards and KPIs.',
         'Power BI': 'Yes. Power BI is part of my business-intelligence and reporting toolkit.',
       };

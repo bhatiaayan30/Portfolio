@@ -127,10 +127,11 @@ export const FACTS = [
 ];
 
 export const SUGGESTIONS = [
-  'What did I build at Prodinit?',
-  'Which AI project stands out?',
-  'What is my education?',
-  'How do I solve problems?',
+  'What did he build at Prodinit?',
+  'Which of his AI projects stands out, and why?',
+  'What did he study, including his grades?',
+  'Which technologies has he used in his work?',
+  'What roles is he looking for?',
 ];
 
 export const MAX_QUESTION = 160;

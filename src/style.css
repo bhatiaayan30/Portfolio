@@ -125,10 +125,52 @@ h2 em, .hero h1 em { font-family: Georgia, serif; font-weight: 400; letter-spaci
   --ask-error: #d7b8ac;
   box-shadow: 0 30px 60px #1b2a2029, 0 0 0 7px color-mix(in srgb, var(--green) 12%, transparent);
 }
+:root:not([data-theme="dark"]) .hero-ask {
+  --ask-surface: #edf2e8;
+  --ask-input: #fbfcf8;
+  --ask-answer: #f7f9f3;
+  --ask-chip: #e5ecdf;
+  --ask-chip-active: #e1edc9;
+  --ask-border: #c2cfbb;
+  --ask-ink: #243127;
+  --ask-copy: #3c4a3f;
+  --ask-muted: #58695b;
+  --ask-heading: #304232;
+  --ask-accent: #526b1b;
+  background: radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--ask-accent) 13%, transparent), transparent 50%), linear-gradient(145deg, #f5f8f0, var(--ask-surface));
+  border-color: #bdcbb6;
+  box-shadow: 0 30px 68px rgba(39, 59, 32, .16), 0 0 0 7px color-mix(in srgb, var(--ask-accent) 12%, transparent), inset 0 1px 0 rgba(255, 255, 255, .9);
+}
+:root:not([data-theme="dark"]) .ask-bar {
+  background: linear-gradient(105deg, #e8eee1, color-mix(in srgb, var(--ask-surface) 72%, white));
+  border-bottom-color: #d0d9c9;
+}
+:root:not([data-theme="dark"]) .ask-input {
+  border-color: #bcc9b6;
+  box-shadow: inset 0 1px 2px rgba(38, 54, 35, .06);
+}
+:root:not([data-theme="dark"]) .ask-input:focus-visible {
+  background: #fff;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ask-accent) 17%, transparent), inset 0 1px 2px rgba(38, 54, 35, .04);
+}
+:root:not([data-theme="dark"]) .ask-chip {
+  border-color: #cbd5c5;
+}
+:root:not([data-theme="dark"]) .ask-chip.active {
+  border-color: #82984c;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ask-accent) 10%, transparent);
+}
+:root:not([data-theme="dark"]) .ask-answer {
+  background: linear-gradient(145deg, #fbfcf8, #f0f4eb);
+  border-color: #d0dac9;
+  box-shadow: 0 8px 20px rgba(39, 59, 32, .07);
+}
 .hero-ask::before { content: ''; position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--ask-accent), transparent); transform: scaleX(0); transform-origin: left; transition: transform .55s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
+:root:not([data-theme="dark"]) .hero-ask::before { transform: scaleX(.62); opacity: .62; }
 .hero-ask::after { content: ''; position: absolute; z-index: 0; inset: 1px; border-radius: 13px; background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--ask-accent) 9%, transparent), transparent 58%); opacity: 0; transition: opacity .3s ease; pointer-events: none; }
 .hero-ask > * { position: relative; z-index: 1; }
 .hero-ask:hover, .hero-ask:focus-within { border-color: color-mix(in srgb, var(--ask-accent) 58%, var(--ask-border)); box-shadow: 0 32px 66px rgba(30, 45, 30, .15), 0 0 0 7px color-mix(in srgb, var(--ask-accent) 13%, transparent); }
+:root:not([data-theme="dark"]) .hero-ask:hover, :root:not([data-theme="dark"]) .hero-ask:focus-within { box-shadow: 0 36px 76px rgba(39, 59, 32, .19), 0 0 0 8px color-mix(in srgb, var(--ask-accent) 15%, transparent), inset 0 1px 0 rgba(255, 255, 255, .95); }
 :root[data-theme="dark"] .hero-ask:hover, :root[data-theme="dark"] .hero-ask:focus-within { box-shadow: 0 34px 72px #1b2a2038, 0 0 0 7px color-mix(in srgb, var(--green) 16%, transparent); }
 .hero-ask:hover::before, .hero-ask:focus-within::before { transform: scaleX(1); }
 .hero-ask:hover::after, .hero-ask:focus-within::after { opacity: 1; }

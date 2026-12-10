@@ -137,29 +137,30 @@ export const MAX_QUESTION = 160;
 
 const BY_ID = new Map(FACTS.map((fact) => [fact.id, fact]));
 
-const STOP_WORDS = new Set(['a', 'an', 'and', 'are', 'about', 'ayan', 'can', 'did', 'does', 'for', 'from', 'has', 'have', 'he', 'his', 'how', 'i', 'in', 'is', 'it', 'me', 'of', 'on', 'or', 'please', 'tell', 'the', 'to', 'what', 'which', 'who', 'why', 'with']);
+const STOP_WORDS = new Set(['a', 'an', 'and', 'are', 'about', 'ayan', 'can', 'could', 'did', 'do', 'does', 'for', 'from', 'has', 'have', 'he', 'her', 'his', 'how', 'i', 'in', 'is', 'it', 'me', 'my', 'of', 'on', 'or', 'please', 'tell', 'the', 'their', 'to', 'was', 'were', 'what', 'when', 'where', 'which', 'who', 'why', 'with', 'would', 'you', 'your']);
 const normalizeQuestion = (value) => String(value).toLowerCase().replace(/[^a-z0-9+#\s]/g, ' ').replace(/\s+/g, ' ').trim();
 
 const INTENT_HINTS = [
-  { pattern: /\b(education|school|grade|grades|marks?|percentage|cgpa|class xii|class 12|class x|class 10|b\.?tech|study|studied|degree|university)\b/, ids: ['education', 'advanced-computing', 'about'] },
-  { pattern: /\b(advanced computing|computing program|computing course)\b/, ids: ['advanced-computing'] },
-  { pattern: /\b(intern|internship|prodinit|django rest|rest api|backend|postgres|jwt|celery|redis|aws s3)\b/, ids: ['internship', 'async', 'testing'] },
+  { pattern: /\b(educat(?:ion|ional)?|academ(?:ic|ics)|school(?:ing)?|grades?|marks?|scores?|percentage|gpa|cgpa|class xii|class 12|class x|class 10|b\.?tech|stud(?:y|ies|ied|ying)|degree|university|college|qualifications?|graduat(?:e|ed|ing|ion))\b/, ids: ['education', 'advanced-computing', 'about'] },
+  { pattern: /\b(advanced computing|computing program|computing course|c-dac|cdac)\b/, ids: ['advanced-computing', 'education'] },
+  { pattern: /\b(intern(?:ship)?|prodinit|django rest|rest api|backend|postgres(?:ql)?|jwt|rbac|tenant|otp|ai circle|responsibilit(?:y|ies)|module)\b/, ids: ['internship', 'async', 'testing'] },
+  { pattern: /\b(work experience|professional experience|employment|career history|experience at prodinit)\b/, ids: ['internship', 'freelance'] },
   { pattern: /\b(test|testing|qa|postman|regression)\b/, ids: ['testing'] },
-  { pattern: /\b(resume analyzer|ats|hiring|recruit|llama|groq)\b/, ids: ['resume-analyzer'] },
-  { pattern: /\b(movie|recommend|movielens|cosine)\b/, ids: ['movie'] },
-  { pattern: /\b(srgan|super.?resolution|gan|div2k|image reconstruction)\b/, ids: ['srgan'] },
-  { pattern: /\b(ai|machine learning|ml|llm|generative ai|applied ai)\b/, ids: ['resume-analyzer', 'movie', 'srgan', 'ai-credentials'] },
-  { pattern: /\b(projects|project list|featured work|what did you build|what have you built)\b/, ids: ['project-overview'] },
-  { pattern: /\b(problem statement|problem solving|problem-solving|approach (?:a )?(?:problem|challenge)|solve (?:a )?(?:problem|challenge)|how (?:do|would) you (?:think|approach|solve))\b/, ids: ['problem-solving', 'project-overview'] },
-  { pattern: /\b(aws|cloud|cisco|ccna|palo alto|security|certificate|certification|credential)\b/, ids: ['cloud', 'ai-credentials'] },
-  { pattern: /\b(all credentials|all certificates|list of credentials|list certificates|course list|every certificate)\b/, ids: ['credentials-list'] },
-  { pattern: /\b(skill|skills|stack|python|java|javascript|react|sql|pytorch|tableau|power bi|c\+\+|dsa)\b/, ids: ['skills'] },
-  { pattern: /\b(remotasks|annotat|freelance|trainer)\b/, ids: ['freelance'] },
-  { pattern: /\b(analytics|business|iim|coursera|spanish|busuu|entrepreneur)\b/, ids: ['analytics-business'] },
-  { pattern: /\b(contact|email|linkedin|github|hire|hiring|opportunit|role|job|available)\b/, ids: ['contact'] },
+  { pattern: /\b(resume analyzer|ats|hiring|recruit(?:ing|ment)?|llama|groq|resume|job description|candidate profile)\b/, ids: ['resume-analyzer'] },
+  { pattern: /\b(movie|recommend(?:ation|er|ations)?|movielens|cosine|film)\b/, ids: ['movie'] },
+  { pattern: /\b(srgan|super.?resolution|gan|div2k|image reconstruction|upscal(?:e|ing))\b/, ids: ['srgan'] },
+  { pattern: /\b(ai|machine learning|ml|llm|generative ai|applied ai|artificial intelligence)\b/, ids: ['resume-analyzer', 'movie', 'srgan', 'ai-credentials'] },
+  { pattern: /\b(projects?|project list|featured work|builds?|built|applications?|products?|systems?)\b/, ids: ['project-overview'] },
+  { pattern: /\b(problem statement|problem solving|problem-solving|approach.{0,18}(?:problem|challenge|task)|solve.{0,18}(?:problem|challenge|task)|break down|success criteria|measure success|technical challenge)\b/, ids: ['problem-solving', 'project-overview'] },
+  { pattern: /\b(aws|cloud|cisco|ccna|palo alto|security|certificate|certification|credential|course|training|workshop|badge)\b/, ids: ['cloud', 'ai-credentials'] },
+  { pattern: /\b(all|every|list|name|which).{0,28}(credential|certificate|certification|course|training)|\b(credentials|certificates|certifications).{0,20}(list|all|every)\b/, ids: ['credentials-list'] },
+  { pattern: /\b(skill|skills|stack|technology|technologies|programming languages?|coding languages?|frameworks?|databases?|developer tools|python|java|javascript|react|sql|pytorch|tableau|power bi|c\+\+|dsa)\b/, ids: ['skills'] },
+  { pattern: /\b(remotasks|annotat\w*|freelance|trainer|label(?:ing|led) data|computer vision samples|nlp samples)\b/, ids: ['freelance'] },
+  { pattern: /\b(analytics|business|iim|coursera|spanish|busuu|entrepreneur|game theory|dashboard)\b/, ids: ['analytics-business'] },
+  { pattern: /\b(contact|email|phone|call|linkedin|github|hire|hiring|opportunit\w*|role|job|available|reach|resume|cv)\b/, ids: ['contact'] },
   { pattern: /\b(who are you|what do you do|what does ayan do|what is your work|your background|what can i ask|what is on this site|what does this site show)\b/, ids: ['site-guide', 'about'] },
-  { pattern: /\b(best project|strongest (?:ai )?project|ai project|resume analyzer)\b/, ids: ['resume-analyzer', 'movie', 'srgan'] },
-  { pattern: /\b(why hire|why choose|good fit|bring to (?:a )?team|strengths|about yourself|tell me about|summari[sz]e|overview)\b/, ids: ['about', 'internship', 'resume-analyzer'] },
+  { pattern: /\b(best project|strongest (?:ai )?project|ai project|resume analyzer|stands out|most impressive project)\b/, ids: ['resume-analyzer', 'movie', 'srgan'] },
+  { pattern: /\b(why hire|why choose|good fit|bring to (?:a )?team|strengths|about yourself|tell me about|summari[sz]e|overview|introduce yourself|professional profile)\b/, ids: ['about', 'internship', 'resume-analyzer'] },
 ];
 
 // Curated phrasings improve retrieval for common visitor questions without
@@ -168,6 +169,12 @@ const QUESTION_GROUPS = [
   { ids: ['about'], questions: [
     'Who is Ayan?', 'Tell me about Ayan.', 'What does Ayan do?', 'What is Ayan’s background?',
     'What are Ayan’s career interests?', 'What is Ayan focused on?',
+    'Tell me about yourself.', 'Can you introduce yourself?', 'What kind of engineer are you?',
+    'What do you do?', 'What can you do?',
+    'What do you specialize in?', 'What are your main areas of interest?',
+    'What is your professional background?', 'What does Ayan do professionally?',
+    'What kind of work does Ayan want to do?', 'What are Ayan’s strengths?',
+    'Summarize Ayan’s profile.', 'Give me a short introduction to Ayan.',
   ] },
   { ids: ['education', 'advanced-computing'], questions: [
     'Where did he study?', 'What degree did Ayan earn?', 'What did Ayan study at KIIT?',
@@ -175,97 +182,173 @@ const QUESTION_GROUPS = [
     'What year is he graduating?', 'What are his grades?', 'What did he study?',
     'What is his education?', 'Can you tell me all about his education?',
     'What did Ayan study?', 'Where did Ayan study?', 'What are all of Ayan’s education details?',
-    'What is my education?',
+    'What is my education?', 'What did I study?', 'Where did I go to college?',
+    'What schools and colleges did I attend?', 'What are my academic qualifications?',
+    'Tell me my full academic background.', 'What are my school marks?',
+    'What was my Class 10 percentage?', 'What was my Class 12 percentage?',
+    'What is my college CGPA?', 'What grade did I get in college?',
+    'What did I score in school?', 'What is my education history?',
+    'Can you list my education and grades?', 'What is Ayan’s academic history?',
+    'What are Ayan’s qualifications and grades?', 'What is his GPA?',
+    'What is his academic background?', 'Which university did he attend?',
+    'What did he study before Advanced Computing?',
   ] },
   { ids: ['advanced-computing'], questions: [
     'What is Advanced Computing?', 'Where is he studying Advanced Computing?',
     'When does the C-DAC program run?', 'What is the Advanced Computing program timeline?',
+    'What course is Ayan taking at C-DAC?', 'What is he studying at CDAC now?',
+    'When did the Advanced Computing course start?', 'When will the C-DAC course finish?',
+    'What is the duration of his C-DAC program?', 'What is C-DAC Advanced Computing?',
+    'Which class is Ayan in at C-DAC?', 'What is his class of 2027 course?',
   ] },
   { ids: ['internship'], questions: [
     'Where did Ayan intern?', 'What did he do at Prodinit?', 'When did he work at Prodinit?',
     'What did I build at Prodinit?', 'How many APIs did he build?', 'What technology did he use at Prodinit?', 'What is AI Circle?',
     'How did he secure the APIs?', 'What backend experience does he have?',
+    'What were Ayan’s internship responsibilities?', 'What did he build during his internship?',
+    'What was his role at Prodinit?', 'What did he work on as a software engineer intern?',
+    'When was Ayan’s software engineering internship?', 'Which company did he intern with?',
+    'How many backend modules did he build?', 'What were the modules in AI Circle?',
+    'How did the internship use Django REST Framework?', 'Did he use PostgreSQL at Prodinit?',
+    'What authentication did he implement?', 'How did he handle password reset?',
+    'What role-based permissions did he add?', 'Where was Prodinit based?',
   ] },
   { ids: ['async'], questions: [
     'Did he use Celery and Redis?', 'How did he handle background email?',
     'Did he use AWS S3?', 'How did he store media?',
+    'What did he use for asynchronous tasks?', 'How were emails sent in the background?',
+    'Which cloud storage did he use at Prodinit?', 'How did he process email jobs?',
   ] },
   { ids: ['testing'], questions: [
     'How did he test the APIs?', 'Did he use Postman?', 'What testing experience does Ayan have?',
     'Does he have QA experience?',
+    'How did Ayan validate the backend?', 'Did he write regression tests?',
+    'What did he test during his internship?', 'Which tool did he use to test APIs?',
+    'Does Ayan have software testing experience?',
   ] },
   { ids: ['resume-analyzer'], questions: [
     'What is Resume Analyzer AI?', 'How does Ayan’s resume project work?',
     'What technologies power Resume Analyzer?', 'What ATS accuracy does it report?',
     'How much review time does it save?', 'How many profiles can it parse?',
     'What features does the resume analyzer include?',
+    'What problem does Resume Analyzer AI solve?', 'Who is the resume analyzer for?',
+    'How does it compare a resume with a job description?', 'What AI model does the project use?',
+    'What does the resume wizard do?', 'How many resume templates are included?',
+    'Does the project include mock interviews?', 'Does it support payments and verification?',
+    'What are the Resume Analyzer’s reported results?', 'What makes the resume project useful?',
   ] },
   { ids: ['resume-analyzer', 'movie', 'srgan'], questions: [
     'What is his strongest AI project?', 'Which AI project stands out?',
     'Which of his projects is strongest?',
+    'What is Ayan’s best project?', 'Which project should I look at first?',
+    'What project best demonstrates his AI skills?', 'Which project has the most measurable results?',
+    'Can you compare his three projects?', 'What are the differences between his projects?',
   ] },
-  { ids: ['resume'], questions: ['Where can I find his resume?'] },
+  { ids: ['resume'], questions: [
+    'Where can I find his resume?', 'Can I download Ayan’s CV?',
+    'How do I view Ayan’s resume?', 'Is there a PDF resume?',
+    'Where is the resume download?',
+  ] },
   { ids: ['movie'], questions: [
     'What is the movie recommendation project?', 'How does the movie recommender work?',
     'What dataset did it use?', 'What methods does it use to recommend films?',
     'What is cosine similarity used for in the project?',
+    'How does it personalize movie suggestions?', 'What is MovieLens 100K?',
+    'What is collaborative filtering?', 'Does it use movie metadata?',
+    'What signals does the movie recommender combine?', 'How does it rank movies?',
   ] },
   { ids: ['srgan'], questions: [
     'What is SRGAN?', 'What does the Super-Resolution GAN do?', 'How much can it upscale images?',
     'What dataset did he train it on?', 'What framework did he use for the GAN?',
+    'How does the image upscaler work?', 'What is DIV2K?',
+    'How does it compare with bicubic interpolation?', 'What losses are used to train the generator?',
+    'What does 4x super resolution mean?', 'How many images were used for training?',
   ] },
   { ids: ['project-overview'], questions: [
     'What projects has Ayan built?', 'Can you summarize his portfolio projects?',
     'What are the featured projects?', 'Which projects are in Ayan’s portfolio?',
     'What project work can I explore?',
+    'What has Ayan built?', 'What applications has he made?',
+    'Can you give me an overview of his projects?', 'What kind of products has he worked on?',
+    'Which projects use machine learning?',
   ] },
   { ids: ['problem-solving', 'project-overview'], questions: [
     'How do you approach a problem statement?', 'How do you approach a problem?',
     'How do you solve problems?', 'How do I solve problems?',
     'What is your problem-solving approach?', 'What is your problem solving process?',
     'How do you approach a technical challenge?', 'How do you think through a project?',
+    'How do you break down a difficult task?', 'How do you decide if a solution works?',
+    'How does Ayan approach engineering problems?', 'What is his approach to building software?',
+    'How does he handle a new project?', 'How does he measure project success?',
+    'How do you go from an idea to a working project?',
   ] },
   { ids: ['cloud'], questions: [
     'Does Ayan have cloud certifications?', 'What AWS certification does he have?',
     'Which Cisco courses has he completed?', 'Does he have cybersecurity certificates?',
     'How many credentials does he have?',
+    'What cloud training has he completed?', 'Does Ayan know AWS?',
+    'What networking certificates does he have?', 'What cybersecurity training has he done?',
+    'Which Palo Alto certificates does he have?', 'What certifications does Ayan have?',
   ] },
   { ids: ['credentials-list'], questions: [
     'Can you list all of Ayan’s credentials?', 'What courses are listed on his portfolio?',
     'Which certificates does Ayan hold?', 'What training certificates does he have?',
     'Show me his credentials list.', 'Where can I view his certificates?',
+    'Can you list all of his certifications and courses?', 'How many certificates and courses are listed?',
+    'What are all the courses he completed?', 'List his professional certifications.',
+    'What training is on Ayan’s portfolio?', 'Which organizations issued his certificates?',
+    'Can I see every certificate he has?', 'What learning tracks are on the portfolio?',
   ] },
   { ids: ['ai-credentials'], questions: [
     'What AI courses has Ayan completed?', 'Has he studied Anthropic Claude?',
     'Does he have any generative AI credentials?', 'Has he completed Claude Code 101?',
+    'What AI certifications does Ayan have?', 'Which Claude courses has he taken?',
+    'Has he studied Copilot?', 'What generative AI training has he completed?',
   ] },
   { ids: ['freelance'], questions: [
     'What was Ayan’s freelance job?', 'What did he do for Remotasks?',
     'How many samples did he annotate?', 'What kind of data did he label?',
+    'What freelance experience does he have?', 'What AI training work did he do?',
+    'What is data annotation?', 'What kinds of samples did he review?',
+    'When did he work at Remotasks?',
   ] },
   { ids: ['skills'], questions: [
     'What skills does Ayan have?', 'Which programming languages does he know?',
     'Can Ayan work with Python?', 'Does he know Django?', 'What databases has he used?',
     'Does he know React?', 'What AI or ML tools has he used?', 'Which cloud platforms does he know?',
+    'What technologies are in his stack?', 'What frameworks has he used?',
+    'What backend technologies does he know?', 'Which data science libraries has he used?',
+    'What tools does he use for analytics?', 'What are his strongest technical skills?',
+    'Does Ayan know PostgreSQL?', 'Has he used PyTorch?',
+    'Does he have Java experience?', 'What programming tools has he used?',
   ] },
   { ids: ['analytics-business'], questions: [
     'Has Ayan studied business analytics?', 'What business courses has he completed?',
     'Does he know Tableau and Power BI?', 'What Spanish credentials does he have?',
+    'What analytics courses has he taken?', 'Has he studied entrepreneurship?',
+    'What business schools or programs are listed?', 'What is his Spanish level?',
+    'Which dashboard tools has he used?',
   ] },
   { ids: ['contact'], questions: [
     'How can I contact Ayan?', 'What is Ayan’s email address?', 'What is his phone number?',
     'Can I connect with Ayan on LinkedIn?', 'What is his GitHub?', 'Is Ayan open to jobs?',
     'How do I contact him?',
+    'How can I reach Ayan?', 'Is he open to opportunities?',
+    'Where can I find Ayan online?', 'How do I get in touch about a role?',
+    'Can I hire Ayan?', 'Is he looking for software engineering roles?',
+    'Where can I download the resume and contact him?',
   ] },
   { ids: ['site-guide'], questions: [
     'What can I ask Ayan?', 'What information is on this portfolio?',
     'What topics does this website cover?',
+    'What can I learn from this site?', 'Where should I start on the portfolio?',
+    'What is available to explore here?',
   ] },
 ];
 
 const QUESTION_ALIASES = QUESTION_GROUPS.flatMap(({ ids, questions }) =>
   questions.map((question) => ({ question: normalizeQuestion(question), ids })),
-);
+).sort((a, b) => b.question.length - a.question.length);
 
 const QUICK_ANSWERS = {
   about: 'I studied Computer Science at KIIT (2022–2026, CGPA 7.5) and focus on backend systems, applied AI/ML, and cloud foundations.',
@@ -291,44 +374,54 @@ const QUICK_ANSWERS = {
 };
 
 export function smallTalkAnswer(question) {
-  const q = String(question).toLowerCase().replace(/[.,!?]+/g, ' ').replace(/\s+/g, ' ').trim();
-  if (/^(hi|hello|hey|howdy|good morning|good afternoon|good evening)( ayan)?$/.test(q)) {
+  const q = normalizeQuestion(question);
+  if (/^(hi|hello|hey|howdy|yo|hello there|hey there|good morning|good afternoon|good evening)( ayan)?$/.test(q)) {
     return { answer: 'Hi! I’m Ayan. Ask me about my projects, backend work, education, skills, or credentials.', links: linksFor(['site-guide', 'about']) };
   }
-  if (/^(how are you|how are you doing|how is it going|what is up)$/.test(q)) {
+  if (/^(how are you|how are you doing|how is it going|how s it going|what is up|what s up)$/.test(q)) {
     return { answer: 'Doing well, thanks for asking. What would you like to know about my work?', links: linksFor(['site-guide']) };
   }
-  if (/^(what is your name|what is your name ayan|who are you)$/.test(q)) {
+  if (/^(what is your name|what is your name ayan|who are you|who am i speaking to)$/.test(q)) {
     return { answer: 'I’m Ayan Bhatia, a software engineer focused on backend systems and applied AI/ML.', links: linksFor(['about']) };
   }
-  if (/^(thanks|thank you|thank you ayan|thanks ayan)$/.test(q)) {
+  if (/^(thanks|thanks a lot|thank you|thank you so much|thank you ayan|thanks ayan|appreciate it)$/.test(q)) {
     return { answer: 'You’re welcome. Feel free to ask me anything about the portfolio.', links: linksFor(['site-guide']) };
   }
-  if (/^(bye|goodbye|see you)$/.test(q)) {
+  if (/^(bye|goodbye|see you|talk to you later)$/.test(q)) {
     return { answer: 'Thanks for stopping by. You can reach me through the contact section anytime.', links: linksFor(['contact']) };
   }
   return null;
 }
 
 export function factsFor(question, limit = 5) {
-  const q = String(question).toLowerCase().replace(/[^a-z0-9+#.\s-]/g, ' ').replace(/\s+/g, ' ').trim();
   const normalized = normalizeQuestion(question);
-  const matchedAlias = QUESTION_ALIASES.find((alias) => normalized === alias.question || normalized.includes(alias.question));
-  if (matchedAlias) return matchedAlias.ids.map((id) => BY_ID.get(id)).filter(Boolean).slice(0, limit);
-  const tokens = new Set(q.split(/[^a-z0-9+#]+/).filter((token) => token.length > 2 && !STOP_WORDS.has(token)));
+  const exactAlias = QUESTION_ALIASES.find((alias) => normalized === alias.question);
+  if (exactAlias) return exactAlias.ids.map((id) => BY_ID.get(id)).filter(Boolean).slice(0, limit);
+  const matchedAliases = QUESTION_ALIASES.filter((alias) => normalized.includes(alias.question));
+  const tokens = new Set(normalized.split(/[^a-z0-9+#]+/).filter((token) => token.length > 2 && !STOP_WORDS.has(token)));
   const scores = new Map(FACTS.map((fact) => [fact.id, 0]));
+
+  // A longer or combined question can contain a known phrasing. Keep those
+  // matches as strong hints, then continue scoring so multi-topic questions
+  // can retrieve facts for every topic they mention.
+  for (const alias of matchedAliases) {
+    for (const id of alias.ids) scores.set(id, (scores.get(id) || 0) + 8);
+  }
 
   for (const fact of FACTS) {
     for (const keyword of fact.keywords) {
-      const term = keyword.toLowerCase();
-      if (term.length > 2 && q.includes(term)) scores.set(fact.id, scores.get(fact.id) + (term.includes(' ') ? 4 : 2));
+      const term = normalizeQuestion(keyword);
+      const matched = term.includes(' ')
+        ? ` ${normalized} `.includes(` ${term} `)
+        : (term.length > 2 && tokens.has(term));
+      if (matched) scores.set(fact.id, scores.get(fact.id) + (term.includes(' ') ? 5 : 2));
     }
-    const factTokens = new Set(`${fact.text} ${fact.keywords.join(' ')}`.toLowerCase().split(/[^a-z0-9+#]+/).filter((token) => token.length > 3));
+    const factTokens = new Set(normalizeQuestion(`${fact.text} ${fact.keywords.join(' ')}`).split(/[^a-z0-9+#]+/).filter((token) => token.length > 3 && !STOP_WORDS.has(token)));
     for (const token of tokens) if (factTokens.has(token)) scores.set(fact.id, scores.get(fact.id) + 1);
   }
 
   for (const hint of INTENT_HINTS) {
-    if (!hint.pattern.test(q)) continue;
+    if (!hint.pattern.test(normalized)) continue;
     hint.ids.forEach((id, index) => scores.set(id, scores.get(id) + (index === 0 ? 6 : 2)));
   }
 
@@ -395,8 +488,8 @@ export function localAnswer(question) {
     return { answer: 'Open the Credentials section to browse Ayan’s 22 certificates and courses.', links: linksFor(['credentials-list']) };
   }
 
-  const wantsOverview = /\b(about yourself|tell me about|summari[sz]e|overview|strongest|why hire|why choose|good fit)\b/.test(q);
-  if (wantsOverview && /\b(strongest|best)\b/.test(q) && matched.some((fact) => fact.id === 'resume-analyzer')) {
+  const wantsOverview = /\b(about yourself|tell me about|summari[sz]e|overview|strongest|why hire|why choose|good fit|stands out|most impressive)\b/.test(q);
+  if (wantsOverview && /\b(strongest|best|stands out|most impressive)\b/.test(q) && matched.some((fact) => fact.id === 'resume-analyzer')) {
     return {
       answer: 'Among the featured projects, Resume Analyzer AI makes the clearest end-to-end applied-AI case: it combines Django, Groq-hosted Llama, asynchronous profile parsing, and a resume toolkit with measurable hiring-workflow results.',
       links: linksFor(['resume-analyzer']),

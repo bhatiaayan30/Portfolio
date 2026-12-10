@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, CornerDownLeft } from 'lucide-react';
-import { MAX_QUESTION, SUGGESTIONS, linksFor } from './knowledge.mjs';
+import { MAX_QUESTION, SUGGESTIONS, linksFor, localAnswer } from './knowledge.mjs';
 import { track } from './analytics.js';
 
 // Hero: "Ask Ayan". Every answer is generated server-side by Groq from retrieved portfolio facts.
@@ -50,19 +50,12 @@ export default function HeroAsk() {
       };
     } catch (error) {
       if (error?.name === 'AbortError') return;
-      const devErrorMessages = {
-        not_configured: 'The answer service is not configured. Add its API key to .env.local and restart the dev server.',
-        credentials: 'The answer service rejected its API key. Check the key in .env.local and restart the dev server.',
-        model_unavailable: 'The selected answer model is unavailable for this account. Check GROQ_ASK_MODEL in .env.local.',
-        rate_limited: 'The answer service is busy. Wait a moment, then try again.',
-        connection: 'Could not connect to the answer service. Check your internet connection and try again.',
-      };
+      const fallback = localAnswer(question);
       next = {
-        answer: import.meta.env.DEV
-          ? devErrorMessages[error?.code] || 'Ask Ayan is temporarily unavailable. Please try again shortly.'
-          : 'Ask Ayan is temporarily unavailable. Please try again shortly.',
-        links: linksFor(['contact']),
-        mode: 'error',
+        answer: fallback.answer,
+        links: fallback.links,
+        mode: 'portfolio-fallback',
+        provider: 'portfolio',
       };
     }
     setResult(next);

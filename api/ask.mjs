@@ -44,7 +44,10 @@ Rules:
 
 function contextFor(question) {
   const selected = factsFor(question, 6);
-  const facts = selected.length ? selected : FACTS.filter((fact) => fact.id === 'contact');
+  // A broad paraphrase may miss the keyword index. The portfolio fact set is
+  // small enough to send in full as a retrieval fallback, so Groq can still
+  // answer from site data instead of seeing only the contact card.
+  const facts = selected.length ? selected : FACTS;
   return {
     facts,
     system: `${SYSTEM}\n\nVERIFIED CONTEXT:\n${facts.map((fact) => `[${fact.id}] ${fact.text}`).join('\n')}`,

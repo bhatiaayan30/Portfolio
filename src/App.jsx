@@ -45,9 +45,21 @@ function handleContactSubmit(event) {
   const message = String(formData.get('message') || '').trim();
   const subject = `Portfolio message from ${name}`;
   const body = `Hi Ayan,\n\n${message}\n\n${name}\n${senderEmail}`;
+  const composeUrl = new URL('https://mail.google.com/mail/');
+  composeUrl.search = new URLSearchParams({ view: 'cm', fs: '1', to: EMAIL, su: subject, body }).toString();
+  const emailAppLink = event.currentTarget.querySelector('[data-contact-email-fallback]');
+  if (emailAppLink) emailAppLink.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   track('cta_click', { name: 'send_message', section: 'contact' });
-  track('contact_start', { method: 'mailto_form' });
-  window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  track('contact_start', { method: 'gmail_compose' });
+
+  const draftWindow = window.open(composeUrl.toString(), '_blank');
+  if (draftWindow) {
+    draftWindow.opener = null;
+    const status = event.currentTarget.querySelector('[data-contact-status]');
+    if (status) status.textContent = 'A Gmail draft opened in a new tab. Review it and press Send to deliver your message.';
+  } else {
+    window.location.assign(composeUrl.toString());
+  }
 }
 
 function ProjectVisual({ project, srSplit, onSrMove, onSrKeyDown }) {
@@ -758,7 +770,7 @@ function PortfolioApp() {
         <section className="credential-section reveal-section" id="credentials" data-reveal>
           <div className="wrap">
             <div className="section-head">
-              <div><div className="eyebrow">COURSES, CERTIFICATIONS &amp; EXPERIENCE</div><h2>{credentials.length} certifications</h2></div>
+              <div><div className="eyebrow">COURSES, CERTIFICATIONS &amp; EXPERIENCE</div><h2>{credentials.length} Certifications</h2></div>
               <p>{credentialKinds.professional} professional certifications · {credentialKinds.courses} further courses{credentialKinds.experience ? ` · ${credentialKinds.experience} internship certificate` : ''}. Browse the five curated tracks.</p>
             </div>
             <div className="credential-stats">
@@ -899,7 +911,8 @@ function PortfolioApp() {
                 <label htmlFor="contact-message">Your message</label>
                 <textarea id="contact-message" name="message" rows="4" placeholder="Tell me what you’re working on…" required />
                 <button className="contact-submit" type="submit">Send message <Send size={17} aria-hidden="true" /></button>
-                <small>Opens a message in your email app. The site does not store your message.</small>
+                <small data-contact-status role="status" aria-live="polite">Opens a Gmail draft for you to review and send. The site does not store your message.</small>
+                <a className="contact-email-fallback" data-contact-email-fallback href={'mailto:' + EMAIL}>Prefer another email app? Open a draft there.</a>
               </form>
               <aside className="contact-aside" aria-label="Other ways to contact Ayan">
                 <button className="contact-info-card" type="button" onClick={() => { navigator.clipboard.writeText(EMAIL); setCopiedKey('contact-email'); setToast('Email copied'); window.setTimeout(() => { setCopiedKey(''); setToast(''); }, 1800); track('contact_copy', { method: 'email' }); }} aria-label="Copy email address">

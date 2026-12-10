@@ -12,8 +12,8 @@ export const FACTS = [
   },
   {
     id: 'education',
-    text: 'Ayan studied B.Tech Computer Science at KIIT, Bhubaneswar (2022 to 2026), with a CGPA of 7.5. He completed Class XII at Siddhartha Public School (CBSE, 2022) with 78%, and Class X at O.P. Jindal Modern School (CBSE, 2020) with 93%.',
-    keywords: ['education', 'grade', 'grades', 'mark', 'marks', 'percentage', 'cgpa', 'class of 2026', 'class xii', 'class 12', 'class x', 'class 10', 'school', 'btech', 'b.tech', 'computer science'],
+    text: 'Ayan is pursuing Advanced Computing at C-DAC from September 2026 to February 2027. He studied B.Tech Computer Science at KIIT, Bhubaneswar (2022 to 2026), with a CGPA of 7.5. He completed Class XII at Siddhartha Public School (CBSE, 2022) with 78%, and Class X at O.P. Jindal Modern School (CBSE, 2020) with 93%.',
+    keywords: ['education', 'grade', 'grades', 'mark', 'marks', 'percentage', 'cgpa', 'class of 2026', 'class of 2027', 'class xii', 'class 12', 'class x', 'class 10', 'school', 'btech', 'b.tech', 'computer science', 'advanced computing', 'cdac', 'c-dac'],
     link: { label: 'Education', href: '#education' },
   },
   {
@@ -63,6 +63,12 @@ export const FACTS = [
     text: 'Ayan’s three featured projects are Resume Analyzer AI (Django, Groq-hosted Llama, and Google Cloud; 90%+ ATS match accuracy), Movie Recommendation System (MovieLens 100K, collaborative and content-based filtering), and Super-Resolution GAN (PyTorch, DIV2K, 4x image upscaling).',
     keywords: ['projects', 'project list', 'which projects', 'what projects', 'what did you build', 'what have you built', 'portfolio builds', 'featured work'],
     link: { label: 'Browse all projects', href: '#work' },
+  },
+  {
+    id: 'problem-solving',
+    text: 'A project-based summary of Ayan’s problem-solving approach: clarify the task and success criteria, build a focused workflow, and evaluate it against measurable results or a baseline. The Resume Analyzer reports parsing success and ATS match accuracy; the Movie Recommendation System combines collaborative and content-based signals; and the Super-Resolution GAN compares 4x outputs with bicubic interpolation. This approach is synthesized from the listed project work, rather than quoted from a separate formal methodology.',
+    keywords: ['problem', 'problems', 'problem statement', 'problem solving', 'problem-solving', 'approach', 'process', 'challenge', 'solve', 'solving', 'methodology', 'workflow', 'think through', 'tackle'],
+    link: { label: 'Explore project work', href: '#work' },
   },
   {
     id: 'cloud',
@@ -121,10 +127,10 @@ export const FACTS = [
 ];
 
 export const SUGGESTIONS = [
-  'What did Ayan build at Prodinit?',
-  'What is his strongest AI project?',
-  'What did he study?',
-  'Which roles is he open to?',
+  'What did I build at Prodinit?',
+  'Which AI project stands out?',
+  'What is my education?',
+  'How do I solve problems?',
 ];
 
 export const MAX_QUESTION = 160;
@@ -135,7 +141,7 @@ const STOP_WORDS = new Set(['a', 'an', 'and', 'are', 'about', 'ayan', 'can', 'di
 const normalizeQuestion = (value) => String(value).toLowerCase().replace(/[^a-z0-9+#\s]/g, ' ').replace(/\s+/g, ' ').trim();
 
 const INTENT_HINTS = [
-  { pattern: /\b(education|school|grade|grades|marks?|percentage|cgpa|class xii|class 12|class x|class 10|b\.?tech|study|studied|degree|university)\b/, ids: ['education', 'about'] },
+  { pattern: /\b(education|school|grade|grades|marks?|percentage|cgpa|class xii|class 12|class x|class 10|b\.?tech|study|studied|degree|university)\b/, ids: ['education', 'advanced-computing', 'about'] },
   { pattern: /\b(advanced computing|computing program|computing course)\b/, ids: ['advanced-computing'] },
   { pattern: /\b(intern|internship|prodinit|django rest|rest api|backend|postgres|jwt|celery|redis|aws s3)\b/, ids: ['internship', 'async', 'testing'] },
   { pattern: /\b(test|testing|qa|postman|regression)\b/, ids: ['testing'] },
@@ -144,6 +150,7 @@ const INTENT_HINTS = [
   { pattern: /\b(srgan|super.?resolution|gan|div2k|image reconstruction)\b/, ids: ['srgan'] },
   { pattern: /\b(ai|machine learning|ml|llm|generative ai|applied ai)\b/, ids: ['resume-analyzer', 'movie', 'srgan', 'ai-credentials'] },
   { pattern: /\b(projects|project list|featured work|what did you build|what have you built)\b/, ids: ['project-overview'] },
+  { pattern: /\b(problem statement|problem solving|problem-solving|approach (?:a )?(?:problem|challenge)|solve (?:a )?(?:problem|challenge)|how (?:do|would) you (?:think|approach|solve))\b/, ids: ['problem-solving', 'project-overview'] },
   { pattern: /\b(aws|cloud|cisco|ccna|palo alto|security|certificate|certification|credential)\b/, ids: ['cloud', 'ai-credentials'] },
   { pattern: /\b(all credentials|all certificates|list of credentials|list certificates|course list|every certificate)\b/, ids: ['credentials-list'] },
   { pattern: /\b(skill|skills|stack|python|java|javascript|react|sql|pytorch|tableau|power bi|c\+\+|dsa)\b/, ids: ['skills'] },
@@ -160,12 +167,15 @@ const INTENT_HINTS = [
 const QUESTION_GROUPS = [
   { ids: ['about'], questions: [
     'Who is Ayan?', 'Tell me about Ayan.', 'What does Ayan do?', 'What is Ayan’s background?',
-    'What are Ayan’s career interests?', 'What is Ayan focused on?', 'Where did Ayan study?',
+    'What are Ayan’s career interests?', 'What is Ayan focused on?',
   ] },
-  { ids: ['education'], questions: [
+  { ids: ['education', 'advanced-computing'], questions: [
     'Where did he study?', 'What degree did Ayan earn?', 'What did Ayan study at KIIT?',
     'What is his CGPA?', 'What was his Class XII score?', 'What was his Class X score?',
-    'What year is he graduating?', 'What are his grades?',
+    'What year is he graduating?', 'What are his grades?', 'What did he study?',
+    'What is his education?', 'Can you tell me all about his education?',
+    'What did Ayan study?', 'Where did Ayan study?', 'What are all of Ayan’s education details?',
+    'What is my education?',
   ] },
   { ids: ['advanced-computing'], questions: [
     'What is Advanced Computing?', 'Where is he studying Advanced Computing?',
@@ -173,7 +183,7 @@ const QUESTION_GROUPS = [
   ] },
   { ids: ['internship'], questions: [
     'Where did Ayan intern?', 'What did he do at Prodinit?', 'When did he work at Prodinit?',
-    'How many APIs did he build?', 'What technology did he use at Prodinit?', 'What is AI Circle?',
+    'What did I build at Prodinit?', 'How many APIs did he build?', 'What technology did he use at Prodinit?', 'What is AI Circle?',
     'How did he secure the APIs?', 'What backend experience does he have?',
   ] },
   { ids: ['async'], questions: [
@@ -188,7 +198,11 @@ const QUESTION_GROUPS = [
     'What is Resume Analyzer AI?', 'How does Ayan’s resume project work?',
     'What technologies power Resume Analyzer?', 'What ATS accuracy does it report?',
     'How much review time does it save?', 'How many profiles can it parse?',
-    'What features does the resume analyzer include?', 'What is his strongest AI project?',
+    'What features does the resume analyzer include?',
+  ] },
+  { ids: ['resume-analyzer', 'movie', 'srgan'], questions: [
+    'What is his strongest AI project?', 'Which AI project stands out?',
+    'Which of his projects is strongest?',
   ] },
   { ids: ['resume'], questions: ['Where can I find his resume?'] },
   { ids: ['movie'], questions: [
@@ -204,6 +218,12 @@ const QUESTION_GROUPS = [
     'What projects has Ayan built?', 'Can you summarize his portfolio projects?',
     'What are the featured projects?', 'Which projects are in Ayan’s portfolio?',
     'What project work can I explore?',
+  ] },
+  { ids: ['problem-solving', 'project-overview'], questions: [
+    'How do you approach a problem statement?', 'How do you approach a problem?',
+    'How do you solve problems?', 'How do I solve problems?',
+    'What is your problem-solving approach?', 'What is your problem solving process?',
+    'How do you approach a technical challenge?', 'How do you think through a project?',
   ] },
   { ids: ['cloud'], questions: [
     'Does Ayan have cloud certifications?', 'What AWS certification does he have?',
@@ -249,7 +269,8 @@ const QUESTION_ALIASES = QUESTION_GROUPS.flatMap(({ ids, questions }) =>
 
 const QUICK_ANSWERS = {
   about: 'I studied Computer Science at KIIT (2022–2026, CGPA 7.5) and focus on backend systems, applied AI/ML, and cloud foundations.',
-  education: 'I studied Computer Science at KIIT and earned a 7.5 CGPA. I scored 78% in Class XII and 93% in Class X.',
+  education: 'I’m pursuing Advanced Computing at C-DAC (September 2026–February 2027). I completed a B.Tech in Computer Science at KIIT, Bhubaneswar (2022–2026, CGPA 7.5). I scored 78% in Class XII CBSE at Siddhartha Public School (2022) and 93% in Class X CBSE at O.P. Jindal Modern School (2020).',
+  'problem-solving': 'From the projects shown, I start by clarifying the goal and how success will be measured. Then I build a focused workflow and compare its results with metrics or a baseline, such as ATS match quality, recommendation relevance, or bicubic image upscaling.',
   'advanced-computing': 'I’m studying Advanced Computing at C-DAC, with a September 2026 to February 2027 timeline.',
   internship: 'At Prodinit, I built 15+ secure Django REST APIs and four tenant-isolated modules for AI Circle, using JWT, OTP reset, and PostgreSQL.',
   async: 'At Prodinit, I added Celery and Redis for asynchronous email, AWS S3 for media storage, and Postman regression coverage for the APIs.',

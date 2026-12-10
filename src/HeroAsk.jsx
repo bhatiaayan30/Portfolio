@@ -85,25 +85,10 @@ export default function HeroAsk() {
       <div className="ask-bar">
         <span className="ask-dots" aria-hidden="true"><i /><i /><i /></span>
         <span className="ask-title">ask-ayan</span>
-        <span className="ask-badge">GROUNDED IN THIS SITE</span>
       </div>
 
       <div className="ask-body">
-        <p className="ask-intro">Ask about my work, skills, or education. Short questions get short answers, with links to the proof.</p>
-
-        <div className="ask-chips">
-          {SUGGESTIONS.map((question) => (
-            <button
-              key={question}
-              type="button"
-              className={'ask-chip' + (asked === question ? ' active' : '')}
-              aria-pressed={asked === question}
-              onClick={() => onChip(question)}
-            >
-              {question}
-            </button>
-          ))}
-        </div>
+        <p className="ask-intro">Ask about my projects, experience, skills, or education. I’ll keep it concise and link to relevant details.</p>
 
         <form className="ask-form" onSubmit={onSubmit}>
           <label className="sr-only" htmlFor="ask-input">Your question about Ayan</label>
@@ -122,6 +107,21 @@ export default function HeroAsk() {
             Ask <CornerDownLeft size={14} aria-hidden="true" />
           </button>
         </form>
+
+        <div className="ask-chips" role="group" aria-label="Quick questions">
+          <span className="ask-prompts-label" aria-hidden="true">TRY</span>
+          {SUGGESTIONS.map((question) => (
+            <button
+              key={question}
+              type="button"
+              className={'ask-chip' + (asked === question ? ' active' : '')}
+              aria-pressed={asked === question}
+              onClick={() => onChip(question)}
+            >
+              {question}
+            </button>
+          ))}
+        </div>
 
         <div className="ask-answer-slot" role="status" aria-live="polite" aria-busy={status === 'loading'}>
           {status === 'loading' && (

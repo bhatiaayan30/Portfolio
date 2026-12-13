@@ -24,7 +24,7 @@ export const FACTS = [
   },
   {
     id: 'internship',
-    text: 'As a Software Engineer Intern at Prodinit Software Solutions (Delhi, Dec 2025 to Feb 2026), Ayan built backend services for the AI Circle platform: 15+ secure REST APIs with JWT auth, OTP password reset, and 3-tier role-based access, plus 4 tenant-isolated modules (auth, organizations, jobs, emails) using Django REST Framework and PostgreSQL.',
+    text: 'As a Software Engineer Intern at Prodinit Software Solutions (Delhi, Dec 2025 to Feb 2026), Ayan built backend services for the AI Circle platform: 15+ secure REST APIs with JWT auth, OTP password reset, and 3-tier role-based access, plus 4 tenant-isolated modules (auth, organizations, jobs, emails) using Django REST Framework and PostgreSQL. His resume adds normalized schemas and 6+ database migrations.',
     keywords: ['prodinit', 'intern', 'experience', 'django', 'rest', 'api', 'jwt', 'postgres', 'backend', 'work', 'rbac', 'tenant', 'employ', 'drf', 'sql', 'ai circle'],
     link: { label: 'Internship details', href: '#experience-apis' },
   },
@@ -45,18 +45,74 @@ export const FACTS = [
     text: 'Resume Analyzer AI is a recruiting workflow built with Python, Django, Groq-hosted Llama, and Google Cloud. It compares resume skills and experience with a job description, asynchronously parses 100+ candidate profiles with a 95% parsing success rate, and reports 90%+ ATS match accuracy, 40% less manual review, and 99.9% reliability. The product also includes a 9-step resume wizard with 10 templates, a mock-interview simulator, OTP verification, and subscription payments.',
     keywords: ['resume', 'analyzer', 'ats', 'llm', 'llama', 'groq', 'hiring', 'recruit', 'project', 'built', 'build', 'demo', 'payment', 'proud', 'best', 'ai', 'wizard'],
     link: { label: 'Resume Analyzer case study', href: '/work/resume-analyzer-ai/' },
+    links: [
+      { label: 'Resume Analyzer case study', href: '/work/resume-analyzer-ai/' },
+      { label: 'GitHub repository', href: 'https://github.com/bhatiaayan30/Resume_Analyzer' },
+      { label: 'Live demo', href: 'https://best-resume-analyzer.vercel.app' },
+    ],
+  },
+  {
+    id: 'resume-project-detail',
+    text: 'My resume describes Resume Analyzer AI as a Python, Django, Groq (Llama-3), and GCP project. It says I developed a Chrome Extension and asynchronous profile scraper that concurrently processes and ranks 100+ candidate profiles with 95% parsing success. The resume also reports 90%+ ATS match accuracy, 40% less manual review, and 99.9% reliability; treat these as resume-reported results.',
+    keywords: ['resume analyzer', 'chrome extension', 'browser extension', 'profile scraper', 'concurrent', 'rank candidates', 'candidate profiles', 'parsing success', '90% accuracy', '99.9%', 'resume pdf'],
+    link: { label: 'Resume PDF', href: '/Ayan-Bhatia-Resume.pdf' },
   },
   {
     id: 'movie',
-    text: 'Movie Recommendation System is a Python, Scikit-learn, and Pandas project built on MovieLens 100K ratings and movie metadata. It prepares a user-item ratings matrix, uses cosine similarity to find related viewers and titles, combines user-based collaborative filtering with content-based signals, and returns ranked personalized film suggestions.',
+    text: 'Movie Recommendation System is a Python, Scikit-learn, and Pandas project built on MovieLens 100K ratings and movie metadata. It prepares a user-item ratings matrix, uses cosine similarity to find related viewers and titles, combines user-based collaborative filtering with content-based signals, and returns ranked personalized film suggestions. The resume says iterative model tuning improved recommendation relevance.',
     keywords: ['movie', 'recommend', 'movielens', 'cosine', 'scikit', 'pandas', 'machine learning', 'ml', 'collaborative', 'project'],
     link: { label: 'Movie recommender case study', href: '/work/movie-recommendation-system/' },
+    links: [
+      { label: 'Movie recommender case study', href: '/work/movie-recommendation-system/' },
+      { label: 'GitHub repository', href: 'https://github.com/bhatiaayan30/Movie_recommendation_system' },
+    ],
   },
   {
     id: 'srgan',
     text: 'Super-Resolution GAN is a Python and PyTorch computer-vision experiment trained on 800 DIV2K images. Its residual generator expands low-resolution inputs to 4× resolution; adversarial and VGG perceptual losses guide reconstruction. Ayan compared the outputs with bicubic interpolation and reports sharper visual fidelity.',
     keywords: ['gan', 'srgan', 'super-resolution', 'super resolution', 'pytorch', 'deep learning', 'image', 'vision', 'div2k', 'bicubic', '4x', 'project'],
     link: { label: 'Super-Resolution GAN case study', href: '/work/super-resolution-gan/' },
+    links: [
+      { label: 'Super-Resolution GAN case study', href: '/work/super-resolution-gan/' },
+      { label: 'GitHub repository', href: 'https://github.com/bhatiaayan30/SR_GAN' },
+    ],
+  },
+  {
+    id: 'resume-analyzer-github',
+    text: 'The public Resume_Analyzer GitHub README describes ATS parsing and formatting checks, live resume editing and rescoring, STAR/XYZ bullet suggestions, mock interviews, cover-letter generation, PDF exports, Google/Microsoft/Apple sign-in, SMS/email OTP, and Razorpay payments. Its README lists Python 3.12+, Django 5.1, Supabase PostgreSQL, Groq Llama 3, Django-Q, Fernet encryption, and Pytest, and states deployment to Google Cloud Run. The portfolio case study lists Google Cloud but does not name PostgreSQL. Report these as separate source descriptions; do not assume the hosting or database details were used together or are the current deployment.',
+    keywords: ['resume analyzer', 'resume_analyzer', 'supabase', 'database', 'django-q', 'fernet', 'pytest', 'ats parser', 'formatting scanner', 'inline editor', 'bullet optimizer', 'star', 'xyz', 'cover letter', 'razorpay', 'oauth', 'cloud run', 'readme'],
+    link: { label: 'Resume Analyzer GitHub README', href: 'https://github.com/bhatiaayan30/Resume_Analyzer#readme' },
+    links: [
+      { label: 'Resume Analyzer case study', href: '/work/resume-analyzer-ai/' },
+      { label: 'GitHub repository', href: 'https://github.com/bhatiaayan30/Resume_Analyzer' },
+      { label: 'Live demo', href: 'https://best-resume-analyzer.vercel.app' },
+    ],
+  },
+  {
+    id: 'github-public-work',
+    text: 'Ayan’s public GitHub profile is github.com/bhatiaayan30. Beyond the portfolio’s three detailed case studies, the public AI_ML repository contains folders with a movie-recommendation notebook and data, a sentiment-analysis chatbot notebook and Streamlit-related UI file, and a stock-price-prediction notebook with datasets and results. Its root has no README, so these folder and file names are the available detail. The GitHub profile README self-lists TypeScript, TensorFlow, Keras, NLTK, OpenCV, Streamlit, NumPy, Matplotlib, SQLite, and Docker among its languages and tools.',
+    keywords: ['github', 'repo', 'repository', 'repositories', 'source code', 'stock price', 'stock prediction', 'sentiment analysis', 'chatbot', 'streamlit', 'typescript', 'tensorflow', 'keras', 'nltk', 'opencv', 'numpy', 'matplotlib', 'sqlite', 'docker', 'public projects', 'other projects'],
+    link: { label: 'Public GitHub profile', href: 'https://github.com/bhatiaayan30' },
+    links: [
+      { label: 'Public GitHub profile', href: 'https://github.com/bhatiaayan30' },
+      { label: 'AI_ML repository', href: 'https://github.com/bhatiaayan30/AI_ML' },
+    ],
+  },
+  {
+    id: 'srgan-github',
+    text: 'The portfolio case study describes Super-Resolution GAN with PyTorch. The public SR_GAN GitHub README describes a TensorFlow implementation, with 800 DIV2K training images, a pixel-loss stage followed by adversarial and VGG19 perceptual training, and no trained checkpoint in the repository. These are source-specific descriptions; do not merge PyTorch and TensorFlow into one implementation or infer that a checkpoint is available.',
+    keywords: ['srgan', 'super-resolution', 'super resolution', 'tensorflow', 'pytorch', 'github', 'repository', 'readme', 'checkpoint', 'vgg19', 'pixel loss', 'adversarial', 'div2k'],
+    link: { label: 'SR_GAN GitHub README', href: 'https://github.com/bhatiaayan30/SR_GAN#readme' },
+    links: [
+      { label: 'Super-Resolution GAN case study', href: '/work/super-resolution-gan/' },
+      { label: 'SR_GAN GitHub README', href: 'https://github.com/bhatiaayan30/SR_GAN#readme' },
+    ],
+  },
+  {
+    id: 'personal',
+    text: 'Ayan’s public GitHub profile README says that outside coding he enjoys chess, solving puzzles, and exploring challenging problems.',
+    keywords: ['hobby', 'hobbies', 'chess', 'puzzles', 'outside coding', 'personal interests', 'free time'],
+    link: { label: 'GitHub profile', href: 'https://github.com/bhatiaayan30' },
   },
   {
     id: 'project-overview',
@@ -90,15 +146,27 @@ export const FACTS = [
   },
   {
     id: 'freelance',
-    text: 'In 2024, Ayan worked as a Freelance AI Trainer at Remotasks, annotating 500+ NLP and computer vision samples with structured quality feedback for iterative model training.',
+    text: 'In 2024, Ayan worked as a Freelance AI Trainer at Remotasks, annotating 500+ NLP and computer vision samples with structured quality feedback for iterative model training. His resume says the assessment aimed to improve model accuracy and supported training cycles across diverse datasets.',
     keywords: ['remotasks', 'annotat', 'freelance', 'trainer', 'nlp', 'data'],
     link: { label: 'Remotasks experience', href: '#experience-remotasks' },
   },
   {
     id: 'skills',
-    text: 'Ayan’s portfolio lists programming languages C, C++, SQL, Java, Python, and JavaScript; backend technologies Django, Django REST Framework, Servlets, JSP, Node.js, Spring, Spring Boot, Celery, Redis, and Postman API Testing; databases SQL, PL/SQL, PostgreSQL, MySQL, and MongoDB; cloud technologies AWS and Google Cloud (GCP); and AI/data technologies RAG, LangChain, PyTorch, Scikit-learn, LLM integration, Tableau, and Power BI. Project evidence includes 15+ REST APIs and multi-tenant PostgreSQL modules at Prodinit; Django and async profile parsing in Resume Analyzer AI; Scikit-learn and cosine similarity in the Movie Recommendation System; PyTorch SRGAN training; Celery and Redis email queues; AWS S3; and Tableau/Power BI analytics dashboards.',
+    text: 'Ayan’s portfolio lists programming languages C, C++, SQL, Java, Python, and JavaScript; backend technologies Django, Django REST Framework, Servlets, JSP, Node.js, Spring, Spring Boot, Celery, Redis, and Postman API Testing; databases SQL, PL/SQL, PostgreSQL, MySQL, and MongoDB; cloud technologies AWS and Google Cloud (GCP); and AI/data technologies RAG, LangChain, PyTorch, Scikit-learn, LLM integration, Tableau, and Power BI. React.js powers this portfolio’s interactive frontend. Project evidence includes 15+ REST APIs and multi-tenant PostgreSQL modules at Prodinit; Django and async profile parsing in Resume Analyzer AI; Scikit-learn and cosine similarity in the Movie Recommendation System; PyTorch SRGAN training; Celery and Redis email queues; AWS S3; and Tableau/Power BI analytics dashboards.',
     keywords: ['skill', 'skills', 'stack', 'technology', 'technologies', 'language', 'programming language', 'python', 'java', 'javascript', 'react', 'sql', 'pl/sql', 'plsql', 'pl sql', 'mongodb', 'mongo db', 'mongo', 'tool', 'know', 'strong', 'c', 'c++', 'dsa', 'servlets', 'jsp', 'tableau', 'power bi', 'pytorch', 'django', 'postgresql', 'mysql', 'node.js', 'spring', 'spring boot', 'rag', 'langchain', 'database', 'databases', 'aws', 'google cloud', 'gcp', 'celery', 'redis'],
     link: { label: 'Skills with proof', href: '#skills' },
+  },
+  {
+    id: 'resume-profile',
+    text: 'Ayan’s resume lists his location as Hisar, Haryana. Resume-listed tools include Excel (Pivot Tables, VLOOKUP, XLOOKUP), n8n, VS Code, PyCharm, and Google Colab; it marks Java as basic. Attribute these details to the resume.',
+    keywords: ['location', 'based', 'hisar', 'haryana', 'excel', 'pivot tables', 'vlookup', 'xlookup', 'n8n', 'vs code', 'pycharm', 'google colab', 'java basic', 'resume details'],
+    link: { label: 'Resume PDF', href: '/Ayan-Bhatia-Resume.pdf' },
+  },
+  {
+    id: 'resume-languages',
+    text: 'Ayan’s resume lists spoken languages as English (professional), Hindi (native), Punjabi (fluent), and Spanish (intermediate). His credentials separately include Busuu Spanish A1 and A2 certificates. Attribute the spoken-language levels to the resume and the course levels to the credentials list.',
+    keywords: ['spoken language', 'languages spoken', 'english', 'hindi', 'punjabi', 'spanish', 'fluent', 'native', 'intermediate', 'language proficiency'],
+    link: { label: 'Resume PDF', href: '/Ayan-Bhatia-Resume.pdf' },
   },
   {
     id: 'analytics-business',
@@ -107,10 +175,48 @@ export const FACTS = [
     link: { label: 'Business & analytics track', href: '#credentials' },
   },
   {
-    id: 'contact',
-    text: 'Ayan is open to software engineering, backend, AI/ML, and early-career roles. Contact him at Bhatiaayan30@gmail.com or +91 8685091209, connect on LinkedIn (linkedin.com/in/bhatiaayan30) or GitHub (github.com/bhatiaayan30), or download his resume from the site.',
-    keywords: ['contact', 'email', 'reach', 'phone', 'call', 'hire', 'hiring', 'linkedin', 'github', 'resume', 'cv', 'available', 'opportunit', 'open', 'job', 'role', 'talk', 'join', 'position'],
+    id: 'availability',
+    text: 'Ayan is open to software engineering, backend, AI/ML, and early-career roles.',
+    keywords: ['hire', 'hiring', 'available', 'opportunity', 'opportunities', 'open', 'job', 'role', 'talk', 'join', 'position', 'career interest'],
+    link: { label: 'Contact Ayan about a role', href: '#contact' },
+  },
+  {
+    id: 'social-profiles',
+    text: 'Ayan’s public profiles are LinkedIn at linkedin.com/in/bhatiaayan30 and GitHub at github.com/bhatiaayan30.',
+    keywords: ['linkedin', 'github profile', 'social profile', 'online profile', 'professional profile', 'connect online'],
+    links: [
+      { label: 'LinkedIn', href: 'https://linkedin.com/in/bhatiaayan30' },
+      { label: 'GitHub profile', href: 'https://github.com/bhatiaayan30' },
+    ],
+  },
+  {
+    id: 'contact-route',
+    text: 'For direct contact about a role or an unlisted detail, use the Contact section of Ayan’s portfolio.',
+    keywords: ['contact section', 'get in touch', 'contact route'],
     link: { label: 'Contact Ayan', href: '#contact' },
+  },
+  {
+    id: 'contact',
+    text: 'Ayan’s resume and portfolio list his email as Bhatiaayan30@gmail.com and phone number as +91 8685091209.',
+    keywords: ['contact', 'email', 'email address', 'reach', 'phone', 'phone number', 'mobile', 'call', 'contact details', 'contact information'],
+    links: [
+      { label: 'Email Ayan', href: 'mailto:Bhatiaayan30@gmail.com' },
+      { label: 'Call Ayan', href: 'tel:+918685091209' },
+      { label: 'Contact form', href: '#contact' },
+    ],
+    link: { label: 'Contact Ayan', href: '#contact' },
+  },
+  {
+    id: 'contact-email',
+    text: 'Ayan’s resume and portfolio list his email address as Bhatiaayan30@gmail.com.',
+    keywords: ['email address', 'ayan email', 'his email', 'email contact'],
+    link: { label: 'Email Ayan', href: 'mailto:Bhatiaayan30@gmail.com' },
+  },
+  {
+    id: 'contact-phone',
+    text: 'Ayan’s resume and portfolio list his phone number as +91 8685091209.',
+    keywords: ['phone number', 'mobile number', 'ayan phone', 'his phone', 'call ayan'],
+    link: { label: 'Call Ayan', href: 'tel:+918685091209' },
   },
   {
     id: 'resume',
@@ -132,16 +238,32 @@ export const SUGGESTIONS = [
   'What did he study, including his grades?',
   'Which technologies has he used in his work?',
   'What roles is he looking for?',
+  'Would Ayan fit a backend-heavy SaaS role?',
+  'Compare his projects by problem and results.',
+  'What else is on Ayan’s public GitHub?',
 ];
 
-export const MAX_QUESTION = 160;
+export const MAX_QUESTION = 400;
 
 const BY_ID = new Map(FACTS.map((fact) => [fact.id, fact]));
 
 const STOP_WORDS = new Set(['a', 'an', 'and', 'are', 'about', 'ayan', 'can', 'could', 'did', 'do', 'does', 'for', 'from', 'has', 'have', 'he', 'her', 'his', 'how', 'i', 'in', 'is', 'it', 'me', 'my', 'of', 'on', 'or', 'please', 'tell', 'the', 'their', 'to', 'was', 'were', 'what', 'when', 'where', 'which', 'who', 'why', 'with', 'would', 'you', 'your']);
 const normalizeQuestion = (value) => String(value).toLowerCase().replace(/[^a-z0-9+#\s]/g, ' ').replace(/\s+/g, ' ').trim();
+const TECHNICAL_CONTACT_CONTEXT = /\b(?:email|phone|mobile) (?:address |number |)(?:pipeline|pipelines|job|jobs|queue|queues|processing|system|systems|workflow|workflows|service|services|api|apis|parser|parsers|validator|validation|field|fields|template|templates|notification|notifications|authentication|auth|otp|verification|verify|verified)\b/i;
+const CONTACT_DETAILS_REQUEST = /\bcontact details|contact info(?:rmation)?\b/i;
+const EXPLICIT_CONTACT_LOOKUP = /\b(?:(?:what(?: is|'s)|where|which) (?:ayan['’]s|his|your|my) (?:email(?: address)?|phone(?: number)?|mobile number?)|(?:share|send|give|provide|tell me) (?:me )?(?:(?:ayan['’]s|his|your|my) )?(?:email(?: address)?|phone(?: number)?|mobile number?)|contact details|contact info(?:rmation)?)\b(?!\s+(?:validator|validation|field|fields|parser|parsers|pipeline|pipelines|processing|api|apis|auth|authentication|otp|verification|workflow|workflows|system|systems))\b/i;
+const EMAIL_CONTACT_REQUEST = /\bemail address|(?:his|your|my|ayan['’]s) email|(?:what|where|which) (?:is |are |was |were |'s )?(?:his|your|my|ayan['’]s|the) email|(?:show|share|send|give|provide|find|get|tell me) (?:me )?(?:(?:his|your|my|ayan['’]s) )?email|email ayan\b/i;
+const PHONE_CONTACT_REQUEST = /\bphone(?: number)?|mobile(?: number)?|(?:his|your|my|ayan['’]s) (?:phone|mobile)|call (?:ayan|him|me)\b/i;
 
 const INTENT_HINTS = [
+  { pattern: /\b(location|based|hisar|haryana)\b/, ids: ['resume-profile'] },
+  { pattern: /\b(speak|spoken languages?|language proficiency|fluent|native|intermediate)\b/, ids: ['resume-languages'] },
+  { pattern: /\b(excel|pivot tables|vlookup|xlookup|n8n|google colab|vs code|pycharm)\b/, ids: ['resume-profile', 'skills'] },
+  { pattern: /\b(chrome extension|browser extension|profile scraper|concurrently processes|6\+? migrations|normalized schemas)\b/, ids: ['resume-project-detail', 'internship'] },
+  { pattern: /\b(resume.?analyzer|resume project)\b.{0,60}\b(readme|github|repository|repo|supabase|django.?q|razorpay|fernet)\b|\b(readme|github|repository|repo|supabase|django.?q|razorpay|fernet)\b.{0,60}\b(resume.?analyzer|resume project)\b/, ids: ['resume-analyzer-github', 'resume-analyzer'] },
+  { pattern: /\b(linkedin|professional profile|social profile|connect online)\b/, ids: ['social-profiles'] },
+  { pattern: /\b(srgan|super.?resolution|super resolution)\b.{0,60}\b(readme|github|repository|repo|tensorflow|pytorch|checkpoint|vgg19)\b|\b(readme|github|repository|repo|tensorflow|pytorch|checkpoint|vgg19)\b.{0,60}\b(srgan|super.?resolution|super resolution)\b/, ids: ['srgan-github', 'srgan'] },
+  { pattern: /\b(public github|github profile|github repositories|github repos|other repos|other repositories|stock price|sentiment analysis|chatbot)\b/, ids: ['github-public-work', 'skills', 'personal'] },
   { pattern: /\b(educat(?:ion|ional)?|academ(?:ic|ics)|school(?:ing)?|grades?|marks?|scores?|percentage|gpa|cgpa|class xii|class 12|class x|class 10|b\.?tech|stud(?:y|ies|ied|ying)|degree|university|college|qualifications?|graduat(?:e|ed|ing|ion))\b/, ids: ['education', 'advanced-computing', 'about'] },
   { pattern: /\b(advanced computing|computing program|computing course|c-dac|cdac)\b/, ids: ['advanced-computing', 'education'] },
   { pattern: /\b(intern(?:ship)?|prodinit|django rest|rest api|backend|postgres(?:ql)?|jwt|rbac|tenant|otp|ai circle|responsibilit(?:y|ies)|module)\b/, ids: ['internship', 'async', 'testing'] },
@@ -158,9 +280,16 @@ const INTENT_HINTS = [
   { pattern: /\b(skill|skills|stack|technology|technologies|programming languages?|coding languages?|frameworks?|databases?|developer tools|python|java|javascript|react|pl\s*\/?\s*sql|mongo\s?db|mysql|postgresql|node\.?js|spring(?: boot)?|servlets?|jsp|rag|langchain|pytorch|tableau|power bi|c\+\+|dsa)\b/, ids: ['skills'] },
   { pattern: /\b(remotasks|annotat\w*|freelance|trainer|label(?:ing|led) data|computer vision samples|nlp samples)\b/, ids: ['freelance'] },
   { pattern: /\b(analytics|business|iim|coursera|spanish|busuu|entrepreneur|game theory|dashboard)\b/, ids: ['analytics-business'] },
-  { pattern: /\b(contact|email|phone|call|linkedin|github|hire|hiring|opportunit\w*|role|job|available|reach|resume|cv)\b/, ids: ['contact'] },
+  { pattern: /\b(email address|(?:his|ayan['’]s) email)\b/, ids: ['contact-email'] },
+  { pattern: /\b(phone number|mobile number|(?:his|ayan['’]s) phone|call ayan)\b/, ids: ['contact-phone'] },
+  { pattern: /\bcontact details|contact info(?:rmation)?\b/, ids: ['contact'] },
+  { pattern: /\b(linkedin|github profile|social profile|connect online)\b/, ids: ['social-profiles'] },
+  { pattern: /\b(contact|call|reach|get in touch)\b/, ids: ['contact-route'] },
+  { pattern: /\b(hire|hiring|opportunit\w*|role|job|available|open to work|position)\b/, ids: ['availability'] },
   { pattern: /\b(who are you|what do you do|what does ayan do|what is your work|your background|what can i ask|what is on this site|what does this site show)\b/, ids: ['site-guide', 'about'] },
   { pattern: /\b(best project|strongest (?:ai )?project|ai project|resume analyzer|stands out|most impressive project)\b/, ids: ['resume-analyzer', 'movie', 'srgan'] },
+  { pattern: /\b(compare|comparison|trade.?off|difference|differentiate)\b/, ids: ['project-overview', 'resume-analyzer', 'movie', 'srgan'] },
+  { pattern: /\b(fit|suitable|role|position|job|team|hire|hiring|recruit\w*|strength\w*|saas|startup|front.?end|full.?stack|back.?end|scal\w*)\b/, ids: ['about', 'internship', 'skills', 'project-overview', 'availability'] },
   { pattern: /\b(why hire|why choose|good fit|bring to (?:a )?team|strengths|about yourself|tell me about|summari[sz]e|overview|introduce yourself|professional profile)\b/, ids: ['about', 'internship', 'resume-analyzer'] },
 ];
 
@@ -194,6 +323,21 @@ const QUESTION_GROUPS = [
     'What is his academic background?', 'Which university did he attend?',
     'What did he study before Advanced Computing?',
   ] },
+  { ids: ['resume-profile'], questions: [
+    'Where is Ayan based according to his resume?',
+    'What location is listed on Ayan’s resume?',
+    'Where does the resume say Ayan is located?',
+    'Does Ayan list Excel on his resume?',
+    'What Excel tools does Ayan list on his resume?',
+    'Does his resume list VLOOKUP and XLOOKUP?',
+    'Which tools like n8n and Google Colab are on his resume?',
+    'What level of Java does Ayan list?',
+  ] },
+  { ids: ['resume-languages'], questions: [
+    'Which languages does Ayan speak?',
+    'What spoken languages and proficiency levels are on his resume?',
+    'Does Ayan speak Punjabi or Spanish?',
+  ] },
   { ids: ['advanced-computing'], questions: [
     'What is Advanced Computing?', 'Where is he studying Advanced Computing?',
     'When does the C-DAC program run?', 'What is the Advanced Computing program timeline?',
@@ -210,6 +354,7 @@ const QUESTION_GROUPS = [
     'What was his role at Prodinit?', 'What did he work on as a software engineer intern?',
     'When was Ayan’s software engineering internship?', 'Which company did he intern with?',
     'How many backend modules did he build?', 'What were the modules in AI Circle?',
+    'How many database migrations did he complete?',
     'How did the internship use Django REST Framework?', 'Did he use PostgreSQL at Prodinit?',
     'What authentication did he implement?', 'How did he handle password reset?',
     'What role-based permissions did he add?', 'Where was Prodinit based?',
@@ -238,6 +383,21 @@ const QUESTION_GROUPS = [
     'Does the project include mock interviews?', 'Does it support payments and verification?',
     'What are the Resume Analyzer’s reported results?', 'What makes the resume project useful?',
   ] },
+  { ids: ['resume-project-detail', 'resume-analyzer'], questions: [
+    'Does Resume Analyzer include a Chrome Extension?',
+    'What did Ayan build for the Resume Analyzer browser extension?',
+    'How does the profile scraper work according to his resume?',
+    'What Resume Analyzer details are listed on his resume?',
+    'Which Resume Analyzer metrics are reported in the resume?',
+  ] },
+  { ids: ['resume-analyzer-github', 'resume-analyzer'], questions: [
+    'What does the Resume Analyzer GitHub README list?',
+    'What stack does the Resume Analyzer repository README describe?',
+    'Does the README mention Supabase or PostgreSQL for Resume Analyzer?',
+    'What features are documented in the Resume Analyzer repository?',
+    'How does the GitHub README stack differ from the portfolio case study?',
+    'What does the Resume Analyzer README say about hosting and its database?',
+  ] },
   { ids: ['resume-analyzer', 'movie', 'srgan'], questions: [
     'What is his strongest AI project?', 'Which AI project stands out?',
     'Which of his projects is strongest?',
@@ -264,6 +424,25 @@ const QUESTION_GROUPS = [
     'How does the image upscaler work?', 'What is DIV2K?',
     'How does it compare with bicubic interpolation?', 'What losses are used to train the generator?',
     'What does 4x super resolution mean?', 'How many images were used for training?',
+  ] },
+  { ids: ['srgan-github', 'srgan'], questions: [
+    'What framework does the SR_GAN GitHub README use?',
+    'Which framework does the SR_GAN GitHub README use?',
+    'Does the SR_GAN repository use TensorFlow or PyTorch?',
+    'What does the SR_GAN README say about its checkpoint?',
+    'How does the GitHub SR_GAN implementation differ from the portfolio case study?',
+  ] },
+  { ids: ['github-public-work'], questions: [
+    'What else is on Ayan’s public GitHub?',
+    'Which other public repositories does Ayan have?',
+    'What projects are listed in the AI_ML repository?',
+  ] },
+  { ids: ['github-public-work', 'skills'], questions: [
+    'What does Ayan’s GitHub profile list as technologies?',
+    'Which tools are self-listed on his GitHub profile?',
+  ] },
+  { ids: ['personal'], questions: [
+    'What are Ayan’s hobbies?',
   ] },
   { ids: ['project-overview'], questions: [
     'What projects has Ayan built?', 'Can you summarize his portfolio projects?',
@@ -330,13 +509,28 @@ const QUESTION_GROUPS = [
     'What business schools or programs are listed?', 'What is his Spanish level?',
     'Which dashboard tools has he used?',
   ] },
+  { ids: ['contact-route'], questions: [
+    'How can I contact Ayan?', 'How do I contact him?', 'How can I reach Ayan?',
+  ] },
+  { ids: ['contact-email'], questions: [
+    'What is Ayan’s email address?', 'What is his email?', 'How can I email Ayan?',
+  ] },
+  { ids: ['contact-phone'], questions: [
+    'What is his phone number?', 'What is Ayan’s phone number?', 'Can I call Ayan?',
+  ] },
   { ids: ['contact'], questions: [
-    'How can I contact Ayan?', 'What is Ayan’s email address?', 'What is his phone number?',
-    'Can I connect with Ayan on LinkedIn?', 'What is his GitHub?', 'Is Ayan open to jobs?',
-    'How do I contact him?',
-    'How can I reach Ayan?', 'Is he open to opportunities?',
-    'Where can I find Ayan online?', 'How do I get in touch about a role?',
+    'What are Ayan’s contact details?', 'What is his contact information?',
+  ] },
+  { ids: ['social-profiles'], questions: [
+    'Can I connect with Ayan on LinkedIn?', 'What is his LinkedIn profile?',
+    'Where can I find Ayan online?',
+  ] },
+  { ids: ['availability'], questions: [
+    'Is Ayan open to jobs?', 'Is he open to opportunities?',
     'Can I hire Ayan?', 'Is he looking for software engineering roles?',
+    'What roles is Ayan looking for?', 'How do I get in touch about a role?',
+  ] },
+  { ids: ['resume', 'contact-route'], questions: [
     'Where can I download the resume and contact him?',
   ] },
   { ids: ['site-guide'], questions: [
@@ -356,20 +550,32 @@ const QUICK_ANSWERS = {
   education: 'I’m pursuing Advanced Computing at C-DAC (September 2026–February 2027). I completed a B.Tech in Computer Science at KIIT, Bhubaneswar (2022–2026, CGPA 7.5). I scored 78% in Class XII CBSE at Siddhartha Public School (2022) and 93% in Class X CBSE at O.P. Jindal Modern School (2020).',
   'problem-solving': 'From the projects shown, I start by clarifying the goal and how success will be measured. Then I build a focused workflow and compare its results with metrics or a baseline, such as ATS match quality, recommendation relevance, or bicubic image upscaling.',
   'advanced-computing': 'I’m studying Advanced Computing at C-DAC, with a September 2026 to February 2027 timeline.',
-  internship: 'At Prodinit, I built 15+ secure Django REST APIs and four tenant-isolated modules for AI Circle, using JWT, OTP reset, and PostgreSQL.',
+  internship: 'At Prodinit, I built 15+ secure Django REST APIs and four tenant-isolated modules for AI Circle, using JWT, OTP reset, and PostgreSQL. My resume also lists normalized schemas and 6+ migrations.',
   async: 'At Prodinit, I added Celery and Redis for asynchronous email, AWS S3 for media storage, and Postman regression coverage for the APIs.',
   testing: 'Yes. I validated every API endpoint at Prodinit with structured Postman regression suites.',
-  'resume-analyzer': 'Resume Analyzer AI compares resumes with job descriptions using Django and Groq-hosted Llama. It parses 100+ profiles at 95% success, reports 90%+ ATS match accuracy and 40% less manual review, and includes a 9-step wizard, 10 templates, mock interviews, OTP verification, and subscription payments.',
-  movie: 'The Movie Recommendation System uses Pandas and Scikit-learn with MovieLens 100K ratings. It forms a user-item matrix, applies cosine similarity, and combines user-based collaborative filtering with content signals to rank personalized film suggestions.',
-  srgan: 'The PyTorch SRGAN uses 800 DIV2K images, residual generator blocks, adversarial training, and VGG perceptual loss to upscale images 4×. Its results are compared with bicubic interpolation and have sharper visual detail.',
+  'resume-analyzer': 'I built Resume Analyzer AI to compare resumes with job descriptions using Django and Groq-hosted Llama. It parses 100+ profiles at 95% success, reports 90%+ ATS match accuracy and 40% less manual review, and includes a 9-step wizard, 10 templates, mock interviews, OTP verification, and subscription payments.',
+  'resume-project-detail': 'My resume describes a Chrome Extension and an async profile scraper for Resume Analyzer AI. It reports that they concurrently process and rank 100+ candidate profiles with 95% parsing success, alongside 90%+ ATS match accuracy, 40% less manual review, and 99.9% reliability.',
+  'resume-analyzer-github': 'My public Resume_Analyzer README describes ATS checks, inline resume editing and rescoring, interview simulation, cover letters, PDF exports, social sign-in, OTP, and Razorpay payments. It lists Django 5.1 and Supabase PostgreSQL and states deployment to Google Cloud Run; the portfolio case study lists Google Cloud and does not name a database, so I keep those source descriptions separate.',
+  'github-public-work': 'My public GitHub profile is github.com/bhatiaayan30. Beyond my three detailed portfolio case studies, the AI_ML repository contains folders for movie recommendations, a sentiment-analysis chatbot, and stock-price prediction. My profile README also self-lists TypeScript, TensorFlow, Keras, NLTK, OpenCV, Streamlit, NumPy, Matplotlib, SQLite, and Docker.',
+  'srgan-github': 'My portfolio case study lists PyTorch for Super-Resolution GAN, while the public SR_GAN README describes a TensorFlow implementation. The README documents 800 DIV2K training images, pixel-loss followed by adversarial and VGG19 perceptual training, and no trained checkpoint in the repository.',
+  personal: 'My public GitHub profile says I enjoy chess, solving puzzles, and exploring challenging problems outside coding.',
+  movie: 'I built the Movie Recommendation System with Pandas and Scikit-learn using MovieLens 100K ratings. It forms a user-item matrix, applies cosine similarity, and combines user-based collaborative filtering with content signals; my resume says iterative tuning improved recommendation relevance.',
+  srgan: 'My portfolio case study describes a PyTorch SRGAN trained on 800 DIV2K images, with residual generator blocks, adversarial training, and VGG perceptual loss to upscale images 4×. It compares outputs with bicubic interpolation.',
   'project-overview': 'I’ve built three featured projects: an AI resume analyzer, a MovieLens recommendation system, and a 4× Super-Resolution GAN.',
   cloud: 'My credentials include AWS Academy Cloud Architecting, Cisco CCNA coursework, and Palo Alto Networks cybersecurity certificates.',
   'ai-credentials': 'My AI credentials include Anthropic Claude 101 and Claude Code 101, plus Generative AI with Microsoft 365 and Copilot.',
   freelance: 'At Remotasks, I annotated 500+ NLP and computer-vision samples with structured quality feedback.',
   skills: 'My listed skills include C, C++, SQL, Java, Python, JavaScript, Django, Django REST Framework, Servlets, JSP, Node.js, Spring, Spring Boot, Celery, Redis, Postman API Testing, PostgreSQL, PL/SQL, MySQL, MongoDB, AWS, Google Cloud (GCP), RAG, LangChain, React.js, data structures and algorithms, PyTorch, Scikit-learn, LLM integration, Tableau, and Power BI.',
+  'resume-profile': 'My resume lists Hisar, Haryana as my location. It also lists Excel (Pivot Tables, VLOOKUP, XLOOKUP), n8n, VS Code, PyCharm, and Google Colab, and marks Java as basic.',
+  'resume-languages': 'My resume lists English (professional), Hindi (native), Punjabi (fluent), and Spanish (intermediate). My credentials separately list Busuu Spanish A1 and A2 certificates.',
   'analytics-business': 'My portfolio includes courses in IIM Ahmedabad strategy and game theory, CU Boulder business analytics, UIUC entrepreneurship, Physics Wallah data analytics, and Busuu Spanish A1 and A2.',
-  contact: 'I’m open to software engineering, backend, and AI/ML opportunities. You can reach me at Bhatiaayan30@gmail.com.',
-  resume: 'The resume PDF is available from the home hero and contact section, or directly at /Ayan-Bhatia-Resume.pdf.',
+  availability: 'I’m open to software engineering, backend, AI/ML, and early-career opportunities. Use the Contact section to reach me about a role.',
+  'social-profiles': 'My LinkedIn is linkedin.com/in/bhatiaayan30 and my public GitHub is github.com/bhatiaayan30.',
+  'contact-route': 'Use the Contact section of my portfolio to reach me about a role or ask about a detail that is not listed.',
+  contact: 'You can email me at Bhatiaayan30@gmail.com or call me at +91 8685091209.',
+  'contact-email': 'You can email me at Bhatiaayan30@gmail.com.',
+  'contact-phone': 'You can call me at +91 8685091209.',
+  resume: 'My resume PDF is available from the home hero and contact section, or directly at /Ayan-Bhatia-Resume.pdf.',
   'credentials-list': 'My 22 listed credentials are AWS Academy Cloud Architecting; Cisco CCNA Introduction to Networks; Cisco CCNA Switching, Routing, and Wireless Essentials; Cisco Introduction to Cybersecurity; Cisco Python Essentials 2; Palo Alto Cloud Security, Cybersecurity, Network Security, and Security Operations Fundamentals; Anthropic Claude Code 101 and Claude 101; IIM Ahmedabad Strategy and Game Theory; CU Boulder Business Analytics; UIUC Entrepreneurship I and II; Physics Wallah Software Testing with AI, Generative AI with Microsoft 365 and Copilot, and Basics of Data Analytics; Busuu Spanish A1 and A2; Be10x AI Tools & Claude Workshop; and the Prodinit internship certificate.',
   'site-guide': 'You can ask about my education, internship, freelance AI work, skills, three projects, credentials, or contact details.',
 };
@@ -389,7 +595,7 @@ export function smallTalkAnswer(question) {
     return { answer: 'You’re welcome. Feel free to ask me anything about the portfolio.', links: linksFor(['site-guide']) };
   }
   if (/^(bye|goodbye|see you|talk to you later)$/.test(q)) {
-    return { answer: 'Thanks for stopping by. You can reach me through the contact section anytime.', links: linksFor(['contact']) };
+    return { answer: 'Thanks for stopping by. You can reach me through the contact section anytime.', links: linksFor(['contact-route']) };
   }
   return null;
 }
@@ -439,12 +645,16 @@ export function linksFor(ids = []) {
   const links = [];
   for (const id of ids) {
     const fact = BY_ID.get(id);
-    if (fact && !seen.has(fact.link.href)) {
-      seen.add(fact.link.href);
-      links.push(fact.link);
+    const candidates = fact?.links?.length ? fact.links : fact ? [fact.link] : [];
+    for (const link of candidates) {
+      if (link && !seen.has(link.href)) {
+        seen.add(link.href);
+        links.push(link);
+      }
+      if (links.length >= 3) return links;
     }
   }
-  return links.slice(0, 3);
+  return links;
 }
 
 // Offline answer: score each fact by keyword hits and return the best match.
@@ -453,19 +663,106 @@ export function localAnswer(question) {
   const normalized = normalizeQuestion(question);
   const social = smallTalkAnswer(question);
   if (social) return social;
-  const matched = factsFor(q, 3);
+  const technicalContactContext = TECHNICAL_CONTACT_CONTEXT.test(question) && !EXPLICIT_CONTACT_LOOKUP.test(question);
+  const asksForContactDetails = CONTACT_DETAILS_REQUEST.test(question) && !technicalContactContext;
+  const asksForEmail = EMAIL_CONTACT_REQUEST.test(question) && !technicalContactContext;
+  const asksForPhone = PHONE_CONTACT_REQUEST.test(question) && !technicalContactContext;
+  const matched = factsFor(q, 5).filter((fact) => {
+    if (fact.id === 'contact') return asksForContactDetails;
+    if (fact.id === 'contact-email') return asksForEmail || asksForContactDetails;
+    if (fact.id === 'contact-phone') return asksForPhone || asksForContactDetails;
+    return true;
+  });
+  const capabilityCandidate = normalized.match(/\b(?:know(?: how to use)?|use|used|using|work with|works with|worked with|work in|build with|built with|have experience with|has experience with|experience with|experience in|experienced with|familiar with|proficient in|speak|speaks)\s+(?:the\s+)?(?!(?:in|for|at|on|during|with|and|or|as|to|by|because|when|where|that|my|his|her|their|it|this|these|those|work)\b)([a-z][a-z0-9+#./-]*(?:\s+[a-z][a-z0-9+#./-]*){0,3}?)(?=\s+(?:in|for|at|on|during|professionally|with|and|or|as|to|by|because|when|where|that)\b|$)/);
+  const behavioralAsk = /\b(?:deadline|tight timeline|fast.?paced|pressure|team(?:work)?|leadership|conflict|failure|mistake|communication|collaboration|customer|client|stakeholder|ambiguity|feedback|priorit\w*|ownership)\b/.test(normalized)
+    && /\b(?:experience|work(?:ed|ing)?|handle|manage|lead|led|collaborat\w*|communicat\w*|respond|navigate|resolve|priorit\w*|deal with|cope with)\b/.test(normalized);
+  const capability = capabilityCandidate && !/\b(?:deadline|tight timeline|fast.?paced|pressure|team(?:work)?|leadership|conflict|failure|mistake|communication|collaboration|customer|client|stakeholder|ambiguity|feedback|priorit\w*|ownership)\b/.test(capabilityCandidate[1])
+    ? capabilityCandidate
+    : null;
+  if (behavioralAsk) {
+    return {
+      answer: "I don't have a documented example of that behavior in my portfolio. My documented work includes 15+ REST APIs at Prodinit, with every endpoint validated in Postman regression suites.",
+      links: linksFor(['internship', 'testing']),
+    };
+  }
+  if (capability) {
+    const requestedTerm = capability[1].trim();
+    const displaySkill = requestedTerm.replace(/\b[a-z]/g, (letter) => letter.toUpperCase());
+    const documentedText = normalizeQuestion(FACTS
+      .filter((fact) => !['contact', 'contact-email', 'contact-phone'].includes(fact.id))
+      .map((fact) => `${fact.text} ${fact.keywords.join(' ')}`)
+      .join(' '));
+    const phrasePresent = (text, phrase) => {
+      const start = text.indexOf(phrase);
+      if (start < 0) return false;
+      const before = start === 0 || text[start - 1] === ' ';
+      const end = start + phrase.length;
+      return before && (end === text.length || text[end] === ' ');
+    };
+    if (!phrasePresent(documentedText, requestedTerm)) {
+      const spokenLanguageQuestion = /\b(speak|speaks|spoken language|language proficiency)\b/.test(normalized);
+      const relatedList = /\b(programming|coding|language|languages)\b/.test(normalized)
+        ? 'My portfolio lists C, C++, SQL, Java, Python, and JavaScript.'
+        : /\b(database|databases|sql|query|db)\b|db$/.test(normalized)
+          ? 'My listed database technologies include PostgreSQL, MySQL, MongoDB, and PL/SQL.'
+          : /\b(cloud|hosting|deployment|aws|gcp|google cloud)\b/.test(normalized)
+            ? 'My portfolio lists AWS and Google Cloud (GCP), with project details tied to their documented sources.'
+            : /\b(front.?end|ui|mobile|react native)\b/.test(normalized)
+              ? 'My portfolio lists JavaScript, and React.js powers this portfolio’s interactive interface.'
+              : '';
+      return {
+        answer: spokenLanguageQuestion
+          ? `I don't have ${displaySkill} listed as a spoken language. My resume lists English, Hindi, Punjabi, and Spanish with proficiency levels. Use the Contact section for details.`
+          : `I don't have ${displaySkill} listed in my portfolio or public GitHub profile.${relatedList ? ` ${relatedList}` : ''} Use the Contact section for more detail.`,
+        links: linksFor(spokenLanguageQuestion ? ['resume-languages', 'contact-route'] : relatedList ? ['skills', 'contact-route'] : ['contact-route']),
+      };
+    }
+    if (requestedTerm === 'google cloud run') {
+      return {
+        answer: 'My public Resume_Analyzer README states that the project is deployed to Google Cloud Run. The portfolio case study lists Google Cloud but does not name its hosting setup.',
+        links: linksFor(['resume-analyzer-github', 'resume-analyzer']),
+      };
+    }
+    const profileSkill = ['TypeScript', 'TensorFlow', 'Keras', 'NLTK', 'OpenCV', 'Streamlit', 'NumPy', 'Matplotlib', 'SQLite', 'Docker']
+      .find((name) => normalizeQuestion(name) === normalizeQuestion(capability[1]));
+    if (profileSkill && matched.some((fact) => fact.id === 'github-public-work')) {
+      const projectEvidence = profileSkill === 'TensorFlow' && matched.some((fact) => fact.id === 'srgan-github');
+      return {
+        answer: projectEvidence
+          ? `My public GitHub profile self-lists ${profileSkill}, and the SR_GAN README describes a TensorFlow implementation.`
+          : `${profileSkill} is self-listed in my public GitHub profile; the profile listing does not by itself establish project-level experience.`,
+        links: projectEvidence ? linksFor(['srgan-github']) : linksFor(['github-public-work']),
+      };
+    }
+  }
 
   if (!matched.length) {
     return {
       answer: "I don't have that detail on this site yet. Try asking about my projects, internship, education, skills, or certificates.",
-      links: linksFor(['contact']),
+      links: linksFor(['contact-route']),
     };
   }
 
-  const skillQuestion = matched.some((fact) => fact.id === 'skills') && /\b(does|do|can|is|has)\b/.test(q);
+  if (/\b(speak|speaks|spoken language|languages does)\b/.test(normalized) && matched.some((fact) => fact.id === 'resume-languages')) {
+    return { answer: QUICK_ANSWERS['resume-languages'], links: linksFor(['resume-languages']) };
+  }
+
+  const skillQuestion = matched.some((fact) => ['skills', 'resume-profile', 'resume-languages'].includes(fact.id)) && /\b(does|do|can|is|has)\b/.test(q);
   if (skillQuestion) {
-    const skill = ['C++', 'JavaScript', 'Spring Boot', 'Node.js', 'Google Cloud', 'GCP', 'PostgreSQL', 'MongoDB', 'Mongo DB', 'MySQL', 'PL/SQL', 'PLSQL', 'PL SQL', 'SQL', 'Python', 'Java', 'C', 'Django', 'React', 'PyTorch', 'AWS', 'Spring', 'Servlets', 'JSP', 'RAG', 'LangChain', 'Tableau', 'Power BI']
-      .find((name) => name === 'C' ? /\bc\b/.test(q) : q.includes(name.toLowerCase()));
+    const listedSkills = ['Spring Boot', 'JavaScript', 'C++', 'Node.js', 'Google Cloud', 'GCP', 'PostgreSQL', 'MongoDB', 'Mongo DB', 'MySQL', 'PL/SQL', 'PLSQL', 'PL SQL', 'SQL', 'Python', 'Java', 'C', 'Django', 'React.js', 'React', 'PyTorch', 'AWS', 'Spring', 'Servlets', 'JSP', 'RAG', 'LangChain', 'Tableau', 'Power BI', 'Excel', 'VLOOKUP', 'XLOOKUP', 'n8n', 'Google Colab', 'VS Code', 'PyCharm', 'English', 'Hindi', 'Punjabi', 'Spanish'];
+    const skill = listedSkills
+      .filter((name) => !capability || normalizeQuestion(name) === capability[1].trim())
+      .find((name) => {
+        const phrase = normalizeQuestion(name);
+        const start = normalized.indexOf(phrase);
+        if (start < 0) return false;
+        const before = start === 0 || normalized[start - 1] === ' ';
+        const end = start + phrase.length;
+        if (!before || (end !== normalized.length && normalized[end] !== ' ')) return false;
+        const trailing = normalized.slice(end).trimStart();
+        if ((name === 'React' && trailing.startsWith('native')) || (name === 'Google Cloud' && trailing.startsWith('run'))) return false;
+        return true;
+      });
     if (skill) {
       const answers = {
         Python: 'Yes. I use Python for backend APIs, resume analysis, movie recommendations, and the SRGAN experiment.',
@@ -483,6 +780,7 @@ export function localAnswer(question) {
         'PL SQL': 'PL/SQL is included in my database skills.',
         Django: 'Yes. I used Django for the Resume Analyzer and Django REST Framework at Prodinit.',
         React: 'Yes. React.js powers this portfolio’s interactive interface.',
+        'React.js': 'React.js powers this portfolio’s interactive interface.',
         PyTorch: 'Yes. I used PyTorch to train the Super-Resolution GAN.',
         AWS: 'Yes. My work includes AWS S3 media storage and an AWS Academy Cloud Architecting credential.',
         'Google Cloud': 'Google Cloud (GCP) is part of the Resume Analyzer AI stack.',
@@ -496,9 +794,29 @@ export function localAnswer(question) {
         LangChain: 'LangChain is included in my applied-AI technology skills.',
         Tableau: 'Yes. Tableau is part of my data-visualization toolkit for dashboards and KPIs.',
         'Power BI': 'Yes. Power BI is part of my business-intelligence and reporting toolkit.',
+        Excel: 'My resume lists Excel, including Pivot Tables, VLOOKUP, and XLOOKUP.',
+        VLOOKUP: 'My resume lists VLOOKUP among its Excel tools.',
+        XLOOKUP: 'My resume lists XLOOKUP among its Excel tools.',
+        'n8n': 'n8n is listed under Cloud & Tools in my resume.',
+        'Google Colab': 'Google Colab is listed under Cloud & Tools in my resume.',
+        'VS Code': 'VS Code is listed under Cloud & Tools in my resume.',
+        PyCharm: 'PyCharm is listed under Cloud & Tools in my resume.',
+        English: 'My resume lists English as professional.',
+        Hindi: 'My resume lists Hindi as native.',
+        Punjabi: 'My resume lists Punjabi as fluent.',
+        Spanish: 'My resume lists Spanish as intermediate; my credentials separately include Busuu Spanish A1 and A2.',
       };
       const answer = answers[skill];
-      return { answer, links: linksFor(['skills']) };
+      const resumeOnlySkills = ['Excel', 'VLOOKUP', 'XLOOKUP', 'n8n', 'Google Colab', 'VS Code', 'PyCharm'];
+      const languageSkills = ['English', 'Hindi', 'Punjabi', 'Spanish'];
+      const proofIds = languageSkills.includes(skill)
+        ? ['resume-languages']
+        : resumeOnlySkills.includes(skill)
+          ? ['resume-profile']
+          : skill === 'Java'
+            ? ['skills', 'resume-profile']
+            : ['skills'];
+      return { answer, links: linksFor(proofIds) };
     }
   }
 

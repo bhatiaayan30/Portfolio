@@ -41,11 +41,17 @@ Portfolio/
 
 ## Ask Ayan Retrieval
 
-Ask Ayan uses a small RAG-style flow: `knowledge.mjs` stores verified facts, a lightweight retriever ranks the relevant facts, and `/api/ask` sends those facts to Groq's chat completions API. Groq generates the answer; the server validates the source IDs before returning the answer and links to supporting sections. The browser does not generate substitute answers if Groq is unavailable.
+Ask Ayan uses a small RAG-style flow: `knowledge.mjs` stores verified fact cards plus curated question phrasings, and a lightweight retriever ranks facts for direct questions. For compound, role-fit, comparative, repository, or weakly matched questions, `/api/ask` supplies the full non-sensitive fact set so a partial keyword match cannot hide evidence needed for a grounded synthesis. Email and phone facts are kept separate and included only for the specific contact detail requested; the combined card is reserved for explicit requests for contact details. Groq returns a concise first-person answer and source IDs; the server validates those IDs and links answers to case studies, code, the demo, or the Contact section where relevant.
+
+Portfolio case studies, the resume PDF, repository READMEs, and GitHub profile self-descriptions are kept as separate sources. If they differ, Ask Ayan names the source for each claim instead of combining technologies or implying that a listed tool was demonstrated in a project.
+
+The default `openai/gpt-oss-120b` model uses Groq Structured Outputs in strict JSON Schema mode and retries once in JSON Object mode if Groq rejects the schema. Other configured models use JSON Object mode. Groq answers are labeled in the UI; if the API is unavailable, Ask Ayan shows verified local facts and a safe diagnostic message for the failure category.
 
 This portfolio does not fine-tune a model. The fact set is small and changes with the portfolio, so retrieval is easier to update and keeps grades, dates, and project results tied to their source.
 
-Groq is the required answer provider. Set `GROQ_API_KEY` in Vercel's project environment variables for deployment. To develop locally, copy `.env.example` to `.env.local` and add the key; the Vite dev middleware serves the same `/api/ask` handler locally. Keep the key in the server environment and never prefix it with `VITE_`. `GROQ_ASK_MODEL` defaults to `openai/gpt-oss-120b`, Groq's recommended replacement for the deprecated Llama 3.3 70B Versatile model. Free-tier availability and limits depend on the Groq account.
+Groq is the required answer provider. Set `GROQ_API_KEY` in Vercel's project environment variables for deployment. To develop locally, copy `.env.example` to `.env.local` and add the key; the Vite dev middleware serves the same `/api/ask` handler locally. Keep the key in the server environment and never prefix it with `VITE_`. `GROQ_ASK_MODEL` defaults to `openai/gpt-oss-120b`; set it to another supported Groq chat model if needed. Free-tier availability and limits depend on the Groq account.
+
+Run `npm run test:ask` for retrieval, compound skill matching, unsupported-skill and undocumented-behavior fallbacks, contact privacy, source attribution, source-ID validation, Groq schema retry, and secret-isolation regression checks. Questions longer than 400 characters are rejected instead of silently truncated, and answer limits preserve complete bullets.
 
 ## Local Development
 

@@ -28,7 +28,21 @@ function renderAnswerLine(line) {
   return parts.length ? parts : line;
 }
 
-// Hero: "Ask Ayan". Every answer is generated server-side by Groq from retrieved portfolio facts.
+function groqFailureNotice(code) {
+  const messages = {
+    not_configured: 'Groq is not configured here; showing verified profile facts.',
+    credentials: 'Groq rejected its credentials; showing verified profile facts.',
+    rate_limited: 'Groq rate-limited this request; showing verified profile facts.',
+    model_unavailable: 'The configured Groq model rejected this request; showing verified profile facts.',
+    connection: 'Could not reach Groq; showing verified profile facts.',
+    incomplete_output: 'Groq returned an incomplete answer; showing verified profile facts.',
+    bad_output: 'Groq returned an unusable answer; showing verified profile facts.',
+    upstream: 'Groq could not complete this request; showing verified profile facts.',
+  };
+  return messages[code] || messages.upstream;
+}
+
+// Hero: "Ask Ayan". Answers come from Groq grounded in portfolio facts, with a local fact fallback if the API is unavailable.
 export default function HeroAsk() {
   const [value, setValue] = useState('');
   const [status, setStatus] = useState('idle');
@@ -39,8 +53,15 @@ export default function HeroAsk() {
   useEffect(() => () => abortRef.current?.abort(), []);
 
   async function ask(raw, source) {
-    const question = raw.replace(/\s+/g, ' ').trim().slice(0, MAX_QUESTION);
+    const question = raw.replace(/\s+/g, ' ').trim();
     if (question.length < 2 || (status === 'loading' && question === asked)) return;
+
+    if (question.length > MAX_QUESTION) {
+      setAsked(question);
+      setResult({ answer: `Please keep your question to ${MAX_QUESTION} characters or fewer.`, links: [], mode: 'error', provider: 'portfolio' });
+      setStatus('done');
+      return;
+    }
 
     abortRef.current?.abort();
     setAsked(question);
@@ -81,6 +102,7 @@ export default function HeroAsk() {
         links: fallback.links,
         mode: 'portfolio-fallback',
         provider: 'portfolio',
+        notice: groqFailureNotice(error?.code || (error?.name === 'TypeError' ? 'connection' : 'upstream')),
       };
     }
     setResult(next);
@@ -153,10 +175,20 @@ export default function HeroAsk() {
                   <li key={`answer-${index}`}>{renderAnswerLine(line)}</li>
                 ))}
               </ul>
+              <p className={'ask-provider-note' + (result.provider === 'groq' ? ' is-groq' : '')}>
+                {result.provider === 'groq' ? 'Generated with Groq · grounded in verified profile facts' : result.notice}
+              </p>
               {result.links.length > 0 && (
                 <div className="ask-links">
                   {result.links.map((link) => (
-                    <a key={link.href} className="ask-link" href={link.href} onClick={() => track('ask_link_click', { target: link.href })}>
+                    <a
+                      key={link.href}
+                      className="ask-link"
+                      href={link.href}
+                      target={link.href.startsWith('http') ? '_blank' : undefined}
+                      rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      onClick={() => track('ask_link_click', { target: link.href })}
+                    >
                       {link.label} <ArrowUpRight size={14} aria-hidden="true" />
                     </a>
                   ))}

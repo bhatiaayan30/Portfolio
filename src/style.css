@@ -200,6 +200,8 @@ h2 em, .hero h1 em { font-family: Georgia, serif; font-weight: 400; letter-spaci
 .ask-answer-list li + li { margin-top: 7px; }
 .ask-answer-list li::marker { color: var(--ask-accent); font-size: .85em; }
 .ask-answer-list strong { color: var(--ask-ink); font-weight: 750; }
+.ask-provider-note { margin: -2px 0 10px; color: var(--ask-muted); font: 10px/1.4 var(--mono); }
+.ask-provider-note.is-groq { color: var(--ask-accent); }
 .ask-text.ask-error { color: var(--ask-error); }
 .ask-thinking { min-height: 18px; display: flex; align-items: center; gap: 5px; margin: 0; }
 .ask-thinking i { width: 6px; height: 6px; border-radius: 50%; background: var(--ask-accent); animation: ask-dot-talk .8s ease-in-out infinite; }

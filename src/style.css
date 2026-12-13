@@ -1,19 +1,19 @@
 /* ==========================================================================
-   Tokens (light + dark). Every colour below comes from these variables, so
-   dark mode is just a second set of values.
+   Separate light and dark palettes. Light mode uses a warm editorial palette;
+   dark mode keeps its original forest palette.
    ========================================================================== */
 :root {
-  --paper: #f5f4ef; --ink: #202720; --muted: #5b645a; --line: #d9dbd1;
-  --green: #d7ed78; --forest: #172c25; --on-green: #172c25;
-  --surface: #fbfaf6; --soft: #e9ede3; --tag: #edeee6; --accent: #566e17;
-  --tone-lavender: #e9e6f0; --tone-mint: #e1eee2; --tone-peach: #f2e7da;
+  --paper: #f4f0e8; --ink: #172942; --muted: #46576c; --line: #d4cbbc;
+  --green: #f1bd55; --forest: #173451; --on-green: #172942;
+  --surface: #fffdf8; --soft: #e6edf3; --tag: #e9e2d5; --accent: #1556a0;
+  --tone-lavender: #e8e8f2; --tone-mint: #e0eceb; --tone-peach: #f4e3d6;
   --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'DM Mono', ui-monospace, Consolas, monospace;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
   --paper: #0d1210; --ink: #f0f4eb; --muted: #b0baad; --line: #303b33;
-  --green: #c9e56d; --forest: #080d0a;
+  --green: #c9e56d; --forest: #080d0a; --on-green: #172c25;
   --surface: #171f19; --soft: #202a22; --tag: #273128; --accent: #a9c85a;
   --tone-lavender: #2a2838; --tone-mint: #1f2f24; --tone-peach: #35291f;
   color-scheme: dark;
@@ -126,44 +126,44 @@ h2 em, .hero h1 em { font-family: Georgia, serif; font-weight: 400; letter-spaci
   box-shadow: 0 30px 60px #1b2a2029, 0 0 0 7px color-mix(in srgb, var(--green) 12%, transparent);
 }
 :root:not([data-theme="dark"]) .hero-ask {
-  --ask-surface: #edf2e8;
-  --ask-input: #fbfcf8;
-  --ask-answer: #f7f9f3;
-  --ask-chip: #e5ecdf;
-  --ask-chip-active: #e1edc9;
-  --ask-border: #c2cfbb;
-  --ask-ink: #243127;
-  --ask-copy: #3c4a3f;
-  --ask-muted: #58695b;
-  --ask-heading: #304232;
-  --ask-accent: #526b1b;
-  background: radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--ask-accent) 13%, transparent), transparent 50%), linear-gradient(145deg, #f5f8f0, var(--ask-surface));
-  border-color: #bdcbb6;
-  box-shadow: 0 30px 68px rgba(39, 59, 32, .16), 0 0 0 7px color-mix(in srgb, var(--ask-accent) 12%, transparent), inset 0 1px 0 rgba(255, 255, 255, .9);
+  --ask-surface: #f7f9fc;
+  --ask-input: #fff;
+  --ask-answer: #edf3f8;
+  --ask-chip: #e7eef5;
+  --ask-chip-active: #d8e6f4;
+  --ask-border: #b8c9dc;
+  --ask-ink: #172942;
+  --ask-copy: #30465f;
+  --ask-muted: #526982;
+  --ask-heading: #183c67;
+  --ask-accent: #1556a0;
+  background: radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--ask-accent) 15%, transparent), transparent 50%), linear-gradient(145deg, #fffdf8, var(--ask-surface));
+  border-color: #aebfd2;
+  box-shadow: 0 30px 68px rgba(23, 52, 81, .17), 0 0 0 7px color-mix(in srgb, var(--ask-accent) 12%, transparent), inset 0 1px 0 rgba(255, 255, 255, .95);
 }
 :root:not([data-theme="dark"]) .ask-bar {
-  background: linear-gradient(105deg, #e8eee1, color-mix(in srgb, var(--ask-surface) 72%, white));
-  border-bottom-color: #d0d9c9;
+  background: linear-gradient(105deg, #e3ebf3, color-mix(in srgb, var(--ask-surface) 72%, white));
+  border-bottom-color: #c5d2df;
 }
 :root:not([data-theme="dark"]) .ask-input {
-  border-color: #bcc9b6;
-  box-shadow: inset 0 1px 2px rgba(38, 54, 35, .06);
+  border-color: #b8c9dc;
+  box-shadow: inset 0 1px 2px rgba(23, 52, 81, .07);
 }
 :root:not([data-theme="dark"]) .ask-input:focus-visible {
   background: #fff;
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ask-accent) 17%, transparent), inset 0 1px 2px rgba(38, 54, 35, .04);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ask-accent) 17%, transparent), inset 0 1px 2px rgba(23, 52, 81, .04);
 }
 :root:not([data-theme="dark"]) .ask-chip {
-  border-color: #cbd5c5;
+  border-color: #c5d2df;
 }
 :root:not([data-theme="dark"]) .ask-chip.active {
-  border-color: #82984c;
+  border-color: #5480b0;
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--ask-accent) 10%, transparent);
 }
 :root:not([data-theme="dark"]) .ask-answer {
-  background: linear-gradient(145deg, #fbfcf8, #f0f4eb);
-  border-color: #d0dac9;
-  box-shadow: 0 8px 20px rgba(39, 59, 32, .07);
+  background: linear-gradient(145deg, #fff, #edf3f8);
+  border-color: #c5d2df;
+  box-shadow: 0 8px 20px rgba(23, 52, 81, .08);
 }
 .hero-ask::before { content: ''; position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--ask-accent), transparent); transform: scaleX(0); transform-origin: left; transition: transform .55s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
 :root:not([data-theme="dark"]) .hero-ask::before { transform: scaleX(.62); opacity: .62; }
@@ -281,6 +281,7 @@ h2 em, .hero h1 em { font-family: Georgia, serif; font-weight: 400; letter-spaci
 .srgan-slider .srgan-handle > span { width: 14px; height: 14px; border: 2px solid #101511; box-shadow: none; }
 .srgan-compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; user-select: none; }
 .srgan-label { position: absolute; top: 7px; z-index: 2; padding: 4px 6px; background: #172c25e8; color: #f6f5ee; font: 8px var(--mono); }
+:root:not([data-theme="dark"]) .srgan-label { background: color-mix(in srgb, var(--forest) 91%, transparent); }
 .srgan-label-before { left: 7px; }
 .srgan-label-after { right: 7px; }
 .srgan-handle { position: absolute; top: 0; bottom: 0; z-index: 3; width: 2px; transform: translateX(-50%); background: var(--green); pointer-events: none; }
@@ -347,6 +348,8 @@ h2 em, .hero h1 em { font-family: Georgia, serif; font-weight: 400; letter-spaci
 .skill-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
 .skill-pill { min-height: 44px; padding: 9px 12px; background: var(--surface); border: 1px solid var(--line); font-size: 12px; font-weight: 500; color: var(--ink); cursor: pointer; transition: border-color .18s ease, background .18s ease, color .18s ease, transform .18s ease, box-shadow .18s ease; }
 .skill-pill.active { background: var(--forest); color: #fff; border-color: var(--forest); font-weight: 600; }
+:root:not([data-theme="dark"]) .skill-pill.active,
+:root:not([data-theme="dark"]) .skill-tab.active { background: var(--forest); color: #fff; border-color: var(--forest); }
 .skill-peek { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 22px; padding: 13px 15px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); }
 .skill-peek-copy { min-width: 0; }
 .skill-peek-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -629,6 +632,49 @@ h2 em, .hero h1 em { font-family: Georgia, serif; font-weight: 400; letter-spaci
 :root[data-theme="dark"] .site-header .brand .brand-dot,
 :root[data-theme="dark"] .case-route-header .brand .brand-dot { fill: var(--forest); }
 :root[data-theme="dark"] .contact-section { background: #080e0b; }
+
+/* Light mode gets its own bright contact finish instead of inheriting the dark panel. */
+:root:not([data-theme="dark"]) .contact-section {
+  background: linear-gradient(125deg, #e5edf4 0%, #f4f0e8 72%);
+  color: var(--ink);
+}
+:root:not([data-theme="dark"]) .contact-intro > p,
+:root:not([data-theme="dark"]) .contact-section .eyebrow { color: var(--muted); }
+:root:not([data-theme="dark"]) .contact-section h2 em { color: var(--accent); }
+:root:not([data-theme="dark"]) .contact-form {
+  border-color: #c3d0dc;
+  background: color-mix(in srgb, var(--surface) 94%, #e2ebf3);
+  box-shadow: 0 18px 42px rgba(23, 52, 81, .09);
+}
+:root:not([data-theme="dark"]) .contact-form label { color: var(--ink); }
+:root:not([data-theme="dark"]) .contact-form input,
+:root:not([data-theme="dark"]) .contact-form textarea {
+  border-color: #bbc9d6;
+  background: #fff;
+  color: var(--ink);
+}
+:root:not([data-theme="dark"]) .contact-form input::placeholder,
+:root:not([data-theme="dark"]) .contact-form textarea::placeholder,
+:root:not([data-theme="dark"]) .contact-form > small { color: #526982; }
+:root:not([data-theme="dark"]) .contact-form input:focus-visible,
+:root:not([data-theme="dark"]) .contact-form textarea:focus-visible { outline-color: var(--accent); }
+:root:not([data-theme="dark"]) .contact-submit { background: var(--green); color: var(--on-green); }
+:root:not([data-theme="dark"]) .contact-email-fallback { color: var(--accent); }
+:root:not([data-theme="dark"]) .contact-info-card,
+:root:not([data-theme="dark"]) .contact-socials a {
+  border-color: #c3d0dc;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 12px 30px rgba(23, 52, 81, .07);
+}
+:root:not([data-theme="dark"]) .contact-info-card > span:last-child { color: var(--accent); }
+:root:not([data-theme="dark"]) .contact-info-card:focus-visible,
+:root:not([data-theme="dark"]) .contact-socials a:focus-visible { outline-color: var(--accent); }
+:root:not([data-theme="dark"]) .contact-submit:focus-visible { outline-color: var(--ink); }
+:root:not([data-theme="dark"]) .contact-smart-link:hover,
+:root:not([data-theme="dark"]) .contact-socials a:hover { color: var(--accent); }
+:root:not([data-theme="dark"]) .contact-info-card:hover,
+:root:not([data-theme="dark"]) .contact-socials a:hover { border-color: var(--accent); }
 
 /* ==========================================================================
    Responsive

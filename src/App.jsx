@@ -43,8 +43,8 @@ function handleContactSubmit(event) {
   const name = String(formData.get('name') || '').trim();
   const senderEmail = String(formData.get('email') || '').trim();
   const message = String(formData.get('message') || '').trim();
-  const subject = `Portfolio message from ${name}`;
-  const body = `Hi Ayan,\n\n${message}\n\n${name}\n${senderEmail}`;
+  const subject = `Portfolio inquiry — ${name.replace(/[\r\n]+/g, ' ')}`;
+  const body = `Hi Ayan,\n\n${message}\n\nBest,\n${name}\n${senderEmail}`;
   const composeUrl = new URL('https://mail.google.com/mail/');
   composeUrl.search = new URLSearchParams({ view: 'cm', fs: '1', to: EMAIL, su: subject, body }).toString();
   const emailAppLink = event.currentTarget.querySelector('[data-contact-email-fallback]');

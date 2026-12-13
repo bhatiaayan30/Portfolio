@@ -240,7 +240,7 @@ export const SUGGESTIONS = [
   'What roles is he looking for?',
   'Would Ayan fit a backend-heavy SaaS role?',
   'Compare his projects by problem and results.',
-  'What else is on Ayan’s public GitHub?',
+  'What does Ayan enjoy outside coding?',
 ];
 
 export const MAX_QUESTION = 400;
@@ -433,7 +433,6 @@ const QUESTION_GROUPS = [
     'How does the GitHub SR_GAN implementation differ from the portfolio case study?',
   ] },
   { ids: ['github-public-work'], questions: [
-    'What else is on Ayan’s public GitHub?',
     'Which other public repositories does Ayan have?',
     'What projects are listed in the AI_ML repository?',
   ] },
